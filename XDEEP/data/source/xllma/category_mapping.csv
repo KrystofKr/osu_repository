@@ -1,0 +1,78 @@
+Puvodni kategorie;Kod kategorie;Kategorie;Kod hlavni kategorie;Hlavni kategorie
+autoservis;K001;autoservis;G05;Doprava
+cestovní pojištění;K003;cestovní pojištění;G10;Cestování
+charita;K004;charita;G14;Ostatní služby a dary
+chovatelské potřeby;K005;chovatelské potřeby;G09;Zvířata
+divadlo;K007;divadlo;G07;Sport, kultura a volný čas
+domácí potřeby;K009;domácí potřeby;G02;Bydlení a domácnost
+dovolená – letenky;K010;dovolená – letenky;G10;Cestování
+dovolená – pronájem auta;K011;dovolená – pronájem auta;G10;Cestování
+dovolená – stravování;K012;dovolená – stravování;G10;Cestování
+dovolená – suvenýry;K013;dovolená – suvenýry;G10;Cestování
+dovolená – ubytování;K014;dovolená – ubytování;G10;Cestování
+dovolená – výlety;K015;dovolená – výlety;G10;Cestování
+drogerie;K016;drogerie;G04;Nákupy a osobní péče
+dárky;K017;dárky;G04;Nákupy a osobní péče
+důchod;K018;důchod;G01;Příjmy
+dům a zahrada;K019;dům a zahrada;G02;Bydlení a domácnost
+elektronika;K020;elektronika;G04;Nákupy a osobní péče
+energie;K021;energie;G02;Bydlení a domácnost
+fyzioterapie;K022;fyzioterapie;G06;Zdraví
+hračky;K024;hračky;G08;Vzdělávání a děti
+hry;K025;hry;G07;Sport, kultura a volný čas
+kadeřnictví;K027;kadeřnictví;G04;Nákupy a osobní péče
+kavárny;K028;kavárny a občerstvení;G03;Potraviny a stravování
+kavárny a občerstvení;K028;kavárny a občerstvení;G03;Potraviny a stravování
+kino;K029;kino;G07;Sport, kultura a volný čas
+knihy;K030;knihy;G07;Sport, kultura a volný čas
+koncerty;K031;koncerty;G07;Sport, kultura a volný čas
+kosmetické služby;K032;kosmetické služby;G04;Nákupy a osobní péče
+krmivo;K033;krmivo;G09;Zvířata
+kultura a volný čas;K034;kultura a volný čas;G07;Sport, kultura a volný čas
+léky;K036;léky;G06;Zdraví
+mytí auta;K037;mytí auta;G05;Doprava
+mzda;K038;mzda;G01;Příjmy
+neurčeno;K039;neurčeno;G99;Neurčeno
+nábytek;K040;nábytek;G02;Bydlení a domácnost
+nájem nebo hypotéka;K042;nájem nebo hypotéka;G02;Bydlení a domácnost
+oblečení;K043;oblečení;G04;Nákupy a osobní péče
+obuv;K044;obuv;G04;Nákupy a osobní péče
+opravy domácnosti;K045;opravy domácnosti;G02;Bydlení a domácnost
+optika;K046;optika;G06;Zdraví
+osobní převod;K047;osobní převod;G13;Převody a hotovost
+papírnictví a hračky;K048;papírnictví a hračky;G08;Vzdělávání a děti
+parkování;K049;parkování;G05;Doprava
+pohonné hmoty;K050;pohonné hmoty;G05;Doprava
+pojištění;K051;pojištění;G12;Finance a pojištění
+potraviny;K052;potraviny;G03;Potraviny a stravování
+poštovné;K053;poštovné a zásilky;G14;Ostatní služby a dary
+poštovné a zásilky;K053;poštovné a zásilky;G14;Ostatní služby a dary
+prádelna;K054;prádelna;G02;Bydlení a domácnost
+právní služby;K055;právní služby;G14;Ostatní služby a dary
+psychoterapie;K056;psychoterapie;G06;Zdraví
+péče o děti;K057;péče o děti;G08;Vzdělávání a děti
+péče o zvířata;K058;péče o zvířata;G09;Zvířata
+předplatné;K059;předplatné;G11;Komunikace a digitální služby
+příjmy z podnikání;K061;příjmy z podnikání;G01;Příjmy
+restaurace;K062;restaurace;G03;Potraviny a stravování
+rodičovský příspěvek;K063;rodičovský příspěvek;G01;Příjmy
+rozvoz jídla;K064;rozvoz jídla;G03;Potraviny a stravování
+servis spotřebičů;K065;servis spotřebičů;G02;Bydlení a domácnost
+smíšený maloobchod;K066;smíšený maloobchod;G04;Nákupy a osobní péče
+sport;K069;sport;G07;Sport, kultura a volný čas
+sport a wellness;K070;sport a wellness;G07;Sport, kultura a volný čas
+sportovní vybavení;K071;sportovní vybavení;G07;Sport, kultura a volný čas
+stipendium a brigáda;K072;stipendium a brigáda;G01;Příjmy
+taxi;K073;taxi;G05;Doprava
+telefon a internet;K074;telefon a internet;G11;Komunikace a digitální služby
+veterinář;K075;veterinář;G09;Zvířata
+veřejná doprava;K076;veřejná doprava;G05;Doprava
+vlak;K078;vlak;G05;Doprava
+vratka nákupu;K079;vratka nákupu;G13;Převody a hotovost
+vzdělávání;K080;vzdělávání;G08;Vzdělávání a děti
+výběr hotovosti;K081;výběr hotovosti;G13;Převody a hotovost
+zahrada;K083;zahrada;G02;Bydlení a domácnost
+zubař;K085;zubař;G06;Zdraví
+úklidové služby;K086;úklidové služby;G02;Bydlení a domácnost
+účetnictví;K088;účetnictví;G14;Ostatní služby a dary
+školní potřeby;K089;školní potřeby;G08;Vzdělávání a děti

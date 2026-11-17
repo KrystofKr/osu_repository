@@ -1,0 +1,2 @@
+# Preserve the byte-identical provenance snapshots, including their CRLF endings.
+data/source/xllma/*.csv -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

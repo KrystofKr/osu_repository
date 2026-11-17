@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "deep-bank"
+version = "0.2.0"
+description = "Reproducible development generator for Czech transaction classification"
+readme = "README.rst"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+deep-bank = "deep_bank.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,90 @@
+Kod kategorie;Kategorie;Kod hlavni kategorie;Hlavni kategorie;Cetnost originalni radky;Cetnost originalni identifikatory;Cetnost synteticke radky;Cetnost synteticke identifikatory;Cetnost spolecne radky;Podil originalni procent;Podil synteticke procent;Podil spolecne procent
+K001;autoservis;G05;Doprava;0;0;40;40;40;0,00;0,44;0,38
+K002;bankovní poplatky;G12;Finance a pojištění;0;0;0;0;0;0,00;0,00;0,00
+K003;cestovní pojištění;G10;Cestování;0;0;70;70;70;0,00;0,78;0,66
+K004;charita;G14;Ostatní služby a dary;0;0;29;29;29;0,00;0,32;0,27
+K005;chovatelské potřeby;G09;Zvířata;17;17;0;0;17;1,05;0,00;0,16
+K006;daň z úroku;G12;Finance a pojištění;0;0;0;0;0;0,00;0,00;0,00
+K007;divadlo;G07;Sport, kultura a volný čas;0;0;63;63;63;0,00;0,70;0,59
+K008;dividendy;G12;Finance a pojištění;0;0;0;0;0;0,00;0,00;0,00
+K009;domácí potřeby;G02;Bydlení a domácnost;0;0;60;60;60;0,00;0,67;0,56
+K010;dovolená – letenky;G10;Cestování;0;0;68;68;68;0,00;0,76;0,64
+K011;dovolená – pronájem auta;G10;Cestování;0;0;70;70;70;0,00;0,78;0,66
+K012;dovolená – stravování;G10;Cestování;0;0;70;70;70;0,00;0,78;0,66
+K013;dovolená – suvenýry;G10;Cestování;0;0;70;70;70;0,00;0,78;0,66
+K014;dovolená – ubytování;G10;Cestování;0;0;70;70;70;0,00;0,78;0,66
+K015;dovolená – výlety;G10;Cestování;0;0;70;70;70;0,00;0,78;0,66
+K016;drogerie;G04;Nákupy a osobní péče;0;0;120;120;120;0,00;1,33;1,13
+K017;dárky;G04;Nákupy a osobní péče;4;4;65;65;69;0,25;0,72;0,65
+K018;důchod;G01;Příjmy;0;0;58;58;58;0,00;0,64;0,55
+K019;dům a zahrada;G02;Bydlení a domácnost;28;28;0;0;28;1,72;0,00;0,26
+K020;elektronika;G04;Nákupy a osobní péče;0;0;48;48;48;0,00;0,53;0,45
+K021;energie;G02;Bydlení a domácnost;135;135;684;684;819;8,31;7,60;7,71
+K022;fyzioterapie;G06;Zdraví;0;0;28;28;28;0,00;0,31;0,26
+K023;hotelové služby;G10;Cestování;0;0;0;0;0;0,00;0,00;0,00
+K024;hračky;G08;Vzdělávání a děti;0;0;77;77;77;0,00;0,86;0,72
+K025;hry;G07;Sport, kultura a volný čas;9;9;63;63;72;0,55;0,70;0,68
+K026;investice;G12;Finance a pojištění;0;0;0;0;0;0,00;0,00;0,00
+K027;kadeřnictví;G04;Nákupy a osobní péče;0;0;48;48;48;0,00;0,53;0,45
+K028;kavárny a občerstvení;G03;Potraviny a stravování;19;19;194;194;213;1,17;2,16;2,00
+K029;kino;G07;Sport, kultura a volný čas;0;0;62;62;62;0,00;0,69;0,58
+K030;knihy;G07;Sport, kultura a volný čas;0;0;98;98;98;0,00;1,09;0,92
+K031;koncerty;G07;Sport, kultura a volný čas;0;0;67;67;67;0,00;0,74;0,63
+K032;kosmetické služby;G04;Nákupy a osobní péče;0;0;28;28;28;0,00;0,31;0,26
+K033;krmivo;G09;Zvířata;0;0;80;80;80;0,00;0,89;0,75
+K034;kultura a volný čas;G07;Sport, kultura a volný čas;30;30;0;0;30;1,85;0,00;0,28
+K035;květiny;G04;Nákupy a osobní péče;0;0;0;0;0;0,00;0,00;0,00
+K036;léky;G06;Zdraví;18;18;88;88;106;1,11;0,98;1,00
+K037;mytí auta;G05;Doprava;0;0;38;38;38;0,00;0,42;0,36
+K038;mzda;G01;Příjmy;69;69;464;464;533;4,25;5,16;5,02
+K039;neurčeno;G99;Neurčeno;786;786;0;0;786;48,37;0,00;7,40
+K040;nábytek;G02;Bydlení a domácnost;0;0;23;23;23;0,00;0,26;0,22
+K041;náhrada výdajů;G01;Příjmy;0;0;0;0;0;0,00;0,00;0,00
+K042;nájem nebo hypotéka;G02;Bydlení a domácnost;0;0;696;696;696;0,00;7,73;6,55
+K043;oblečení;G04;Nákupy a osobní péče;0;0;100;100;100;0,00;1,11;0,94
+K044;obuv;G04;Nákupy a osobní péče;0;0;44;44;44;0,00;0,49;0,41
+K045;opravy domácnosti;G02;Bydlení a domácnost;0;0;29;29;29;0,00;0,32;0,27
+K046;optika;G06;Zdraví;0;0;38;38;38;0,00;0,42;0,36
+K047;osobní převod;G13;Převody a hotovost;24;24;168;168;192;1,48;1,87;1,81
+K048;papírnictví a hračky;G08;Vzdělávání a děti;14;14;0;0;14;0,86;0,00;0,13
+K049;parkování;G05;Doprava;0;0;115;115;115;0,00;1,28;1,08
+K050;pohonné hmoty;G05;Doprava;0;0;130;130;130;0,00;1,44;1,22
+K051;pojištění;G12;Finance a pojištění;145;145;684;684;829;8,92;7,60;7,80
+K052;potraviny;G03;Potraviny a stravování;123;123;704;704;827;7,57;7,82;7,78
+K053;poštovné a zásilky;G14;Ostatní služby a dary;13;13;53;53;66;0,80;0,59;0,62
+K054;prádelna;G02;Bydlení a domácnost;0;0;24;24;24;0,00;0,27;0,23
+K055;právní služby;G14;Ostatní služby a dary;0;0;39;39;39;0,00;0,43;0,37
+K056;psychoterapie;G06;Zdraví;0;0;21;21;21;0,00;0,23;0,20
+K057;péče o děti;G08;Vzdělávání a děti;0;0;61;61;61;0,00;0,68;0,57
+K058;péče o zvířata;G09;Zvířata;0;0;28;28;28;0,00;0,31;0,26
+K059;předplatné;G11;Komunikace a digitální služby;0;0;684;684;684;0,00;7,60;6,44
+K060;přijatý úrok;G12;Finance a pojištění;0;0;0;0;0;0,00;0,00;0,00
+K061;příjmy z podnikání;G01;Příjmy;0;0;58;58;58;0,00;0,64;0,55
+K062;restaurace;G03;Potraviny a stravování;71;71;274;274;345;4,37;3,04;3,25
+K063;rodičovský příspěvek;G01;Příjmy;0;0;58;58;58;0,00;0,64;0,55
+K064;rozvoz jídla;G03;Potraviny a stravování;22;22;124;124;146;1,35;1,38;1,37
+K065;servis spotřebičů;G02;Bydlení a domácnost;0;0;23;23;23;0,00;0,26;0,22
+K066;smíšený maloobchod;G04;Nákupy a osobní péče;9;9;0;0;9;0,55;0,00;0,08
+K067;směna měn;G13;Převody a hotovost;0;0;0;0;0;0,00;0,00;0,00
+K068;splátka úvěru;G12;Finance a pojištění;0;0;0;0;0;0,00;0,00;0,00
+K069;sport;G07;Sport, kultura a volný čas;0;0;93;93;93;0,00;1,03;0,88
+K070;sport a wellness;G07;Sport, kultura a volný čas;10;10;0;0;10;0,62;0,00;0,09
+K071;sportovní vybavení;G07;Sport, kultura a volný čas;0;0;71;71;71;0,00;0,79;0,67
+K072;stipendium a brigáda;G01;Příjmy;0;0;58;58;58;0,00;0,64;0,55
+K073;taxi;G05;Doprava;0;0;57;57;57;0,00;0,63;0,54
+K074;telefon a internet;G11;Komunikace a digitální služby;0;0;684;684;684;0,00;7,60;6,44
+K075;veterinář;G09;Zvířata;0;0;40;40;40;0,00;0,44;0,38
+K076;veřejná doprava;G05;Doprava;15;15;216;216;231;0,92;2,40;2,17
+K077;vklad hotovosti;G13;Převody a hotovost;0;0;0;0;0;0,00;0,00;0,00
+K078;vlak;G05;Doprava;21;21;104;104;125;1,29;1,16;1,18
+K079;vratka nákupu;G13;Převody a hotovost;16;16;80;80;96;0,98;0,89;0,90
+K080;vzdělávání;G08;Vzdělávání a děti;13;13;61;61;74;0,80;0,68;0,70
+K081;výběr hotovosti;G13;Převody a hotovost;14;14;113;113;127;0,86;1,26;1,20
+K082;výživa a doplňky;G06;Zdraví;0;0;0;0;0;0,00;0,00;0,00
+K083;zahrada;G02;Bydlení a domácnost;0;0;59;59;59;0,00;0,66;0,56
+K084;zdravotní péče;G06;Zdraví;0;0;0;0;0;0,00;0,00;0,00
+K085;zubař;G06;Zdraví;0;0;21;21;21;0,00;0,23;0,20
+K086;úklidové služby;G02;Bydlení a domácnost;0;0;63;63;63;0,00;0,70;0,59
+K087;úroky z úvěru;G12;Finance a pojištění;0;0;0;0;0;0,00;0,00;0,00
+K088;účetnictví;G14;Ostatní služby a dary;0;0;37;37;37;0,00;0,41;0,35
+K089;školní potřeby;G08;Vzdělávání a děti;0;0;75;75;75;0,00;0,83;0,71

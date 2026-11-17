@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "version": "0.2.0",
+  "phase": "development",
+  "rows": 120,
+  "accounts": 6,
+  "start_date": "2026-11-01",
+  "end_date": "2026-11-17",
+  "seeds": {
+    "events": 17001,
+    "rendering": 17002,
+    "split": 17003
+  },
+  "missing_amount_rate": 0.05,
+  "categories": [
+    {
+      "id": "K052",
+      "minimum_cents": 10000,
+      "maximum_cents": 200000,
+      "items": [
+        "pečivo a mléko",
+        "ovoce a zelenina",
+        "rýže a těstoviny"
+      ]
+    },
+    {
+      "id": "K020",
+      "minimum_cents": 50000,
+      "maximum_cents": 1000000,
+      "items": [
+        "počítačový monitor",
+        "LCD monitor",
+        "monitor k počítači"
+      ]
+    },
+    {
+      "id": "K009",
+      "minimum_cents": 15000,
+      "maximum_cents": 700000,
+      "items": [
+        "kuchyňské nádobí",
+        "hrnec na vaření",
+        "kuchyňské náčiní"
+      ]
+    }
+  ],
+  "templates": {
+    "dev-order": {
+      "description": "Objednávka: {item}",
+      "message": "VS {reference}"
+    },
+    "dev-invoice": {
+      "description": "",
+      "message": "Úhrada za {item}; reference platby {reference}"
+    },
+    "dev-purchase": {
+      "description": "{item} – nákup",
+      "message": ""
+    }
+  },
+  "assumptions": [
+    "Vyvážené tři kategorie jsou technická zkouška, nikoli odhad reálných četností.",
+    "Cenové intervaly a podíl chybějících částek jsou modelové předpoklady.",
+    "Popisy zboží jsou záměrně pozorovatelné; realističnost řídkých poznámek a další rodiny přijdou v etapě 0.3.",
+    "Obchodníci i rodiny jsou pouze vývojové identity, nejsou rezervovanými finálními testy."
+  ]
+}

@@ -1,0 +1,1961 @@
+{
+  "schema_version": 1,
+  "source_path": "XLLMA/project/scripts/merchant_catalog.json",
+  "source_sha256": "1a5dec33b5f32b4a5438421c5f95b97726227c81d285691022c7f89876f038a3",
+  "purpose": "Historický inventář pro audit proveditelnosti, nikoli schválený katalog XDEEP.",
+  "current_verification": false,
+  "identity_independence_verified": false,
+  "private_transaction_data_used": false,
+  "fictional_names_omitted": true,
+  "entries": [
+    {
+      "inventory_id": "L0001",
+      "category_id": "K052",
+      "legacy_category_name": "potraviny",
+      "public_name": "Albert",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.albert.cz/"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0002",
+      "category_id": "K052",
+      "legacy_category_name": "potraviny",
+      "public_name": "Lidl",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official_indexed",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.lidl.cz/c/kategorie/s10004543"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0003",
+      "category_id": "K052",
+      "legacy_category_name": "potraviny",
+      "public_name": "Tesco Supermarket Milovice",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://itesco.cz/prodejny/milovice/arm%C3%A1dn%C3%AD-192"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0004",
+      "category_id": "K052",
+      "legacy_category_name": "potraviny",
+      "public_name": "Rohlík.cz",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.rohlik.cz/cs-CZ/zachran-a-usetri"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0005",
+      "category_id": "K052",
+      "legacy_category_name": "potraviny",
+      "public_name": "BILLA Praha Blox",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.billa.cz/letaky-billa"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0006",
+      "category_id": "K052",
+      "legacy_category_name": "potraviny",
+      "public_name": "PENNY Milovice Armádní",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_partner",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.traficon.cz/prodejny/tabak-traficon-penny-milovice-armadni"
+      ],
+      "review_candidate": false,
+      "rejection_reasons": [
+        "no_historical_official_verification"
+      ]
+    },
+    {
+      "inventory_id": "L0007",
+      "category_id": "K016",
+      "legacy_category_name": "drogerie",
+      "public_name": "dm drogerie markt",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.dm.cz/"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0008",
+      "category_id": "K062",
+      "legacy_category_name": "restaurace",
+      "public_name": "Kantýna",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.kantyna.ambi.cz/"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0009",
+      "category_id": "K062",
+      "legacy_category_name": "restaurace",
+      "public_name": "Bageterie Boulevard",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.bb.cz/"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0010",
+      "category_id": "K062",
+      "legacy_category_name": "restaurace",
+      "public_name": "Burger King",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official_indexed",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://burgerking.cz/cs/menu/section-b745a262-e894-4dd8-a2c8-a402d8648b8c"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0011",
+      "category_id": "K062",
+      "legacy_category_name": "restaurace",
+      "public_name": "Lokál U Jiráta",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://zapojse.ambi.cz/lokal-u-jirata"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0012",
+      "category_id": "K062",
+      "legacy_category_name": "restaurace",
+      "public_name": "Takumi Ramen Kitchen Praha",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.takumiramennoodles.com/"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0013",
+      "category_id": "K062",
+      "legacy_category_name": "restaurace",
+      "public_name": "Phở Bar",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://phobar.cz/"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0014",
+      "category_id": "K028",
+      "legacy_category_name": "kavárny",
+      "public_name": "Vagon kafe Praha Nové Město",
+      "origin": "public-catalog",
+      "historical_verification_status": "historical",
+      "historical_category_fit": "plausible",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": false,
+      "recorded_sources": [
+        "https://en.firmy.cz/company/612371-vagon-kafe-praha-nove-mesto.html"
+      ],
+      "review_candidate": false,
+      "rejection_reasons": [
+        "disabled_in_xllma",
+        "no_historical_official_verification",
+        "category_fit_not_confirmed"
+      ]
+    },
+    {
+      "inventory_id": "L0015",
+      "category_id": "K028",
+      "legacy_category_name": "kavárny",
+      "public_name": "Parlor Café Praha Karlín",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_directory",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.firmy.cz/detail/13023305-parlor-cafe-praha-karlin.html"
+      ],
+      "review_candidate": false,
+      "rejection_reasons": [
+        "no_historical_official_verification"
+      ]
+    },
+    {
+      "inventory_id": "L0016",
+      "category_id": "K028",
+      "legacy_category_name": "kavárny",
+      "public_name": "Cake Art",
+      "origin": "public-catalog",
+      "historical_verification_status": "ambiguous",
+      "historical_category_fit": "unsupported",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": false,
+      "recorded_sources": [
+        "https://shop.pragueweddings.com/cs/cake-art-t%C5%99inec"
+      ],
+      "review_candidate": false,
+      "rejection_reasons": [
+        "disabled_in_xllma",
+        "no_historical_official_verification",
+        "category_fit_not_confirmed"
+      ]
+    },
+    {
+      "inventory_id": "L0017",
+      "category_id": "K028",
+      "legacy_category_name": "kavárny",
+      "public_name": "Cactus Cafe Praha Braník",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_directory",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.firmy.cz/detail/13322703-cactus-cafe-praha-branik.html"
+      ],
+      "review_candidate": false,
+      "rejection_reasons": [
+        "no_historical_official_verification"
+      ]
+    },
+    {
+      "inventory_id": "L0018",
+      "category_id": "K028",
+      "legacy_category_name": "kavárny",
+      "public_name": "mamacoffee",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.mamacoffee.cz/"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0019",
+      "category_id": "K064",
+      "legacy_category_name": "rozvoz jídla",
+      "public_name": "speedlo",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://speedlopro.cz/"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0020",
+      "category_id": "K043",
+      "legacy_category_name": "oblečení",
+      "public_name": "DECATHLON",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.decathlon.cz/vsechny-sporty/sportovni-obleceni"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0021",
+      "category_id": "K043",
+      "legacy_category_name": "oblečení",
+      "public_name": "H&M",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www2.hm.com/cs_cz/index.html"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0022",
+      "category_id": "K044",
+      "legacy_category_name": "obuv",
+      "public_name": "DEICHMANN",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.deichmann.com/cs-cz/"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0023",
+      "category_id": "K044",
+      "legacy_category_name": "obuv",
+      "public_name": "BAŤA",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.bata.com/cz/zeny/obuv/"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0024",
+      "category_id": "K020",
+      "legacy_category_name": "elektronika",
+      "public_name": "Alza.cz",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "plausible",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.alza.cz/"
+      ],
+      "review_candidate": false,
+      "rejection_reasons": [
+        "category_fit_not_confirmed"
+      ]
+    },
+    {
+      "inventory_id": "L0025",
+      "category_id": "K020",
+      "legacy_category_name": "elektronika",
+      "public_name": "Alza.cz",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "plausible",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.alza.cz/"
+      ],
+      "review_candidate": false,
+      "rejection_reasons": [
+        "category_fit_not_confirmed"
+      ]
+    },
+    {
+      "inventory_id": "L0026",
+      "category_id": "K020",
+      "legacy_category_name": "elektronika",
+      "public_name": "Alza.cz",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "plausible",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.alza.cz/"
+      ],
+      "review_candidate": false,
+      "rejection_reasons": [
+        "category_fit_not_confirmed"
+      ]
+    },
+    {
+      "inventory_id": "L0027",
+      "category_id": "K040",
+      "legacy_category_name": "nábytek",
+      "public_name": "IKEA",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.ikea.com/cz/cs/"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0028",
+      "category_id": "K009",
+      "legacy_category_name": "domácí potřeby",
+      "public_name": "Action",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.action.com/cs-cz/"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0029",
+      "category_id": "K009",
+      "legacy_category_name": "domácí potřeby",
+      "public_name": "BAUHAUS",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.bauhaus.cz/"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0030",
+      "category_id": "K009",
+      "legacy_category_name": "domácí potřeby",
+      "public_name": "HORNBACH",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.hornbach.cz/sluzby/montazni-servis/"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0031",
+      "category_id": "K045",
+      "legacy_category_name": "opravy domácnosti",
+      "public_name": "HORNBACH",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.hornbach.cz/sluzby/montazni-servis/"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0032",
+      "category_id": "K086",
+      "legacy_category_name": "úklidové služby",
+      "public_name": "Youklid",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://youklid.cz/"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0033",
+      "category_id": "K027",
+      "legacy_category_name": "kadeřnictví",
+      "public_name": "KLIER",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.klier.cz/o-nas"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0034",
+      "category_id": "K032",
+      "legacy_category_name": "kosmetické služby",
+      "public_name": "Slevomat.cz",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official_indexed",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.slevomat.cz/akce/2418996-omlazeni-pleti-osetreni-vc-sera-s-lososi-dna?filteredCategoryId=246"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0035",
+      "category_id": "K054",
+      "legacy_category_name": "prádelna",
+      "public_name": "5àsec",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.5asec.com/en/content/our-concept"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0036",
+      "category_id": "K065",
+      "legacy_category_name": "servis spotřebičů",
+      "public_name": "Bosch",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.bosch-home.com/cz/cs/services"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0037",
+      "category_id": "K036",
+      "legacy_category_name": "léky",
+      "public_name": "Dr. Max",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.drmax.cz/"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0038",
+      "category_id": "K036",
+      "legacy_category_name": "léky",
+      "public_name": "Lékárna ISCARE",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.iscare.cz/"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0039",
+      "category_id": "K036",
+      "legacy_category_name": "léky",
+      "public_name": "Lékárna ROYALE s.r.o.",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.lekarnaroyale.cz/"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0040",
+      "category_id": "K085",
+      "legacy_category_name": "zubař",
+      "public_name": "Canadian Medical",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.canadian.cz/cs/sluzby/zachovna-stomatologie/"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0041",
+      "category_id": "K022",
+      "legacy_category_name": "fyzioterapie",
+      "public_name": "Canadian Medical",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.canadian.cz/cs/specializace/fyzioterapie/"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0042",
+      "category_id": "K046",
+      "legacy_category_name": "optika",
+      "public_name": "Fielmann",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.fielmann.cz/"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0043",
+      "category_id": "K056",
+      "legacy_category_name": "psychoterapie",
+      "public_name": "Hedepy",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://hedepy.cz/o-terapii/co-je-to-psychoterapie-a-pro-koho-je-urcena"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0044",
+      "category_id": "K076",
+      "legacy_category_name": "veřejná doprava",
+      "public_name": "PID Lítačka",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.pidlitacka.cz/cs/faq/user-account"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0045",
+      "category_id": "K076",
+      "legacy_category_name": "veřejná doprava",
+      "public_name": "Operátor ICT / PID Lítačka",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://operatorict.cz/kariera"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0046",
+      "category_id": "K076",
+      "legacy_category_name": "veřejná doprava",
+      "public_name": "Dopravní podnik hl. m. Prahy",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.dpp.cz/"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0047",
+      "category_id": "K078",
+      "legacy_category_name": "vlak",
+      "public_name": "České dráhy",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.cd.cz/eshop/"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0048",
+      "category_id": "K078",
+      "legacy_category_name": "vlak",
+      "public_name": "České dráhy",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.cd.cz/eshop/"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0049",
+      "category_id": "K078",
+      "legacy_category_name": "vlak",
+      "public_name": "RegioJet",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official_indexed",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://regiojet.cz/"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0050",
+      "category_id": "K073",
+      "legacy_category_name": "taxi",
+      "public_name": "BOLT.EU",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://bolt.eu/en/support/"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0051",
+      "category_id": "K050",
+      "legacy_category_name": "pohonné hmoty",
+      "public_name": "Shell",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.shell.cz/"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0052",
+      "category_id": "K001",
+      "legacy_category_name": "autoservis",
+      "public_name": "BestDrive",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.bestdrive.cz/branches/bestdrive-cr-vysoke-myto-prazska.html"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0053",
+      "category_id": "K049",
+      "legacy_category_name": "parkování",
+      "public_name": "Technická správa komunikací hl. m. Prahy",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://cdn.parking.praha.eu/parking-praha/2026/02/TSK-cenik-parkovani-od-1.4.2026.pdf"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0054",
+      "category_id": "K037",
+      "legacy_category_name": "mytí auta",
+      "public_name": "IMO Car Wash",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://app.imocarwash.com/cz/cs"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0055",
+      "category_id": "K069",
+      "legacy_category_name": "sport",
+      "public_name": "Aquapalace Praha",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "plausible",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.aquapalace.cz/"
+      ],
+      "review_candidate": false,
+      "rejection_reasons": [
+        "category_fit_not_confirmed"
+      ]
+    },
+    {
+      "inventory_id": "L0056",
+      "category_id": "K069",
+      "legacy_category_name": "sport",
+      "public_name": "Svět wellness s.r.o. / Infinit Sen",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "unsupported",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": false,
+      "recorded_sources": [
+        "https://sen.infinit.cz/files/reklamacni-rad-sw.pdf"
+      ],
+      "review_candidate": false,
+      "rejection_reasons": [
+        "disabled_in_xllma",
+        "category_fit_not_confirmed"
+      ]
+    },
+    {
+      "inventory_id": "L0057",
+      "category_id": "K069",
+      "legacy_category_name": "sport",
+      "public_name": "Form Factory",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.formfactory.cz/"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0058",
+      "category_id": "K071",
+      "legacy_category_name": "sportovní vybavení",
+      "public_name": "DECATHLON",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.decathlon.cz/vsechny-sporty/sportovni-obleceni"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0059",
+      "category_id": "K071",
+      "legacy_category_name": "sportovní vybavení",
+      "public_name": "SPORTISIMO",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.sportisimo.cz/sporty/"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0060",
+      "category_id": "K029",
+      "legacy_category_name": "kino",
+      "public_name": "Cinema City",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.cinemacity.cz/"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0061",
+      "category_id": "K007",
+      "legacy_category_name": "divadlo",
+      "public_name": "GoOut",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "plausible",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://goout.net/cs/"
+      ],
+      "review_candidate": false,
+      "rejection_reasons": [
+        "category_fit_not_confirmed"
+      ]
+    },
+    {
+      "inventory_id": "L0062",
+      "category_id": "K031",
+      "legacy_category_name": "koncerty",
+      "public_name": "GoOut",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "plausible",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://goout.net/cs/"
+      ],
+      "review_candidate": false,
+      "rejection_reasons": [
+        "category_fit_not_confirmed"
+      ]
+    },
+    {
+      "inventory_id": "L0063",
+      "category_id": "K031",
+      "legacy_category_name": "koncerty",
+      "public_name": "Storm Club Prague",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_directory",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://ra.co/clubs/87559"
+      ],
+      "review_candidate": false,
+      "rejection_reasons": [
+        "no_historical_official_verification"
+      ]
+    },
+    {
+      "inventory_id": "L0064",
+      "category_id": "K030",
+      "legacy_category_name": "knihy",
+      "public_name": "Luxor",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.luxor.cz/pobocky"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0065",
+      "category_id": "K025",
+      "legacy_category_name": "hry",
+      "public_name": "Steam",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://store.steampowered.com/"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0066",
+      "category_id": "K025",
+      "legacy_category_name": "hry",
+      "public_name": "GAMIVO",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.gamivo.com/"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0067",
+      "category_id": "K025",
+      "legacy_category_name": "hry",
+      "public_name": "Epic Games Store",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://store.epicgames.com/"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0068",
+      "category_id": "K025",
+      "legacy_category_name": "hry",
+      "public_name": "Xzone",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.xzone.cz/"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0069",
+      "category_id": "K080",
+      "legacy_category_name": "vzdělávání",
+      "public_name": "Codecademy",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.codecademy.com/"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0070",
+      "category_id": "K080",
+      "legacy_category_name": "vzdělávání",
+      "public_name": "Isibalo",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.isibalo.com/"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0071",
+      "category_id": "K089",
+      "legacy_category_name": "školní potřeby",
+      "public_name": "Papirnictvi Litomerice",
+      "origin": "public-catalog",
+      "historical_verification_status": "ambiguous",
+      "historical_category_fit": "unsupported",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": false,
+      "recorded_sources": [
+        "https://www.leal.cz/papirnictvi/kontakt"
+      ],
+      "review_candidate": false,
+      "rejection_reasons": [
+        "disabled_in_xllma",
+        "no_historical_official_verification",
+        "category_fit_not_confirmed"
+      ]
+    },
+    {
+      "inventory_id": "L0072",
+      "category_id": "K089",
+      "legacy_category_name": "školní potřeby",
+      "public_name": "Hračky a papír, Všetaty",
+      "origin": "public-catalog",
+      "historical_verification_status": "partial",
+      "historical_category_fit": "unsupported",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": false,
+      "recorded_sources": [
+        "https://www.cylex.cz/vsetaty-stredocesky-kraj/hra%C4%8Dky%2Ba%2Bpap%C3%ADr-390104.html"
+      ],
+      "review_candidate": false,
+      "rejection_reasons": [
+        "disabled_in_xllma",
+        "no_historical_official_verification",
+        "category_fit_not_confirmed"
+      ]
+    },
+    {
+      "inventory_id": "L0073",
+      "category_id": "K089",
+      "legacy_category_name": "školní potřeby",
+      "public_name": "LEAL Papírnictví",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.leal.cz/papirnictvi/kontakt"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0074",
+      "category_id": "K057",
+      "legacy_category_name": "péče o děti",
+      "public_name": null,
+      "origin": "fictional-person",
+      "historical_verification_status": "fictional_person",
+      "historical_category_fit": "synthetic_context",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [],
+      "review_candidate": false,
+      "rejection_reasons": [
+        "not_a_public_entity",
+        "missing_public_identity",
+        "no_historical_official_verification",
+        "category_fit_not_confirmed",
+        "no_recorded_source"
+      ]
+    },
+    {
+      "inventory_id": "L0075",
+      "category_id": "K024",
+      "legacy_category_name": "hračky",
+      "public_name": "Hračky a papír, Všetaty",
+      "origin": "public-catalog",
+      "historical_verification_status": "partial",
+      "historical_category_fit": "unsupported",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": false,
+      "recorded_sources": [
+        "https://www.cylex.cz/vsetaty-stredocesky-kraj/hra%C4%8Dky%2Ba%2Bpap%C3%ADr-390104.html"
+      ],
+      "review_candidate": false,
+      "rejection_reasons": [
+        "disabled_in_xllma",
+        "no_historical_official_verification",
+        "category_fit_not_confirmed"
+      ]
+    },
+    {
+      "inventory_id": "L0076",
+      "category_id": "K024",
+      "legacy_category_name": "hračky",
+      "public_name": "Dráčik",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.dracik.cz/"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0077",
+      "category_id": "K075",
+      "legacy_category_name": "veterinář",
+      "public_name": "Super zoo veterina",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.superzoo.cz/sluzby/"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0078",
+      "category_id": "K033",
+      "legacy_category_name": "krmivo",
+      "public_name": "Super zoo",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.superzoo.cz/"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0079",
+      "category_id": "K033",
+      "legacy_category_name": "krmivo",
+      "public_name": "Super zoo",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.superzoo.cz/"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0080",
+      "category_id": "K033",
+      "legacy_category_name": "krmivo",
+      "public_name": "Super zoo",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.superzoo.cz/"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0081",
+      "category_id": "K058",
+      "legacy_category_name": "péče o zvířata",
+      "public_name": null,
+      "origin": "fictional-person",
+      "historical_verification_status": "fictional_person",
+      "historical_category_fit": "synthetic_context",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [],
+      "review_candidate": false,
+      "rejection_reasons": [
+        "not_a_public_entity",
+        "missing_public_identity",
+        "no_historical_official_verification",
+        "category_fit_not_confirmed",
+        "no_recorded_source"
+      ]
+    },
+    {
+      "inventory_id": "L0082",
+      "category_id": "K083",
+      "legacy_category_name": "zahrada",
+      "public_name": "HORNBACH",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.hornbach.cz/sluzby/montazni-servis/"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0083",
+      "category_id": "K017",
+      "legacy_category_name": "dárky",
+      "public_name": "Alza.cz",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "plausible",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.alza.cz/"
+      ],
+      "review_candidate": false,
+      "rejection_reasons": [
+        "category_fit_not_confirmed"
+      ]
+    },
+    {
+      "inventory_id": "L0084",
+      "category_id": "K017",
+      "legacy_category_name": "dárky",
+      "public_name": "SONNENTOR",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.sonnentor.com/cs-cz"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0085",
+      "category_id": "K017",
+      "legacy_category_name": "dárky",
+      "public_name": "Alchemistr",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "plausible",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://alchemistr.cz/"
+      ],
+      "review_candidate": false,
+      "rejection_reasons": [
+        "category_fit_not_confirmed"
+      ]
+    },
+    {
+      "inventory_id": "L0086",
+      "category_id": "K004",
+      "legacy_category_name": "charita",
+      "public_name": "Člověk v tísni",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.clovekvtisni.cz/"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0087",
+      "category_id": "K055",
+      "legacy_category_name": "právní služby",
+      "public_name": "Dostupný advokát",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://dostupnyadvokat.cz/sluzby/firma"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0088",
+      "category_id": "K088",
+      "legacy_category_name": "účetnictví",
+      "public_name": "Účetnictví Praha s.r.o.",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.ucetnictvi-praha.eu/ucetnictvi/"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0089",
+      "category_id": "K053",
+      "legacy_category_name": "poštovné",
+      "public_name": "Česká pošta",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.ceskaposta.cz/"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0090",
+      "category_id": "K053",
+      "legacy_category_name": "poštovné",
+      "public_name": "Zásilkovna",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.zasilkovna.cz/"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0091",
+      "category_id": "K053",
+      "legacy_category_name": "poštovné",
+      "public_name": "PPL CZ",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.ppl.cz/"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0092",
+      "category_id": "K053",
+      "legacy_category_name": "poštovné",
+      "public_name": "DPD",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.dpd.com/cz/cs/"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0093",
+      "category_id": "K021",
+      "legacy_category_name": "energie",
+      "public_name": "ČEZ Prodej, a.s.",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.cez.cz/cs/podpora/elektrina"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0094",
+      "category_id": "K074",
+      "legacy_category_name": "telefon a internet",
+      "public_name": "O2 Czech Republic a.s.",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.o2.cz/osobni"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0095",
+      "category_id": "K059",
+      "legacy_category_name": "předplatné",
+      "public_name": "Netflix",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.netflix.com/cz/"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0096",
+      "category_id": "K051",
+      "legacy_category_name": "pojištění",
+      "public_name": "Generali Česká pojišťovna",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.generaliceska.cz/"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0097",
+      "category_id": "K003",
+      "legacy_category_name": "cestovní pojištění",
+      "public_name": "Generali Česká pojišťovna",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.generaliceska.cz/cestovni-pojisteni"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0098",
+      "category_id": "K010",
+      "legacy_category_name": "dovolená – letenky",
+      "public_name": "Ryanair",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://help.ryanair.com/hc/cs/categories/38653074432913-Digit%C3%A1ln%C3%AD-Palubn%C3%AD-Letenky"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0099",
+      "category_id": "K014",
+      "legacy_category_name": "dovolená – ubytování",
+      "public_name": "Booking.com",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://news.booking.com/fast-facts"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0100",
+      "category_id": "K011",
+      "legacy_category_name": "dovolená – pronájem auta",
+      "public_name": "Sixt",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.sixt.cz/"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0101",
+      "category_id": "K012",
+      "legacy_category_name": "dovolená – stravování",
+      "public_name": "McDonald’s Paris",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official_indexed",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.mcdonalds.fr/liste-restaurants-mcdonalds-france"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0102",
+      "category_id": "K015",
+      "legacy_category_name": "dovolená – výlety",
+      "public_name": "GetYourGuide",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.getyourguide.com/"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0103",
+      "category_id": "K013",
+      "legacy_category_name": "dovolená – suvenýry",
+      "public_name": "Louvre Shop",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://boutique.louvre.fr/en/"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0104",
+      "category_id": "K018",
+      "legacy_category_name": "důchod",
+      "public_name": "ČSSZ",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.cssz.gov.cz/web/cz/podani-zadosti-o-duchod2"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0105",
+      "category_id": "K063",
+      "legacy_category_name": "rodičovský příspěvek",
+      "public_name": "Úřad práce ČR",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.uradprace.cz/cms/documents/8d9a01e2-e69e-5fcd-e11f-17d9a295c970/UP-Rodicovsky-prispevek-2022-12-nastenka.pdf"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0106",
+      "category_id": "K038",
+      "legacy_category_name": "mzda",
+      "public_name": null,
+      "origin": "public-catalog",
+      "historical_verification_status": "accounting_label",
+      "historical_category_fit": "synthetic_context",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [],
+      "review_candidate": false,
+      "rejection_reasons": [
+        "not_a_public_entity",
+        "missing_public_identity",
+        "no_historical_official_verification",
+        "category_fit_not_confirmed",
+        "no_recorded_source"
+      ]
+    },
+    {
+      "inventory_id": "L0107",
+      "category_id": "K072",
+      "legacy_category_name": "stipendium a brigáda",
+      "public_name": "Fakulta stavební ČVUT v Praze",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "plausible",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://portal.fsv.cvut.cz/student/bakalmag/stipend.php"
+      ],
+      "review_candidate": false,
+      "rejection_reasons": [
+        "category_fit_not_confirmed"
+      ]
+    },
+    {
+      "inventory_id": "L0108",
+      "category_id": "K061",
+      "legacy_category_name": "příjmy z podnikání",
+      "public_name": "Union Film s.r.o.",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "plausible",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://obchod.mojekino.cz/obchodni-podminky"
+      ],
+      "review_candidate": false,
+      "rejection_reasons": [
+        "category_fit_not_confirmed"
+      ]
+    },
+    {
+      "inventory_id": "L0109",
+      "category_id": "K079",
+      "legacy_category_name": "vratka nákupu",
+      "public_name": "Alza.cz",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "plausible",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.alza.cz/"
+      ],
+      "review_candidate": false,
+      "rejection_reasons": [
+        "category_fit_not_confirmed"
+      ]
+    },
+    {
+      "inventory_id": "L0110",
+      "category_id": "K079",
+      "legacy_category_name": "vratka nákupu",
+      "public_name": "Steam",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://store.steampowered.com/"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0111",
+      "category_id": "K079",
+      "legacy_category_name": "vratka nákupu",
+      "public_name": "Operátor ICT / PID Lítačka",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://operatorict.cz/kariera"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0112",
+      "category_id": "K081",
+      "legacy_category_name": "výběr hotovosti",
+      "public_name": "Komerční banka",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.kb.cz/cs/pobocky-a-bankomaty"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0113",
+      "category_id": "K081",
+      "legacy_category_name": "výběr hotovosti",
+      "public_name": "Komerční banka",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.kb.cz/cs/pobocky-a-bankomaty"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0114",
+      "category_id": "K081",
+      "legacy_category_name": "výběr hotovosti",
+      "public_name": "Komerční banka",
+      "origin": "public-catalog",
+      "historical_verification_status": "verified_official",
+      "historical_category_fit": "confirmed",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [
+        "https://www.kb.cz/cs/pobocky-a-bankomaty"
+      ],
+      "review_candidate": true,
+      "rejection_reasons": []
+    },
+    {
+      "inventory_id": "L0115",
+      "category_id": "K042",
+      "legacy_category_name": "nájem nebo hypotéka",
+      "public_name": null,
+      "origin": "fictional-person",
+      "historical_verification_status": "fictional_person",
+      "historical_category_fit": "synthetic_context",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [],
+      "review_candidate": false,
+      "rejection_reasons": [
+        "not_a_public_entity",
+        "missing_public_identity",
+        "no_historical_official_verification",
+        "category_fit_not_confirmed",
+        "no_recorded_source"
+      ]
+    },
+    {
+      "inventory_id": "L0116",
+      "category_id": "K042",
+      "legacy_category_name": "nájem nebo hypotéka",
+      "public_name": null,
+      "origin": "fictional-person",
+      "historical_verification_status": "fictional_person",
+      "historical_category_fit": "synthetic_context",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [],
+      "review_candidate": false,
+      "rejection_reasons": [
+        "not_a_public_entity",
+        "missing_public_identity",
+        "no_historical_official_verification",
+        "category_fit_not_confirmed",
+        "no_recorded_source"
+      ]
+    },
+    {
+      "inventory_id": "L0117",
+      "category_id": "K042",
+      "legacy_category_name": "nájem nebo hypotéka",
+      "public_name": null,
+      "origin": "fictional-person",
+      "historical_verification_status": "fictional_person",
+      "historical_category_fit": "synthetic_context",
+      "historical_checked_on": "2026-10-07",
+      "historical_enabled": true,
+      "recorded_sources": [],
+      "review_candidate": false,
+      "rejection_reasons": [
+        "not_a_public_entity",
+        "missing_public_identity",
+        "no_historical_official_verification",
+        "category_fit_not_confirmed",
+        "no_recorded_source"
+      ]
+    }
+  ]
+}

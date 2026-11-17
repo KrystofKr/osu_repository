@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "source": "ARES, veřejná projekce pouze potřebných údajů o právnických osobách",
+  "records": [
+    {
+      "ico": "27082440",
+      "legal_name": "Alza.cz a.s.",
+      "registry_status": "AKTIVNI",
+      "registry_updated": "2026-07-24",
+      "checked_on": "2026-11-17",
+      "source_url": "https://ares.gov.cz/ekonomicke-subjekty-v-be/rest/ekonomicke-subjekty/27082440"
+    },
+    {
+      "ico": "03024130",
+      "legal_name": "VELKÁ PECKA s.r.o.",
+      "registry_status": "AKTIVNI",
+      "registry_updated": "2026-10-09",
+      "checked_on": "2026-11-17",
+      "source_url": "https://ares.gov.cz/ekonomicke-subjekty-v-be/rest/ekonomicke-subjekty/03024130"
+    }
+  ]
+}

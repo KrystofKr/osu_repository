@@ -1,0 +1,16 @@
+Kod hlavni kategorie;Hlavni kategorie;Pocet kategorii;Cetnost originalni radky;Cetnost originalni identifikatory;Cetnost synteticke radky;Cetnost synteticke identifikatory;Cetnost spolecne radky
+G01;Příjmy;6;69;69;696;696;765
+G02;Bydlení a domácnost;10;163;163;1661;1661;1824
+G03;Potraviny a stravování;4;235;235;1296;1296;1531
+G04;Nákupy a osobní péče;9;13;13;453;453;466
+G05;Doprava;7;36;36;700;700;736
+G06;Zdraví;7;18;18;196;196;214
+G07;Sport, kultura a volný čas;9;49;49;517;517;566
+G08;Vzdělávání a děti;5;27;27;274;274;301
+G09;Zvířata;4;17;17;148;148;165
+G10;Cestování;8;0;0;488;488;488
+G11;Komunikace a digitální služby;2;0;0;1368;1368;1368
+G12;Finance a pojištění;8;145;145;684;684;829
+G13;Převody a hotovost;5;54;54;361;361;415
+G14;Ostatní služby a dary;4;13;13;158;158;171
+G99;Neurčeno;1;786;786;0;0;786

@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "version": "0.2.0",
+  "state": "draft",
+  "registries_state": "development_only",
+  "selection_split": "validation_joint",
+  "group_keys": [
+    "account_id",
+    "event_id",
+    "series_id"
+  ],
+  "audit_after_preprocessing": true,
+  "novelty_unit": {
+    "merchant": "Právní subjekt, značka, pobočky a všechny aliasy.",
+    "template": "Rodina významově a konstrukčně příbuzných formulací, nikoli vyplněný řetězec."
+  },
+  "conditions": {
+    "train": {
+      "merchant_pool": "train",
+      "template_pool": "train"
+    },
+    "validation_joint": {
+      "merchant_pool": "validation",
+      "template_pool": "validation"
+    },
+    "test_main": {
+      "merchant_pool": "train",
+      "template_pool": "train"
+    },
+    "test_new_merchants": {
+      "merchant_pool": "test",
+      "template_pool": "train"
+    },
+    "test_new_templates": {
+      "merchant_pool": "train",
+      "template_pool": "test"
+    },
+    "test_joint": {
+      "merchant_pool": "test",
+      "template_pool": "test"
+    }
+  },
+  "registries": {
+    "development": {
+      "merchant_ids": [
+        "merchant-alza",
+        "merchant-rohlik"
+      ],
+      "template_family_ids": [
+        "dev-order",
+        "dev-invoice",
+        "dev-purchase"
+      ]
+    },
+    "train": {
+      "merchant_ids": [],
+      "template_family_ids": []
+    },
+    "validation": {
+      "merchant_ids": [],
+      "template_family_ids": []
+    },
+    "test": {
+      "merchant_ids": [],
+      "template_family_ids": []
+    }
+  },
+  "minimum_examples_per_class": {
+    "train": null,
+    "validation_joint": null,
+    "test_main": null,
+    "test_new_merchants": null,
+    "test_new_templates": null,
+    "test_joint": null
+  },
+  "support_policy": "Konkrétní pozitivní minima všech tříd a podmínek uzavřít na syntetickém vývojovém pilotu; null znamená NEUZAVŘENO, nikoli nulu.",
+  "real_test": {
+    "all_rows": 1625,
+    "unique_source_ids": 1592,
+    "paired_operations": 33,
+    "prediction_unit": "bank_statement_row",
+    "annotation_statuses": [
+      "in_scope",
+      "ambiguous",
+      "out_of_scope"
+    ],
+    "used_for_selection": false
+  },
+  "final_freeze_required": [
+    "taxonomy",
+    "generator",
+    "preprocessing",
+    "registries",
+    "minimum_examples_per_class",
+    "annotation_policy"
+  ],
+  "feasibility_requirements": {
+    "merchant_pool_minima": {
+      "train": 1,
+      "validation": 1,
+      "test": 1
+    },
+    "template_pool_minima": {
+      "train": 1,
+      "validation": 1,
+      "test": 1
+    },
+    "meaning": "Pouze strukturální nutná minima, nikoli dostatečné vzorky pro trénování; development se do finálních rezervací nezapočítává.",
+    "independent_identity": "Právní subjekt a propojená značka/pobočky/aliasy jsou jedna konzervativní identita; odlišný zápis názvu není nový obchodník."
+  }
+}

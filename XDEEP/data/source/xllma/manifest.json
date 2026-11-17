@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "source_project": "XLLMA",
+  "snapshot_on": "2026-11-17",
+  "source_paths": {
+    "category_dictionary.csv": "XLLMA/data/dictionaries/category_dictionary.csv",
+    "main_category_dictionary.csv": "XLLMA/data/dictionaries/main_category_dictionary.csv",
+    "category_mapping.csv": "XLLMA/data/dictionaries/category_mapping.csv"
+  },
+  "files": {
+    "category_dictionary.csv": "84f7ec361aeab6c6a362d8c1834cbe2bbcd9e1090b64f97e81652f935b862a9d",
+    "main_category_dictionary.csv": "a6daf8b74c2613279e51126e5550e5a5efab9d7f98c989546f10f233164c2153",
+    "category_mapping.csv": "22db5b0d6559540eb840b453fc0ae5582a46597158b16770dd03b6be8b2430b0",
+    "catalog_inventory.json": "24149a60c5ca2f8ea740a98d305111f573756484ec25dadfdedf3efb6b8d3e1f"
+  },
+  "source_code_hashes": {
+    "XLLMA/project/scripts/build_category_dictionaries.py": "15c55bc6f0f45ea36960c06f7cbe845b49b40674e013bb8c156e123c9e95fd56",
+    "XLLMA/project/scripts/classify_all_llm.py": "5f63d34b521638dba165b2c8895af1e51bc2892a9d70e7cb38b31c5ed4a8a083"
+  },
+  "frequency_semantics": {
+    "original": "Heuristické štítky současné syntetické reference, nikoli původní soukromé transakce ani gold labely.",
+    "synthetic": "Štítky původního generátoru XLLMA, nikoli podpora nové generace XDEEP.",
+    "use_for_training_or_final_support": false
+  }
+}

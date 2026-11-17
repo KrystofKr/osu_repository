@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "version": "0.2.0",
+  "phase": "development",
+  "checked_on": "2026-11-17",
+  "merchants": [
+    {
+      "id": "merchant-alza",
+      "ico": "27082440",
+      "legal_name": "Alza.cz a.s.",
+      "brand": "Alza.cz",
+      "aliases": [
+        "Alza.cz",
+        "ALZA.CZ"
+      ],
+      "is_fictional": false,
+      "bank_descriptor_verified": false,
+      "size_band": "unknown",
+      "size_evidence": "Velikostní ukazatel zatím nezjišťován; není to malá firma jen kvůli jedné pobočce.",
+      "official_identity_url": "https://www.alza.cz/obchodni-podminky-art10.htm",
+      "category_evidence": [
+        {
+          "category_id": "K020",
+          "source_url": "https://www.alza.cz/lcd-monitory/18842948.htm",
+          "summary": "Oficiální nabídka počítačových monitorů."
+        },
+        {
+          "category_id": "K009",
+          "source_url": "https://www.alza.cz/dum-a-domaci-potreby/nase-znacky/18857643-e71.htm",
+          "summary": "Oficiální nabídka nádobí a kuchyňského náčiní."
+        }
+      ]
+    },
+    {
+      "id": "merchant-rohlik",
+      "ico": "03024130",
+      "legal_name": "VELKÁ PECKA s.r.o.",
+      "brand": "Rohlik.cz",
+      "aliases": [
+        "Rohlik.cz",
+        "ROHLIK.CZ"
+      ],
+      "is_fictional": false,
+      "bank_descriptor_verified": false,
+      "size_band": "unknown",
+      "size_evidence": "Velikostní ukazatel zatím nezjišťován; plné zastoupení velikostí přijde v etapě 0.2.",
+      "official_identity_url": "https://www.rohlik.cz/stranka/kontakt",
+      "category_evidence": [
+        {
+          "category_id": "K052",
+          "source_url": "https://www.rohlik.cz/c300101000-bakery",
+          "summary": "Oficiální nabídka pečiva; další potravinový sortiment dokládá doplňkový zdroj."
+        }
+      ],
+      "additional_sources": [
+        "https://www.rohlik.cz/c300105000-mlecne-a-chlazene?orderBy=price",
+        "https://cdn.rohlik.cz/files/finance/Rohlik_prospekt_publikace_v2.pdf"
+      ]
+    }
+  ],
+  "limitations": [
+    "Dvě vývojové firmy nepokrývají původní slovník 89 kategorií ani rezervované identity; finální cílové třídy nejsou uzamčené.",
+    "Názvy firem a nabídka jsou ověřené; všechny platby, částky a texty jsou syntetické.",
+    "Aliasy jsou modelované zápisy značek, nikoli ověřené bankovní descriptory.",
+    "Nabídka ověřena k 2026-11-17; nevydává se za důkaz každé historické objednávky."
+  ]
+}

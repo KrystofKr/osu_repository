@@ -1,0 +1,1627 @@
+{
+  "schema_version": 2,
+  "version": "0.2.0",
+  "state": "draft",
+  "real_data_used_for_design": false,
+  "input_fields": [
+    "booked_date",
+    "counterparty_name",
+    "amount",
+    "currency",
+    "transaction_type",
+    "description",
+    "message"
+  ],
+  "scope": "Původní slovník XLLMA je zachován celý; finální podporované cílové třídy se uzamknou po syntetickém pilotu.",
+  "provenance": {
+    "source": "data/source/xllma/manifest.json",
+    "definitions": "Nová pracovní upřesnění XDEEP od asistenta; pozitivní i hraniční příklady jsou vymyšlené, nikoli reálné transakce.",
+    "source_vocabulary_unchanged": true
+  },
+  "groups": [
+    {
+      "id": "G01",
+      "name": "Příjmy"
+    },
+    {
+      "id": "G02",
+      "name": "Bydlení a domácnost"
+    },
+    {
+      "id": "G03",
+      "name": "Potraviny a stravování"
+    },
+    {
+      "id": "G04",
+      "name": "Nákupy a osobní péče"
+    },
+    {
+      "id": "G05",
+      "name": "Doprava"
+    },
+    {
+      "id": "G06",
+      "name": "Zdraví"
+    },
+    {
+      "id": "G07",
+      "name": "Sport, kultura a volný čas"
+    },
+    {
+      "id": "G08",
+      "name": "Vzdělávání a děti"
+    },
+    {
+      "id": "G09",
+      "name": "Zvířata"
+    },
+    {
+      "id": "G10",
+      "name": "Cestování"
+    },
+    {
+      "id": "G11",
+      "name": "Komunikace a digitální služby"
+    },
+    {
+      "id": "G12",
+      "name": "Finance a pojištění"
+    },
+    {
+      "id": "G13",
+      "name": "Převody a hotovost"
+    },
+    {
+      "id": "G14",
+      "name": "Ostatní služby a dary"
+    },
+    {
+      "id": "G99",
+      "name": "Neurčeno"
+    }
+  ],
+  "annotation_statuses": {
+    "in_scope": "Jedna kandidátní kategorie je obhajitelná ze sedmi očištěných polí a patří do předem uzamčené cílové množiny; primární metriky.",
+    "ambiguous": "Nedostatek důkazů, rozpory či více nerozlišitelných kategorií; label=null, případně legacy_label=K039; vykázat ve všech řádcích a pokrytí.",
+    "out_of_scope": "Známý účel mimo uzamčenou cílovou množinu; label=null, známý legacy_label lze ponechat; vykázat ve všech řádcích a pokrytí."
+  },
+  "output_class_policy": {
+    "final_target_ids": null,
+    "state": "pending_development_pilot",
+    "candidate_role": "candidate",
+    "legacy_unknown_id": "K039",
+    "legacy_unknown_is_model_target": false,
+    "roles": {
+      "candidate": "Zachovaná kategorie k ověření katalogem, pozorovatelností a podporou; sama není příslibem finální třídy.",
+      "outside_synthetic_scope": "Zůstává v původním slovníku, ale nelze ji vyrábět pomocí pouze firemních protistran.",
+      "annotation_only": "Historický evidenční štítek nejistoty; nejde automaticky o naučenou výstupní třídu."
+    }
+  },
+  "decision_order": [
+    "Nejprve rozhodni, co je doloženo ze sedmi očištěných polí; vzpomínka, scénář nebo jiný řádek nejsou modelový vstup.",
+    "Typ operace a výslovná refundace, hotovost, měnová konverze, poplatek, daň či úrok mají přednost před oborem protistrany.",
+    "Výslovný účel dovolené u odpovídající služby (K010–K015) má přednost před běžnou věcnou službou; datum, měna ani hotel samy dovolenou nedokládají.",
+    "Výslovný nákup dárku K017 má přednost před věcným zbožím; charita K004 a dovolenkový suvenýr K013 mají samostatná pravidla.",
+    "Konkrétní položka/služba má přednost před širokou kategorií provozovny; rozliš například K083/K019, K085/K084, K078/K076 a K024/K048.",
+    "Doložený víceúčelový maloobchod bez určitelného obsahu je K066 (specializované papírnictví/hračky K048); neznámá platební brána je ambiguous.",
+    "Potravinářský sortiment podporuje K052 jen bez rozporu s konkrétní položkou či smíšeným obsahem; samotná lékárna neprokazuje léčivo K036.",
+    "Rozpor mezi různými stejně silnými důkazy nebo nerozlišený balík neslučitelných účelů označ ambiguous; nerozhoduj podle částky či jména člověka.",
+    "Soukromý převod K047 ponech v soupisu jako známý účel mimo firemní syntetický rozsah; nepřeváděj jej na obchodníka.",
+    "Po zmrazení je in_scope omezeno pevnou cílovou množinou; známé nezahrnuté účely out_of_scope a neurčitelné ambiguous zůstávají ve výkazu."
+  ],
+  "categories": [
+    {
+      "id": "K001",
+      "name": "autoservis",
+      "group_id": "G05",
+      "synthetic_role": "candidate",
+      "definition": "Oprava, diagnostika nebo pravidelný servis motorového vozidla.",
+      "required_evidence": [
+        "Popis autoservisního úkonu nebo jednoúčelová autoservisní služba."
+      ],
+      "positive_examples": [
+        "Výměna brzd a servis automobilu"
+      ],
+      "insufficient_examples": [
+        "Obecná platba čerpací stanici"
+      ],
+      "boundary_rule": "Palivo K050, samotné mytí K037 a parkování K049; servis domácího spotřebiče K065."
+    },
+    {
+      "id": "K002",
+      "name": "bankovní poplatky",
+      "group_id": "G12",
+      "synthetic_role": "candidate",
+      "definition": "Samostatně vyúčtovaný poplatek za bankovní nebo platební službu.",
+      "required_evidence": [
+        "Typ operace poplatek nebo výslovný bankovní poplatek v textu."
+      ],
+      "positive_examples": [
+        "Poplatek za vedení účtu"
+      ],
+      "insufficient_examples": [
+        "Platba bance bez určení produktu"
+      ],
+      "boundary_rule": "Úroky z úvěru K087, splátka úvěru K068 a daň z úroku K006 mají samostatné třídy."
+    },
+    {
+      "id": "K003",
+      "name": "cestovní pojištění",
+      "group_id": "G10",
+      "synthetic_role": "candidate",
+      "definition": "Pojistné výslovně za cestovní pojištění.",
+      "required_evidence": [
+        "Text nebo doložený produkt uvádí cestovní pojištění."
+      ],
+      "positive_examples": [
+        "Cestovní pojištění na zahraniční pobyt"
+      ],
+      "insufficient_examples": [
+        "Platba pojišťovně bez druhu pojištění"
+      ],
+      "boundary_rule": "Výslovný cestovní produkt má přednost před obecným pojištěním K051."
+    },
+    {
+      "id": "K004",
+      "name": "charita",
+      "group_id": "G14",
+      "synthetic_role": "candidate",
+      "definition": "Výslovný dobročinný dar nebo příspěvek na charitativní účel.",
+      "required_evidence": [
+        "Doložený dobročinný příjemce a darovací účel, nebo výslovný charitativní příspěvek."
+      ],
+      "positive_examples": [
+        "Dar na humanitární pomoc"
+      ],
+      "insufficient_examples": [
+        "Platba neziskové organizaci za vstupenku"
+      ],
+      "boundary_rule": "Nákup zboží jako dárek K017; ne každá úhrada neziskové organizaci je charita."
+    },
+    {
+      "id": "K005",
+      "name": "chovatelské potřeby",
+      "group_id": "G09",
+      "synthetic_role": "candidate",
+      "definition": "Chovatelské potřeby kromě samostatně určeného krmiva a služeb.",
+      "required_evidence": [
+        "Popis potřeb pro zvířata nebo doložený chovatelský sortiment bez bližšího rozlišení."
+      ],
+      "positive_examples": [
+        "Vodítko a pelíšek pro psa"
+      ],
+      "insufficient_examples": [
+        "Platba veterinární ordinaci bez popisu"
+      ],
+      "boundary_rule": "Výslovné krmivo K033, veterinární péče K075 a neklinická služba pro zvíře K058."
+    },
+    {
+      "id": "K006",
+      "name": "daň z úroku",
+      "group_id": "G12",
+      "synthetic_role": "candidate",
+      "definition": "Bankou sražená daň z přijatého úroku.",
+      "required_evidence": [
+        "Typ nebo text výslovně identifikuje srážkovou daň z úroku."
+      ],
+      "positive_examples": [
+        "Srážková daň z úroku na spořicím účtu"
+      ],
+      "insufficient_examples": [
+        "Obecná platba finančnímu úřadu"
+      ],
+      "boundary_rule": "Přijatý úrok K060; jiné daně se do této třídy nepřevádějí."
+    },
+    {
+      "id": "K007",
+      "name": "divadlo",
+      "group_id": "G07",
+      "synthetic_role": "candidate",
+      "definition": "Vstupné nebo předplatné na výslovně určené divadelní představení.",
+      "required_evidence": [
+        "Druh akce divadlo je znám ze vstupu nebo jednoúčelové nabídky."
+      ],
+      "positive_examples": [
+        "Vstupenka na divadelní představení"
+      ],
+      "insufficient_examples": [
+        "Platba univerzálnímu prodejci vstupenek"
+      ],
+      "boundary_rule": "Kino K029 a koncert K031; kulturní akce bez známého druhu K034."
+    },
+    {
+      "id": "K008",
+      "name": "dividendy",
+      "group_id": "G12",
+      "synthetic_role": "candidate",
+      "definition": "Přijatý výnos výslovně vyplacený jako dividenda nebo podíl na zisku.",
+      "required_evidence": [
+        "Text určuje dividendu a při dostupné částce odpovídá příjmu."
+      ],
+      "positive_examples": [
+        "Výplata dividendy"
+      ],
+      "insufficient_examples": [
+        "Příchozí převod od obchodní společnosti"
+      ],
+      "boundary_rule": "Mzda K038, prodej či nákup investice K026 a bankovní úrok K060 nejsou dividendou."
+    },
+    {
+      "id": "K009",
+      "name": "domácí potřeby",
+      "group_id": "G02",
+      "synthetic_role": "candidate",
+      "definition": "Běžné neelektrické domácí a kuchyňské potřeby.",
+      "required_evidence": [
+        "Konkrétní domácí náčiní nebo doložená jednoúčelová nabídka těchto potřeb."
+      ],
+      "positive_examples": [
+        "Kuchyňské nádobí a hrnec na vaření"
+      ],
+      "insufficient_examples": [
+        "Obecná objednávka u víceúčelového e-shopu"
+      ],
+      "boundary_rule": "Nábytek K040, elektrospotřebiče K020, drogerie K016 a stavební materiál K019."
+    },
+    {
+      "id": "K010",
+      "name": "dovolená – letenky",
+      "group_id": "G10",
+      "synthetic_role": "candidate",
+      "definition": "Letenka s výslovně doloženým kontextem dovolené.",
+      "required_evidence": [
+        "Letecká přeprava a dovolenkový účel jsou dostupné v povolených polích."
+      ],
+      "positive_examples": [
+        "Letenky na dovolenou"
+      ],
+      "insufficient_examples": [
+        "Obecná platba aerolince bez účelu cesty"
+      ],
+      "boundary_rule": "Dovolenkový kontext se nedoplňuje ze vzpomínky ani z data; běžný vlak K078."
+    },
+    {
+      "id": "K011",
+      "name": "dovolená – pronájem auta",
+      "group_id": "G10",
+      "synthetic_role": "candidate",
+      "definition": "Pronájem automobilu s výslovně doloženým kontextem dovolené.",
+      "required_evidence": [
+        "Text identifikuje půjčení vozidla a dovolenou."
+      ],
+      "positive_examples": [
+        "Pronájem auta během dovolené"
+      ],
+      "insufficient_examples": [
+        "Platba autopůjčovně bez kontextu cesty"
+      ],
+      "boundary_rule": "Taxi K073, oprava vlastního vozidla K001; samotný název půjčovny neprokazuje dovolenou."
+    },
+    {
+      "id": "K012",
+      "name": "dovolená – stravování",
+      "group_id": "G10",
+      "synthetic_role": "candidate",
+      "definition": "Stravování s výslovně doloženým kontextem dovolené.",
+      "required_evidence": [
+        "Gastronomická úhrada a dovolená jsou uvedeny v pozorovatelném textu."
+      ],
+      "positive_examples": [
+        "Večeře během dovolené"
+      ],
+      "insufficient_examples": [
+        "Restaurace v cizí měně bez dalšího kontextu"
+      ],
+      "boundary_rule": "Při výslovné dovolené má přednost před K062/K028/K064; samotná cizí měna nestačí."
+    },
+    {
+      "id": "K013",
+      "name": "dovolená – suvenýry",
+      "group_id": "G10",
+      "synthetic_role": "candidate",
+      "definition": "Výslovný nákup suvenýrů z dovolené.",
+      "required_evidence": [
+        "Text určuje suvenýr i dovolenkový kontext."
+      ],
+      "positive_examples": [
+        "Suvenýry z dovolené"
+      ],
+      "insufficient_examples": [
+        "Nákup v zahraničním obchodě"
+      ],
+      "boundary_rule": "Přednost před obecným dárkem K017 pouze s doloženým kontextem; jinak rozhoduje známé zboží."
+    },
+    {
+      "id": "K014",
+      "name": "dovolená – ubytování",
+      "group_id": "G10",
+      "synthetic_role": "candidate",
+      "definition": "Ubytování s výslovně doloženým dovolenkovým účelem.",
+      "required_evidence": [
+        "Text určuje ubytování a dovolenou, nikoli pouze jméno hotelu."
+      ],
+      "positive_examples": [
+        "Ubytování na dovolené"
+      ],
+      "insufficient_examples": [
+        "Obecná platba hotelu"
+      ],
+      "boundary_rule": "Známá hotelová služba bez dovolenkového účelu K023; nájem bydlení K042."
+    },
+    {
+      "id": "K015",
+      "name": "dovolená – výlety",
+      "group_id": "G10",
+      "synthetic_role": "candidate",
+      "definition": "Výlet nebo zážitková aktivita s výslovně doloženým kontextem dovolené.",
+      "required_evidence": [
+        "Text uvádí výlet či zážitek během dovolené."
+      ],
+      "positive_examples": [
+        "Výlet lodí během dovolené"
+      ],
+      "insufficient_examples": [
+        "Vstupenka do muzea bez kontextu cesty"
+      ],
+      "boundary_rule": "Přednost před K034 jen při uvedené dovolené; letenka K010 a ubytování K014 zůstávají zvlášť."
+    },
+    {
+      "id": "K016",
+      "name": "drogerie",
+      "group_id": "G04",
+      "synthetic_role": "candidate",
+      "definition": "Hygienické, kosmetické nebo čisticí spotřební zboží.",
+      "required_evidence": [
+        "Doložený drogerijní sortiment nebo explicitní popis přípravků."
+      ],
+      "positive_examples": [
+        "Šampon a prací prostředek"
+      ],
+      "insufficient_examples": [
+        "Platba lékárně bez rozlišení léků a kosmetiky"
+      ],
+      "boundary_rule": "Léky K036, doplňky výživy K082, kosmetická služba K032 a úklidová služba K086."
+    },
+    {
+      "id": "K017",
+      "name": "dárky",
+      "group_id": "G04",
+      "synthetic_role": "candidate",
+      "definition": "Nákup zboží výslovně označeného jako dárek.",
+      "required_evidence": [
+        "Dárkový účel je uveden v některém ze sedmi polí."
+      ],
+      "positive_examples": [
+        "Dárek k narozeninám – kniha"
+      ],
+      "insufficient_examples": [
+        "Nákup knihy bez zmínky o dárku"
+      ],
+      "boundary_rule": "Výslovný dárek má přednost před věcným zbožím; charitativní dar K004 a suvenýr z dovolené K013."
+    },
+    {
+      "id": "K018",
+      "name": "důchod",
+      "group_id": "G01",
+      "synthetic_role": "candidate",
+      "definition": "Přijatá platba výslovně identifikovaná jako důchod.",
+      "required_evidence": [
+        "Doložený důchodový účel; instituce sama neprokazuje druh každé platby."
+      ],
+      "positive_examples": [
+        "Výplata starobního důchodu"
+      ],
+      "insufficient_examples": [
+        "Příchozí platba instituce bez určení dávky"
+      ],
+      "boundary_rule": "Rodičovský příspěvek K063 a mzda K038; institucionální protistrany vyžadují rozhodnutí o rozsahu generátoru."
+    },
+    {
+      "id": "K019",
+      "name": "dům a zahrada",
+      "group_id": "G02",
+      "synthetic_role": "candidate",
+      "definition": "Stavební materiál, nářadí a obecný hobby sortiment pro dům a zahradu.",
+      "required_evidence": [
+        "Popis hobby nebo stavebního nákupu, případně doložený širší hobby sortiment."
+      ],
+      "positive_examples": [
+        "Nářadí a stavební materiál pro dům"
+      ],
+      "insufficient_examples": [
+        "Platba univerzálnímu e-shopu bez obsahu"
+      ],
+      "boundary_rule": "Výslovně zahradní rostliny či pěstování K083, domácí náčiní K009, oprava jako služba K045."
+    },
+    {
+      "id": "K020",
+      "name": "elektronika",
+      "group_id": "G04",
+      "synthetic_role": "candidate",
+      "definition": "Počítače, spotřební elektronika a elektrické domácí spotřebiče.",
+      "required_evidence": [
+        "Konkrétní elektrické zařízení nebo doložený jednoúčelový prodejce elektroniky."
+      ],
+      "positive_examples": [
+        "Počítačový monitor"
+      ],
+      "insufficient_examples": [
+        "Obecná platba víceúčelovému e-shopu"
+      ],
+      "boundary_rule": "Neelektrické domácí potřeby K009, servis spotřebiče K065; výslovné předplatné digitální služby K059."
+    },
+    {
+      "id": "K021",
+      "name": "energie",
+      "group_id": "G02",
+      "synthetic_role": "candidate",
+      "definition": "Dodávky elektřiny, plynu, tepla, vody a související provozní zálohy.",
+      "required_evidence": [
+        "Produkt nebo popis určuje energii či vodné/stočné."
+      ],
+      "positive_examples": [
+        "Záloha na elektřinu"
+      ],
+      "insufficient_examples": [
+        "Platba správci bez rozpisu účelu"
+      ],
+      "boundary_rule": "Nájem či hypotéka K042, telefon a internet K074; smíšenou nerozlišenou úhradu nenutit do jedné třídy."
+    },
+    {
+      "id": "K022",
+      "name": "fyzioterapie",
+      "group_id": "G06",
+      "synthetic_role": "candidate",
+      "definition": "Fyzioterapeutická nebo rehabilitační zdravotní služba.",
+      "required_evidence": [
+        "Popis léčebné rehabilitace/fyzioterapie nebo doložená konkrétní služba."
+      ],
+      "positive_examples": [
+        "Fyzioterapie kolene"
+      ],
+      "insufficient_examples": [
+        "Wellness pobyt bez zdravotního účelu"
+      ],
+      "boundary_rule": "Nezdravotní wellness K070; obecná zdravotní služba bez přesnějšího oboru K084."
+    },
+    {
+      "id": "K023",
+      "name": "hotelové služby",
+      "group_id": "G10",
+      "synthetic_role": "candidate",
+      "definition": "Hotelová či ubytovací služba bez doloženého dovolenkového účelu nebo přesnějšího rozlišení hotelové služby.",
+      "required_evidence": [
+        "Hotelový účel je doložen, ale text neumožňuje přesnější podporovanou kategorii."
+      ],
+      "positive_examples": [
+        "Úhrada hotelových služeb"
+      ],
+      "insufficient_examples": [
+        "Neznámá platební brána bez identifikace hotelu"
+      ],
+      "boundary_rule": "Výslovné ubytování na dovolené K014; známá restaurace v hotelu K062; dlouhodobý nájem K042."
+    },
+    {
+      "id": "K024",
+      "name": "hračky",
+      "group_id": "G08",
+      "synthetic_role": "candidate",
+      "definition": "Nákup výslovně určených hraček.",
+      "required_evidence": [
+        "Konkrétní hračka nebo doložený jednoúčelový hračkářský sortiment."
+      ],
+      "positive_examples": [
+        "Stavebnice pro děti"
+      ],
+      "insufficient_examples": [
+        "Platba smíšenému papírnictví bez položek"
+      ],
+      "boundary_rule": "Školní potřeby K089, nerozlišené papírnictví a hračky K048, videohra K025; výslovný dárek K017."
+    },
+    {
+      "id": "K025",
+      "name": "hry",
+      "group_id": "G07",
+      "synthetic_role": "candidate",
+      "definition": "Videohry, herní licence a výslovně určený herní obsah.",
+      "required_evidence": [
+        "Text či jednoúčelový herní prodejce určuje videohru/herní licenci."
+      ],
+      "positive_examples": [
+        "Licence počítačové hry"
+      ],
+      "insufficient_examples": [
+        "Platba digitálnímu tržišti bez určení produktu"
+      ],
+      "boundary_rule": "Hračka K024; pravidelné předplatné včetně herní služby K059 má přednost před jednorázovou licencí."
+    },
+    {
+      "id": "K026",
+      "name": "investice",
+      "group_id": "G12",
+      "synthetic_role": "candidate",
+      "definition": "Výslovný nákup, prodej nebo převod prostředků za účelem investice.",
+      "required_evidence": [
+        "Text nebo typ operace určuje investiční produkt, akcie či cenné papíry."
+      ],
+      "positive_examples": [
+        "Nákup podílových listů"
+      ],
+      "insufficient_examples": [
+        "Příchozí převod od finanční instituce"
+      ],
+      "boundary_rule": "Výplata dividend K008, bankovní úrok K060 a splátka úvěru K068 jsou samostatné."
+    },
+    {
+      "id": "K027",
+      "name": "kadeřnictví",
+      "group_id": "G04",
+      "synthetic_role": "candidate",
+      "definition": "Kadeřnické a holičské služby.",
+      "required_evidence": [
+        "Popis střihu, barvení vlasů či doložená kadeřnická služba."
+      ],
+      "positive_examples": [
+        "Střih vlasů"
+      ],
+      "insufficient_examples": [
+        "Nákup šamponu v salonu"
+      ],
+      "boundary_rule": "Kosmetická služba K032; nákup vlasové kosmetiky K016."
+    },
+    {
+      "id": "K028",
+      "name": "kavárny a občerstvení",
+      "group_id": "G03",
+      "synthetic_role": "candidate",
+      "definition": "Kavárenské služby a drobné občerstvení bez doložené dovolené či rozvozu.",
+      "required_evidence": [
+        "Popis kavárny, kávy či občerstvení nebo jednoúčelová gastronomická služba."
+      ],
+      "positive_examples": [
+        "Káva a zákusek v kavárně"
+      ],
+      "insufficient_examples": [
+        "Nerozlišená hotelová platba"
+      ],
+      "boundary_rule": "Restaurace K062, rozvoz připraveného jídla K064; výslovná dovolená K012 má přednost."
+    },
+    {
+      "id": "K029",
+      "name": "kino",
+      "group_id": "G07",
+      "synthetic_role": "candidate",
+      "definition": "Vstupné nebo předplatné na filmové promítání v kině.",
+      "required_evidence": [
+        "Druh služby kino je doložen ze vstupu."
+      ],
+      "positive_examples": [
+        "Vstupenka do kina"
+      ],
+      "insufficient_examples": [
+        "Platba univerzálnímu prodejci vstupenek"
+      ],
+      "boundary_rule": "Divadlo K007, koncert K031, digitální předplatné K059 a nerozlišená kulturní akce K034."
+    },
+    {
+      "id": "K030",
+      "name": "knihy",
+      "group_id": "G07",
+      "synthetic_role": "candidate",
+      "definition": "Nákup knih včetně jednorázové elektronické knihy.",
+      "required_evidence": [
+        "Text určuje knihu nebo doloženého jednoúčelového prodejce knih."
+      ],
+      "positive_examples": [
+        "Nákup románu"
+      ],
+      "insufficient_examples": [
+        "Platba univerzálnímu e-shopu"
+      ],
+      "boundary_rule": "Výslovné učební pomůcky K089, kurz K080, předplatné K059 a doložený dárek K017 mají přednost."
+    },
+    {
+      "id": "K031",
+      "name": "koncerty",
+      "group_id": "G07",
+      "synthetic_role": "candidate",
+      "definition": "Vstupné na výslovně určený koncert či hudební vystoupení.",
+      "required_evidence": [
+        "Druh akce koncert je znám ze vstupu."
+      ],
+      "positive_examples": [
+        "Vstupenka na koncert"
+      ],
+      "insufficient_examples": [
+        "Platba prodejci vstupenek bez druhu akce"
+      ],
+      "boundary_rule": "Divadlo K007, kino K029 a kulturní akce bez rozlišeného druhu K034."
+    },
+    {
+      "id": "K032",
+      "name": "kosmetické služby",
+      "group_id": "G04",
+      "synthetic_role": "candidate",
+      "definition": "Nezdravotní kosmetické služby, například manikúra a ošetření pleti.",
+      "required_evidence": [
+        "Konkrétní kosmetický úkon nebo doložená jednoúčelová služba."
+      ],
+      "positive_examples": [
+        "Kosmetické ošetření pleti"
+      ],
+      "insufficient_examples": [
+        "Nákup kosmetického přípravku"
+      ],
+      "boundary_rule": "Kosmetické zboží K016, kadeřnictví K027, zdravotní zákrok K084 a wellness K070."
+    },
+    {
+      "id": "K033",
+      "name": "krmivo",
+      "group_id": "G09",
+      "synthetic_role": "candidate",
+      "definition": "Krmivo a výživové produkty výslovně určené zvířatům.",
+      "required_evidence": [
+        "Text určuje krmivo, druh zvířete nebo jednoúčelový nákup krmiva."
+      ],
+      "positive_examples": [
+        "Granule pro psa"
+      ],
+      "insufficient_examples": [
+        "Potravina bez určení, že je pro zvíře"
+      ],
+      "boundary_rule": "Potřeby pro zvíře K005, veterinární léčba K075 a lidské potraviny K052."
+    },
+    {
+      "id": "K034",
+      "name": "kultura a volný čas",
+      "group_id": "G07",
+      "synthetic_role": "candidate",
+      "definition": "Doložená kulturní nebo volnočasová aktivita bez přesnější podporované podkategorie.",
+      "required_evidence": [
+        "Kulturní/volnočasový účel je znám, nikoli jen neznámý prodejce vstupenek."
+      ],
+      "positive_examples": [
+        "Vstup do muzea"
+      ],
+      "insufficient_examples": [
+        "Platba platební bráně bez účelu"
+      ],
+      "boundary_rule": "Známé kino K029, divadlo K007, koncert K031 či sport K069 mají přednost; dovolená s výletem K015."
+    },
+    {
+      "id": "K035",
+      "name": "květiny",
+      "group_id": "G04",
+      "synthetic_role": "candidate",
+      "definition": "Nákup květin, kytic a řezaných květin.",
+      "required_evidence": [
+        "Konkrétní květiny nebo doložený květinářský sortiment."
+      ],
+      "positive_examples": [
+        "Kytice řezaných květin"
+      ],
+      "insufficient_examples": [
+        "Platba zahradnictví bez určení sortimentu"
+      ],
+      "boundary_rule": "Pěstební rostliny a zahradní materiál K083; výslovný dárek K017 má přednost."
+    },
+    {
+      "id": "K036",
+      "name": "léky",
+      "group_id": "G06",
+      "synthetic_role": "candidate",
+      "definition": "Nákup výslovně určených léčiv.",
+      "required_evidence": [
+        "Popis léčiv nebo jednoznačně doložený léčivý produkt; samotná lékárna nestačí."
+      ],
+      "positive_examples": [
+        "Výdej předepsaných léčiv"
+      ],
+      "insufficient_examples": [
+        "Platba lékárně bez informace o nákupu"
+      ],
+      "boundary_rule": "Doplňky výživy K082 a kosmetika K016; zdravotní služba K084 není nákup léčiv."
+    },
+    {
+      "id": "K037",
+      "name": "mytí auta",
+      "group_id": "G05",
+      "synthetic_role": "candidate",
+      "definition": "Samostatné mytí nebo čištění motorového vozidla.",
+      "required_evidence": [
+        "Text nebo jednoúčelová služba určuje mytí auta."
+      ],
+      "positive_examples": [
+        "Mytí automobilu"
+      ],
+      "insufficient_examples": [
+        "Obecná platba čerpací stanici"
+      ],
+      "boundary_rule": "Mechanický autoservis K001, palivo K050 a úklid domácnosti K086."
+    },
+    {
+      "id": "K038",
+      "name": "mzda",
+      "group_id": "G01",
+      "synthetic_role": "candidate",
+      "definition": "Přijatá mzda nebo plat ze zaměstnání kromě výslovně označené brigády.",
+      "required_evidence": [
+        "Mzdový účel je doložen textem či typem platby; samotná firma jako plátce nestačí."
+      ],
+      "positive_examples": [
+        "Výplata mzdy za měsíc"
+      ],
+      "insufficient_examples": [
+        "Obecná příchozí platba firmy"
+      ],
+      "boundary_rule": "Výslovná brigáda/stipendium K072, náhrada výdajů K041, podnikatelský příjem K061 a vratka K079."
+    },
+    {
+      "id": "K039",
+      "name": "neurčeno",
+      "group_id": "G99",
+      "synthetic_role": "annotation_only",
+      "definition": "Historický evidenční štítek pro účel, který nelze jednoznačně určit z dostupného vstupu.",
+      "required_evidence": [
+        "Nedostatek důkazů nebo rozpor mezi více významy; zaznamenat důvod nejistoty."
+      ],
+      "positive_examples": [
+        "Neidentifikovaná platba bez popisu účelu"
+      ],
+      "insufficient_examples": [
+        "Jednoznačně popsaný výběr hotovosti"
+      ],
+      "boundary_rule": "V XDEEP je pouze evidenční fallback pro ambiguous, ne automatická cílová třída; známý nepodporovaný účel je out_of_scope."
+    },
+    {
+      "id": "K040",
+      "name": "nábytek",
+      "group_id": "G02",
+      "synthetic_role": "candidate",
+      "definition": "Nákup nábytku a jeho pevných sestav.",
+      "required_evidence": [
+        "Konkrétní nábytek nebo doložený jednoúčelový nábytkový sortiment."
+      ],
+      "positive_examples": [
+        "Jídelní stůl a židle"
+      ],
+      "insufficient_examples": [
+        "Nerozlišený nákup v obchodě pro domácnost"
+      ],
+      "boundary_rule": "Drobná domácí potřeba K009, stavební materiál K019 a oprava nemovitosti jako služba K045."
+    },
+    {
+      "id": "K041",
+      "name": "náhrada výdajů",
+      "group_id": "G01",
+      "synthetic_role": "candidate",
+      "definition": "Přijaté proplacení dříve vynaložených nákladů nebo pracovních výdajů.",
+      "required_evidence": [
+        "Text výslovně určuje náhradu či proplacení doložených výdajů."
+      ],
+      "positive_examples": [
+        "Náhrada výdajů za pracovní cestu"
+      ],
+      "insufficient_examples": [
+        "Příchozí platba zaměstnavatele bez účelu"
+      ],
+      "boundary_rule": "Mzda K038 a vrácení kupní ceny obchodníkem K079; neurčený osobní převod K047."
+    },
+    {
+      "id": "K042",
+      "name": "nájem nebo hypotéka",
+      "group_id": "G02",
+      "synthetic_role": "candidate",
+      "definition": "Výslovná úhrada nájemného nebo splátky hypotéky na bydlení.",
+      "required_evidence": [
+        "Bytový nájem či hypotéka je uvedena v povolených polích."
+      ],
+      "positive_examples": [
+        "Nájemné za byt"
+      ],
+      "insufficient_examples": [
+        "Převod soukromé osobě bez popisu"
+      ],
+      "boundary_rule": "Výslovná hypotéka má přednost před obecným úvěrem K068; energie K021; soukromý pronajímatel se nenahrazuje fiktivní firmou."
+    },
+    {
+      "id": "K043",
+      "name": "oblečení",
+      "group_id": "G04",
+      "synthetic_role": "candidate",
+      "definition": "Nákup oděvů a běžných oděvních doplňků kromě obuvi.",
+      "required_evidence": [
+        "Druh zboží oděv nebo doložený jednoúčelový oděvní sortiment."
+      ],
+      "positive_examples": [
+        "Tričko a kalhoty"
+      ],
+      "insufficient_examples": [
+        "Nákup u víceúčelového prodejce bez položek"
+      ],
+      "boundary_rule": "Obuv K044, sportovní vybavení kromě oděvů K071, výslovný dárek K017."
+    },
+    {
+      "id": "K044",
+      "name": "obuv",
+      "group_id": "G04",
+      "synthetic_role": "candidate",
+      "definition": "Nákup obuvi včetně sportovní obuvi.",
+      "required_evidence": [
+        "Text určuje boty nebo doložený jednoúčelový obuvnický sortiment."
+      ],
+      "positive_examples": [
+        "Běžecké boty"
+      ],
+      "insufficient_examples": [
+        "Nákup ve sportovním obchodě bez položek"
+      ],
+      "boundary_rule": "Oděvy K043 a ostatní sportovní vybavení K071; výslovný dárek K017 má přednost."
+    },
+    {
+      "id": "K045",
+      "name": "opravy domácnosti",
+      "group_id": "G02",
+      "synthetic_role": "candidate",
+      "definition": "Řemeslná oprava nebo údržba domácnosti a nemovitosti.",
+      "required_evidence": [
+        "Popis opravy domu/bytu nebo konkrétní řemeslné služby."
+      ],
+      "positive_examples": [
+        "Oprava vodovodního potrubí v bytě"
+      ],
+      "insufficient_examples": [
+        "Nákup stavebního materiálu bez služby"
+      ],
+      "boundary_rule": "Materiál K019, servis samostatného domácího spotřebiče K065, úklid K086 a energie K021."
+    },
+    {
+      "id": "K046",
+      "name": "optika",
+      "group_id": "G06",
+      "synthetic_role": "candidate",
+      "definition": "Brýle, kontaktní čočky a výslovně určené optické služby.",
+      "required_evidence": [
+        "Popis zrakové pomůcky či optické služby nebo doložený optický sortiment."
+      ],
+      "positive_examples": [
+        "Dioptrické brýle"
+      ],
+      "insufficient_examples": [
+        "Nerozlišená platba zdravotnickému zařízení"
+      ],
+      "boundary_rule": "Léčiva K036 a obecná zdravotní péče K084; estetická služba není automaticky optika."
+    },
+    {
+      "id": "K047",
+      "name": "osobní převod",
+      "group_id": "G13",
+      "synthetic_role": "outside_synthetic_scope",
+      "definition": "Převod mezi soukromými osobami bez jiného doloženého účelu.",
+      "required_evidence": [
+        "Soukromá povaha převodu je ověřena; samotné osobně znějící jméno nestačí."
+      ],
+      "positive_examples": [
+        "Soukromý převod mezi členy rodiny bez dalšího účelu"
+      ],
+      "insufficient_examples": [
+        "Platba osobě, která může být podnikatelem, bez ověření"
+      ],
+      "boundary_rule": "Známý nájem K042 či náhrada K041 mají přednost. Kategorie je zachována, ale mimo syntetický train s pouze firemními protistranami."
+    },
+    {
+      "id": "K048",
+      "name": "papírnictví a hračky",
+      "group_id": "G08",
+      "synthetic_role": "candidate",
+      "definition": "Doložený smíšený nákup papírnického a hračkářského sortimentu bez rozlišení jediné položkové třídy.",
+      "required_evidence": [
+        "Známý kombinovaný sortiment nebo výslovně smíšený nákup obou oblastí."
+      ],
+      "positive_examples": [
+        "Smíšený nákup v papírnictví a hračkářství bez rozpisu"
+      ],
+      "insufficient_examples": [
+        "Platba neznámému univerzálnímu e-shopu"
+      ],
+      "boundary_rule": "Určená hračka K024 a výslovná školní potřeba K089 mají přednost; jiný víceúčelový maloobchod K066."
+    },
+    {
+      "id": "K049",
+      "name": "parkování",
+      "group_id": "G05",
+      "synthetic_role": "candidate",
+      "definition": "Parkovné a poplatek za parkovací oprávnění.",
+      "required_evidence": [
+        "Popis nebo doložená konkrétní služba určuje parkování."
+      ],
+      "positive_examples": [
+        "Parkovné za automobil"
+      ],
+      "insufficient_examples": [
+        "Obecná platba provozovateli dopravních služeb"
+      ],
+      "boundary_rule": "Palivo K050, mytí K037, jízdné K076; mýtné bez parkování do této třídy nepatří."
+    },
+    {
+      "id": "K050",
+      "name": "pohonné hmoty",
+      "group_id": "G05",
+      "synthetic_role": "candidate",
+      "definition": "Nákup pohonných hmot nebo energie pro pohon vozidla.",
+      "required_evidence": [
+        "Text určuje tankování či nabíjení vozidla; samotná čerpací stanice nestačí."
+      ],
+      "positive_examples": [
+        "Tankování benzínu"
+      ],
+      "insufficient_examples": [
+        "Nerozlišená platba na čerpací stanici"
+      ],
+      "boundary_rule": "Mytí K037 a občerstvení K028; elektřina pro domácnost K021."
+    },
+    {
+      "id": "K051",
+      "name": "pojištění",
+      "group_id": "G12",
+      "synthetic_role": "candidate",
+      "definition": "Pojistné za doložené pojištění kromě výslovně cestovního produktu.",
+      "required_evidence": [
+        "Pojistný účel platby je znám z produktu, textu nebo typu operace."
+      ],
+      "positive_examples": [
+        "Pojistné za pojištění domácnosti"
+      ],
+      "insufficient_examples": [
+        "Platba pojišťovně bez rozlišení produktu a typu operace"
+      ],
+      "boundary_rule": "Výslovné cestovní pojištění K003 má přednost; pojistné plnění není automaticky pojistné."
+    },
+    {
+      "id": "K052",
+      "name": "potraviny",
+      "group_id": "G03",
+      "synthetic_role": "candidate",
+      "definition": "Nákup potravin a nápojů pro domácí spotřebu.",
+      "required_evidence": [
+        "Výslovné potraviny nebo doložený potravinářský sortiment bez informace o jiném či smíšeném účelu."
+      ],
+      "positive_examples": [
+        "Pečivo a mléko"
+      ],
+      "insufficient_examples": [
+        "Nerozlišený smíšený nákup potravin a drogerie"
+      ],
+      "boundary_rule": "Restaurace K062, kavárna K028 a rozvoz připraveného jídla K064; explicitní položka má přednost před oborem supermarketu."
+    },
+    {
+      "id": "K053",
+      "name": "poštovné a zásilky",
+      "group_id": "G14",
+      "synthetic_role": "candidate",
+      "definition": "Poštovné, balíková nebo kurýrní služba jako samostatně doložený účel.",
+      "required_evidence": [
+        "Text nebo produkt určuje přepravu zásilky, nikoli jen dobírkovou inkasní protistranu."
+      ],
+      "positive_examples": [
+        "Poštovné za odeslání balíku"
+      ],
+      "insufficient_examples": [
+        "Dobírka kurýrovi s neznámým obsahem a cenou dopravy"
+      ],
+      "boundary_rule": "Neodvozovat zakoupené zboží z dopravce; osobní přeprava taxi K073 nebo veřejná doprava K076."
+    },
+    {
+      "id": "K054",
+      "name": "prádelna",
+      "group_id": "G02",
+      "synthetic_role": "candidate",
+      "definition": "Praní, chemické čištění a žehlení textilu jako služba.",
+      "required_evidence": [
+        "Popis nebo doložená jednoúčelová prádelenská služba."
+      ],
+      "positive_examples": [
+        "Chemické čištění kabátu"
+      ],
+      "insufficient_examples": [
+        "Nákup pracího prostředku"
+      ],
+      "boundary_rule": "Prací prostředky K016, nákup oděvů K043 a úklid objektu K086."
+    },
+    {
+      "id": "K055",
+      "name": "právní služby",
+      "group_id": "G14",
+      "synthetic_role": "candidate",
+      "definition": "Právní poradenství, advokátní a jiné doložené právní služby.",
+      "required_evidence": [
+        "Popis právního úkonu nebo jednoúčelová právní služba."
+      ],
+      "positive_examples": [
+        "Právní konzultace ke smlouvě"
+      ],
+      "insufficient_examples": [
+        "Platba osobě s titulem bez určení služby"
+      ],
+      "boundary_rule": "Účetní a daňové zpracování K088; samotné jméno či titul neprokazují profesi."
+    },
+    {
+      "id": "K056",
+      "name": "psychoterapie",
+      "group_id": "G06",
+      "synthetic_role": "candidate",
+      "definition": "Psychoterapeutická služba pro člověka.",
+      "required_evidence": [
+        "Text nebo doložená konkrétní služba určuje psychoterapii."
+      ],
+      "positive_examples": [
+        "Psychoterapeutické sezení"
+      ],
+      "insufficient_examples": [
+        "Platba zdravotnickému zařízení bez oboru"
+      ],
+      "boundary_rule": "Fyzioterapie K022 a jiná zdravotní péče K084; běžný kurz K080 není automaticky terapie."
+    },
+    {
+      "id": "K057",
+      "name": "péče o děti",
+      "group_id": "G08",
+      "synthetic_role": "candidate",
+      "definition": "Hlídání, školka a jiné výslovné služby péče o děti.",
+      "required_evidence": [
+        "Popis určuje péči či hlídání dítěte, nikoli pouze dětský sortiment."
+      ],
+      "positive_examples": [
+        "Poplatek za hlídání dítěte"
+      ],
+      "insufficient_examples": [
+        "Platba škole bez rozlišení služby"
+      ],
+      "boundary_rule": "Vzdělávací kurz či školné K080, hračka K024 a školní pomůcky K089."
+    },
+    {
+      "id": "K058",
+      "name": "péče o zvířata",
+      "group_id": "G09",
+      "synthetic_role": "candidate",
+      "definition": "Neklinické služby péče o zvířata, například hlídání, stříhání a péče o srst.",
+      "required_evidence": [
+        "Konkrétní pečující služba pro zvíře bez veterinárního úkonu."
+      ],
+      "positive_examples": [
+        "Stříhání psa"
+      ],
+      "insufficient_examples": [
+        "Nerozlišená platba chovatelskému zařízení"
+      ],
+      "boundary_rule": "Veterinární léčba K075, krmivo K033 a chovatelské zboží K005."
+    },
+    {
+      "id": "K059",
+      "name": "předplatné",
+      "group_id": "G11",
+      "synthetic_role": "candidate",
+      "definition": "Výslovné předplatné digitálního obsahu, softwaru nebo online služby.",
+      "required_evidence": [
+        "Text nebo doložený produkt určuje předplatné digitální služby."
+      ],
+      "positive_examples": [
+        "Měsíční předplatné cloudové služby"
+      ],
+      "insufficient_examples": [
+        "Jednorázová platba digitálnímu tržišti bez produktu"
+      ],
+      "boundary_rule": "Internetový tarif K074, kurz K080 a fyzické sportovní členství K069; jednorázová herní licence K025."
+    },
+    {
+      "id": "K060",
+      "name": "přijatý úrok",
+      "group_id": "G12",
+      "synthetic_role": "candidate",
+      "definition": "Úrok připsaný na bankovní nebo spořicí účet.",
+      "required_evidence": [
+        "Typ operace či text výslovně uvádí přijatý úrok."
+      ],
+      "positive_examples": [
+        "Připsaný úrok na spořicím účtu"
+      ],
+      "insufficient_examples": [
+        "Neurčená příchozí platba banky"
+      ],
+      "boundary_rule": "Sražená daň K006, zaplacený úvěrový úrok K087 a dividenda K008."
+    },
+    {
+      "id": "K061",
+      "name": "příjmy z podnikání",
+      "group_id": "G01",
+      "synthetic_role": "candidate",
+      "definition": "Příjem za výslovně doložené podnikatelské plnění příjemce.",
+      "required_evidence": [
+        "Příchozí úhrada za vlastní podnikatelskou službu nebo fakturu je uvedena ve vstupu."
+      ],
+      "positive_examples": [
+        "Úhrada faktury za vlastní podnikatelskou službu"
+      ],
+      "insufficient_examples": [
+        "Příchozí platba společnosti bez účelu"
+      ],
+      "boundary_rule": "Mzda K038 a náhrada výdajů K041; název firmy nedokládá podnikatelský status příjemce."
+    },
+    {
+      "id": "K062",
+      "name": "restaurace",
+      "group_id": "G03",
+      "synthetic_role": "candidate",
+      "definition": "Restaurace a příprava jídla k přímé spotřebě bez výslovného rozvozu či dovolené.",
+      "required_evidence": [
+        "Gastronomická služba nebo popis jídla v restauraci."
+      ],
+      "positive_examples": [
+        "Oběd v restauraci"
+      ],
+      "insufficient_examples": [
+        "Obecná hotelová platba"
+      ],
+      "boundary_rule": "Kavárenské občerstvení K028, rozvoz připraveného jídla K064 a výslovná dovolená K012 mají přednost."
+    },
+    {
+      "id": "K063",
+      "name": "rodičovský příspěvek",
+      "group_id": "G01",
+      "synthetic_role": "candidate",
+      "definition": "Přijatá sociální dávka výslovně označená jako rodičovský příspěvek.",
+      "required_evidence": [
+        "Text nebo produkt určuje rodičovský příspěvek, ne pouze instituci odesílatele."
+      ],
+      "positive_examples": [
+        "Výplata rodičovského příspěvku"
+      ],
+      "insufficient_examples": [
+        "Příchozí platba úřadu práce bez druhu dávky"
+      ],
+      "boundary_rule": "Důchod K018 a jiné dávky nejsou tato třída; institucionální zdroj a obchodnické holdouty potřebují rozhodnutí o rozsahu."
+    },
+    {
+      "id": "K064",
+      "name": "rozvoz jídla",
+      "group_id": "G03",
+      "synthetic_role": "candidate",
+      "definition": "Rozvoz připraveného jídla k přímé konzumaci.",
+      "required_evidence": [
+        "Služba rozvozu hotového jídla je doložena; nejde o dovoz běžných potravin."
+      ],
+      "positive_examples": [
+        "Rozvoz hotového oběda"
+      ],
+      "insufficient_examples": [
+        "Doručení nákupu potravin"
+      ],
+      "boundary_rule": "Potraviny domů K052, samostatné poštovné K053 a výslovné stravování na dovolené K012."
+    },
+    {
+      "id": "K065",
+      "name": "servis spotřebičů",
+      "group_id": "G02",
+      "synthetic_role": "candidate",
+      "definition": "Oprava nebo údržba samostatného domácího spotřebiče.",
+      "required_evidence": [
+        "Text nebo doložená konkrétní služba určuje servis spotřebiče."
+      ],
+      "positive_examples": [
+        "Oprava pračky"
+      ],
+      "insufficient_examples": [
+        "Nákup nové pračky"
+      ],
+      "boundary_rule": "Nákup elektrického spotřebiče K020; oprava pevné instalace domu K045 a autoservis K001."
+    },
+    {
+      "id": "K066",
+      "name": "smíšený maloobchod",
+      "group_id": "G04",
+      "synthetic_role": "candidate",
+      "definition": "Platba doloženému víceúčelovému maloobchodu bez určitelné jediné položkové kategorie.",
+      "required_evidence": [
+        "Maloobchodní nákup a víceúčelový sortiment jsou známy, konkrétní zboží nebo jediná třída nikoli."
+      ],
+      "positive_examples": [
+        "Nerozlišená objednávka víceúčelového maloobchodu"
+      ],
+      "insufficient_examples": [
+        "Neznámá platební brána bez identifikace obchodníka"
+      ],
+      "boundary_rule": "Známá položka má přednost; specializovaný smíšený papírnický/hračkářský sortiment K048. Jde o pozorovatelný druh nákupu, ne domyšlené zboží."
+    },
+    {
+      "id": "K067",
+      "name": "směna měn",
+      "group_id": "G13",
+      "synthetic_role": "candidate",
+      "definition": "Výslovně doložená směna měn nebo bankovní řádek této konverze.",
+      "required_evidence": [
+        "Typ či text určuje měnovou konverzi; vazba mezi dvěma řádky je jen soukromé auditní metadata."
+      ],
+      "positive_examples": [
+        "Konverze CZK na EUR"
+      ],
+      "insufficient_examples": [
+        "Nákup v EUR bez informace o směně"
+      ],
+      "boundary_rule": "Cizoměnový nákup sám není směna. Pro řádkové skórování musí být konverze obhajitelná ze sedmi polí každého řádku."
+    },
+    {
+      "id": "K068",
+      "name": "splátka úvěru",
+      "group_id": "G12",
+      "synthetic_role": "candidate",
+      "definition": "Výslovná splátka úvěru nebo úvěrového financování kromě známé hypotéky na bydlení.",
+      "required_evidence": [
+        "Popis či typ určuje splátku úvěru, nikoli jen platbu finanční instituci."
+      ],
+      "positive_examples": [
+        "Splátka spotřebitelského úvěru"
+      ],
+      "insufficient_examples": [
+        "Platba bance bez určení produktu"
+      ],
+      "boundary_rule": "Bytová hypotéka K042 má přednost; samostatný úrok K087 a poplatek K002."
+    },
+    {
+      "id": "K069",
+      "name": "sport",
+      "group_id": "G07",
+      "synthetic_role": "candidate",
+      "definition": "Sportovní aktivita, trénink, vstup nebo členství s doloženým sportovním účelem.",
+      "required_evidence": [
+        "Konkrétní sportovní aktivita nebo sportovní členství bez nerozlišeného wellness balíčku."
+      ],
+      "positive_examples": [
+        "Členství ve fitness centru"
+      ],
+      "insufficient_examples": [
+        "Platba kombinovanému resortu bez určení služby"
+      ],
+      "boundary_rule": "Nerozlišený sportovní/wellness balíček K070, vybavení K071, sportovní oděv K043 a obuv K044."
+    },
+    {
+      "id": "K070",
+      "name": "sport a wellness",
+      "group_id": "G07",
+      "synthetic_role": "candidate",
+      "definition": "Wellness nebo nerozlišený kombinovaný sportovní a wellness balíček bez zdravotního účelu.",
+      "required_evidence": [
+        "Text určuje wellness nebo kombinovanou rekreační službu."
+      ],
+      "positive_examples": [
+        "Vstup do wellness se saunou"
+      ],
+      "insufficient_examples": [
+        "Obecná platba hotelu nebo zdravotnickému zařízení"
+      ],
+      "boundary_rule": "Určená sportovní aktivita K069, léčebná rehabilitace K022 a hotel bez známé služby K023."
+    },
+    {
+      "id": "K071",
+      "name": "sportovní vybavení",
+      "group_id": "G07",
+      "synthetic_role": "candidate",
+      "definition": "Nákup sportovního vybavení kromě oděvů a obuvi.",
+      "required_evidence": [
+        "Konkrétní sportovní pomůcka nebo doložený sortiment bez rozporu s jiným druhem nákupu."
+      ],
+      "positive_examples": [
+        "Tenisová raketa"
+      ],
+      "insufficient_examples": [
+        "Nerozlišená platba širokosortimentnímu sportovnímu obchodu"
+      ],
+      "boundary_rule": "Oděvy K043, obuv K044 a vstup či členství K069; výslovný dárek K017 má přednost."
+    },
+    {
+      "id": "K072",
+      "name": "stipendium a brigáda",
+      "group_id": "G01",
+      "synthetic_role": "candidate",
+      "definition": "Přijaté stipendium nebo odměna výslovně označená jako brigáda.",
+      "required_evidence": [
+        "Druh příjmu stipendium/brigáda je uveden v povoleném textu nebo typu."
+      ],
+      "positive_examples": [
+        "Výplata stipendia"
+      ],
+      "insufficient_examples": [
+        "Příchozí platba školy bez účelu"
+      ],
+      "boundary_rule": "Složený původní název zůstává zachován; výslovná brigáda má přednost před obecnou mzdou K038. Věk příjemce se neodhaduje."
+    },
+    {
+      "id": "K073",
+      "name": "taxi",
+      "group_id": "G05",
+      "synthetic_role": "candidate",
+      "definition": "Individuální přeprava osob taxi nebo obdobnou doloženou službou.",
+      "required_evidence": [
+        "Popis jízdy taxi nebo doložená jednoúčelová přepravní služba."
+      ],
+      "positive_examples": [
+        "Jízda taxi"
+      ],
+      "insufficient_examples": [
+        "Platba víceúčelové platformě bez určení služby"
+      ],
+      "boundary_rule": "Veřejná doprava K076, vlak K078, přeprava zásilky K053 a pronájem vozidla nejsou taxi."
+    },
+    {
+      "id": "K074",
+      "name": "telefon a internet",
+      "group_id": "G11",
+      "synthetic_role": "candidate",
+      "definition": "Telefonní služby, mobilní data a připojení k internetu.",
+      "required_evidence": [
+        "Doložený tarif nebo popis telekomunikační služby."
+      ],
+      "positive_examples": [
+        "Měsíční tarif za telefon a internet"
+      ],
+      "insufficient_examples": [
+        "Platba operátorovi za neurčený produkt"
+      ],
+      "boundary_rule": "Telefon jako zařízení K020 a digitální obsah či cloudové předplatné K059."
+    },
+    {
+      "id": "K075",
+      "name": "veterinář",
+      "group_id": "G09",
+      "synthetic_role": "candidate",
+      "definition": "Veterinární vyšetření, léčba a klinické úkony pro zvířata.",
+      "required_evidence": [
+        "Konkrétní veterinární služba nebo jednoúčelová veterinární péče."
+      ],
+      "positive_examples": [
+        "Veterinární vyšetření psa"
+      ],
+      "insufficient_examples": [
+        "Nákup krmiva v ordinaci bez léčebného úkonu"
+      ],
+      "boundary_rule": "Krmivo K033, chovatelské zboží K005 a neklinická péče K058; léčba člověka K084."
+    },
+    {
+      "id": "K076",
+      "name": "veřejná doprava",
+      "group_id": "G05",
+      "synthetic_role": "candidate",
+      "definition": "Jízdné a časové kupony veřejné dopravy kromě výslovně určené železniční jízdenky.",
+      "required_evidence": [
+        "Druh služby veřejná doprava je doložen ze vstupu."
+      ],
+      "positive_examples": [
+        "Měsíční kupon městské dopravy"
+      ],
+      "insufficient_examples": [
+        "Platba dopravnímu podniku za neznámou službu"
+      ],
+      "boundary_rule": "Výslovný vlak K078 má přednost, taxi K073 a parkování K049 jsou jiné služby."
+    },
+    {
+      "id": "K077",
+      "name": "vklad hotovosti",
+      "group_id": "G13",
+      "synthetic_role": "candidate",
+      "definition": "Vložení hotovosti na účet.",
+      "required_evidence": [
+        "Typ či text výslovně určuje hotovostní vklad."
+      ],
+      "positive_examples": [
+        "Vklad hotovosti přes bankomat"
+      ],
+      "insufficient_examples": [
+        "Obecný příchozí převod"
+      ],
+      "boundary_rule": "Výběr hotovosti K081 a bezhotovostní převod K047; vklad není bez dokladu příjmem za práci."
+    },
+    {
+      "id": "K078",
+      "name": "vlak",
+      "group_id": "G05",
+      "synthetic_role": "candidate",
+      "definition": "Výslovně určená železniční jízdenka či železniční jízdné.",
+      "required_evidence": [
+        "Železniční služba je doložena ze vstupu, nikoli pouze provozovatel se širší nabídkou."
+      ],
+      "positive_examples": [
+        "Jízdenka na vlak"
+      ],
+      "insufficient_examples": [
+        "Platba dopravci bez rozlišení vlaku a autobusu"
+      ],
+      "boundary_rule": "Vlak má přednost před obecným jízdným K076; samotná jízda neprokazuje dovolenou."
+    },
+    {
+      "id": "K079",
+      "name": "vratka nákupu",
+      "group_id": "G13",
+      "synthetic_role": "candidate",
+      "definition": "Výslovně identifikované vrácení platby za dřívější nákup.",
+      "required_evidence": [
+        "Typ vrácení nákupu nebo jednoznačný text refundace; samotná kladná částka nestačí."
+      ],
+      "positive_examples": [
+        "Vrácení platby za reklamované zboží"
+      ],
+      "insufficient_examples": [
+        "Příchozí platba obchodu bez účelu"
+      ],
+      "boundary_rule": "Má přednost před původním zbožím; proplacení pracovních výdajů K041 a mzda K038 nejsou vratkou."
+    },
+    {
+      "id": "K080",
+      "name": "vzdělávání",
+      "group_id": "G08",
+      "synthetic_role": "candidate",
+      "definition": "Školné, vzdělávací kurzy a výuka jako služba.",
+      "required_evidence": [
+        "Konkrétní vzdělávací služba nebo doložený kurz."
+      ],
+      "positive_examples": [
+        "Školné za jazykový kurz"
+      ],
+      "insufficient_examples": [
+        "Platba škole bez druhu služby"
+      ],
+      "boundary_rule": "Školní pomůcky K089, hlídání dětí K057 a přijaté stipendium K072; digitální kurz má přednost před obecným předplatným K059."
+    },
+    {
+      "id": "K081",
+      "name": "výběr hotovosti",
+      "group_id": "G13",
+      "synthetic_role": "candidate",
+      "definition": "Výběr hotovosti z účtu.",
+      "required_evidence": [
+        "Typ či text výslovně určuje hotovostní výběr."
+      ],
+      "positive_examples": [
+        "Výběr hotovosti z bankomatu"
+      ],
+      "insufficient_examples": [
+        "Obecná záporná platba bance"
+      ],
+      "boundary_rule": "Vklad K077, bankovní poplatek K002; účel následného použití vybrané hotovosti se neodhaduje."
+    },
+    {
+      "id": "K082",
+      "name": "výživa a doplňky",
+      "group_id": "G06",
+      "synthetic_role": "candidate",
+      "definition": "Výslovně určené doplňky výživy a výživové produkty pro člověka.",
+      "required_evidence": [
+        "Text určuje doplněk výživy; obecná lékárna ani supermarket nestačí."
+      ],
+      "positive_examples": [
+        "Doplněk výživy s vitamíny"
+      ],
+      "insufficient_examples": [
+        "Platba lékárně bez produktu"
+      ],
+      "boundary_rule": "Léčivo K036, běžná potravina K052 a krmivo zvířat K033."
+    },
+    {
+      "id": "K083",
+      "name": "zahrada",
+      "group_id": "G02",
+      "synthetic_role": "candidate",
+      "definition": "Výslovně zahradní rostliny, pěstební materiál a péče o zahradu.",
+      "required_evidence": [
+        "Zahradní či pěstební účel je uveden ve vstupu."
+      ],
+      "positive_examples": [
+        "Sazenice a substrát pro zahradu"
+      ],
+      "insufficient_examples": [
+        "Nerozlišený nákup v hobby prodejně"
+      ],
+      "boundary_rule": "Obecný hobby/stavební sortiment K019, řezaná kytice K035 a úklid domácnosti K086."
+    },
+    {
+      "id": "K084",
+      "name": "zdravotní péče",
+      "group_id": "G06",
+      "synthetic_role": "candidate",
+      "definition": "Zdravotní služba pro člověka bez přesnější podporované oborové kategorie.",
+      "required_evidence": [
+        "Konkrétní zdravotní úkon nebo jednoúčelová zdravotní péče je doložena."
+      ],
+      "positive_examples": [
+        "Ambulantní odborné vyšetření"
+      ],
+      "insufficient_examples": [
+        "Platba víceúčelovému zdravotnickému centru bez služby"
+      ],
+      "boundary_rule": "Zubař K085, fyzioterapie K022, psychoterapie K056 a optika K046 mají přednost; léky K036."
+    },
+    {
+      "id": "K085",
+      "name": "zubař",
+      "group_id": "G06",
+      "synthetic_role": "candidate",
+      "definition": "Stomatologické vyšetření, ošetření a dentální zdravotní služby.",
+      "required_evidence": [
+        "Doložená stomatologická služba nebo konkrétní dentální úkon."
+      ],
+      "positive_examples": [
+        "Ošetření zubu"
+      ],
+      "insufficient_examples": [
+        "Nákup zubní pasty"
+      ],
+      "boundary_rule": "Drogerijní zboží K016 a jiná zdravotní péče K084; nerozlišenou platbu klinice nevynucovat do stomatologie."
+    },
+    {
+      "id": "K086",
+      "name": "úklidové služby",
+      "group_id": "G02",
+      "synthetic_role": "candidate",
+      "definition": "Úklid interiéru, objektu či domácnosti jako služba.",
+      "required_evidence": [
+        "Konkrétní úklidová služba je doložena ze vstupu."
+      ],
+      "positive_examples": [
+        "Úklid bytu"
+      ],
+      "insufficient_examples": [
+        "Nákup čisticích prostředků"
+      ],
+      "boundary_rule": "Prostředky K016, praní textilu K054 a mytí auta K037."
+    },
+    {
+      "id": "K087",
+      "name": "úroky z úvěru",
+      "group_id": "G12",
+      "synthetic_role": "candidate",
+      "definition": "Samostatně vyúčtovaný úrok placený z úvěru.",
+      "required_evidence": [
+        "Text či typ operace výslovně určuje zaplacený úvěrový úrok."
+      ],
+      "positive_examples": [
+        "Odepsaný úrok ze spotřebitelského úvěru"
+      ],
+      "insufficient_examples": [
+        "Splátka úvěru bez rozpisu úroku"
+      ],
+      "boundary_rule": "Celá nerozlišená splátka K068, hypotéka K042, bankovní poplatek K002 a přijatý úrok K060."
+    },
+    {
+      "id": "K088",
+      "name": "účetnictví",
+      "group_id": "G14",
+      "synthetic_role": "candidate",
+      "definition": "Účetní zpracování, vedení účetnictví a daňové poradenství jako služba.",
+      "required_evidence": [
+        "Popis účetního úkonu nebo doložená konkrétní účetní služba."
+      ],
+      "positive_examples": [
+        "Zpracování účetnictví za měsíc"
+      ],
+      "insufficient_examples": [
+        "Platba daně finančnímu úřadu"
+      ],
+      "boundary_rule": "Právní služba K055; samotná úhrada daně není účetní službou a srážková daň z úroku je K006."
+    },
+    {
+      "id": "K089",
+      "name": "školní potřeby",
+      "group_id": "G08",
+      "synthetic_role": "candidate",
+      "definition": "Výslovně školní a učební pomůcky včetně uvedených učebnic.",
+      "required_evidence": [
+        "Text určuje školní nebo učební použití zboží."
+      ],
+      "positive_examples": [
+        "Školní sešity a učebnice"
+      ],
+      "insufficient_examples": [
+        "Nákup knihy bez učebního účelu"
+      ],
+      "boundary_rule": "Kurz či školné K080, běžná kniha K030, hračka K024 a nerozlišené papírnictví/hračky K048."
+    }
+  ]
+}

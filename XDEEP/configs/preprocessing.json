@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "version": "0.1.0",
+  "state": "development",
+  "mode": "remove",
+  "same_for_all_splits": true,
+  "rules": [
+    "context_account",
+    "account",
+    "cz_iban",
+    "masked_card",
+    "email",
+    "cz_phone",
+    "payment_id"
+  ],
+  "keep_fields_unchanged": [
+    "booked_date",
+    "amount",
+    "currency"
+  ],
+  "personal_names": "Pouze explicitní soukromě zkontrolovaný seznam; žádná automatická certifikace anonymizace.",
+  "limitations": [
+    "Nejde o úplný detektor osobních údajů.",
+    "První verze má vzor jen pro český IBAN; další země, plná čísla karet a adresy vyžadují doplnění v etapě 1.2.",
+    "Ruční revize soukromých textů a konkrétní režim sdílení zatím neproběhly."
+  ]
+}
