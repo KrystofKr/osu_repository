@@ -1,10 +1,10 @@
 # XTILO — interpret parciálně rekurzivních funkcí
 
-Kryštof Kristuf · P26127
+Kryštof Kristuf - P26127
 
 Projekt interpretu PRF v Pythonu 3.10+. Pro běh a testy používá pouze
-standardní knihovnu. Zatím obsahuje základ balíčku a nastavení testů;
-AST, evaluátor, parser a CLI dosud nejsou implementovány.
+standardní knihovnu. Balíček obsahuje neměnné uzly AST, odvozování arit
+a validaci grafu. Evaluátor, parser a CLI dosud nejsou implementovány.
 Osobní varianta vychází z číslic `(a, b, c) = (1, 2, 7)` s konvencí EQ.
 
 ## Práce bez instalace
