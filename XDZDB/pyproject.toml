@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "olist-guha-project"
+version = "0.1.0"
+description = "Analýza objednávek Olist pomocí Python API CleverMineru."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "cleverminer==1.2.8",
+    "pandas>=2.2,<3",
+    "numpy>=1.26,<3",
+    "matplotlib",
+    "PyYAML",
+    "reportlab",
+    "nbformat",
+    "nbclient",
+    "ipykernel",
+    "pypdf",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "build"]
+
+[project.scripts]
+olist-guha = "olist_project.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
