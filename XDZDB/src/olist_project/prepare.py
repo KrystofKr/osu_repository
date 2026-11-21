@@ -211,7 +211,9 @@ def load_dataset(root: Path) -> ImportedData:
     return data
 
 
-def write_raw_database(data: ImportedData, destination: Path) -> None:
+def write_raw_database(
+    data: ImportedData, destination: Path, analytical: pd.DataFrame | None = None
+) -> None:
     destination.parent.mkdir(parents=True, exist_ok=True)
     fd, filename = mkstemp(prefix=".olist-", suffix=".sqlite", dir=destination.parent)
     os.close(fd)
@@ -224,6 +226,9 @@ def write_raw_database(data: ImportedData, destination: Path) -> None:
                     table.insert(0, "review_row_id", range(1, len(table) + 1))
                 table.to_sql(f"raw_{name}", connection, index=False)
             connection.execute("CREATE UNIQUE INDEX raw_review_row_id ON raw_order_reviews(review_row_id)")
+            if analytical is not None:
+                analytical.to_sql("orders_analytical", connection, index=False)
+                connection.execute("CREATE UNIQUE INDEX analytical_order_id ON orders_analytical(order_id)")
             connection.commit()
         temporary.replace(destination)
     finally:

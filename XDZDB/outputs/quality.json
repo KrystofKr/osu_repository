@@ -1,8 +1,57 @@
 {
+  "financial_reconciliation": {
+    "freight_value_cents": {
+      "after": 225190954,
+      "before": 225190954,
+      "difference": 0,
+      "known_in_incomplete_orders": 0
+    },
+    "price_cents": {
+      "after": 1359164370,
+      "before": 1359164370,
+      "difference": 0,
+      "known_in_incomplete_orders": 0
+    }
+  },
+  "invalid_installments": 0,
+  "invalid_products": {
+    "product_description_lenght": 0,
+    "product_height_cm": 0,
+    "product_length_cm": 0,
+    "product_name_lenght": 0,
+    "product_photos_qty": 0,
+    "product_weight_g": 4,
+    "product_width_cm": 0
+  },
+  "invalid_selected_scores": 0,
+  "negative_payment_rows": 0,
   "optional_translation": {
     "rows": 71,
     "sha256": "a81f0d1f27b27e7293f761bc79e3ce8f348ee39c4b3ed3e49bde38f478586278",
     "usage": "display_only; original category codes retained"
+  },
+  "quality_flags": {
+    "approval_before_purchase": 0,
+    "carrier_before_approval": 1359,
+    "carrier_before_purchase": 166,
+    "delivery_before_approval": 61,
+    "delivery_before_carrier": 23,
+    "delivery_before_purchase": 0,
+    "incomplete_item_freight": 0,
+    "incomplete_item_prices": 0,
+    "no_items": 775,
+    "no_payment": 1,
+    "no_selected_review": 768,
+    "payment_mismatch": 303,
+    "review_before_delivery": 4654,
+    "unknown_payment_value": 0
+  },
+  "quarantine": {
+    "freight_value_cents": 0,
+    "order_ids": [],
+    "orders": 0,
+    "price_cents": 0,
+    "reason": "negative_item_price_or_freight"
   },
   "relations": [
     {
@@ -54,7 +103,11 @@
       "unmatched": 0
     }
   ],
-  "scope": "raw_import",
+  "review_selection": {
+    "conflicting_timestamp_rows": 0,
+    "missing_answer_time": 0
+  },
+  "scope": "orders_analytical",
   "source_metadata": {
     "archive_sha256": "967e41e04fc306fe604e2a693f488995a8b41e5047418f8a5c8e4abd6deca784",
     "dataset": "Brazilian E-Commerce Public Dataset by Olist",
@@ -294,5 +347,46 @@
       "rows": 3095,
       "sha256": "1f643d2b950373b85735e7794b20986f528d7a000432e7c6f9bcbb44d0846a0e"
     }
-  }
+  },
+  "view": {
+    "data_attributes": 33,
+    "missing_attributes": {
+      "approval_hours": 160,
+      "category_count": 2226,
+      "cross_state_item_share": 775,
+      "customer_state": 0,
+      "delay_days": 2965,
+      "delivery_days": 2965,
+      "dispatch_days": 1949,
+      "freight_ratio": 775,
+      "freight_value": 775,
+      "goods_value": 775,
+      "item_count": 775,
+      "low_rating": 768,
+      "main_category": 2226,
+      "main_category_share": 2226,
+      "main_payment_type": 1,
+      "max_installments": 1,
+      "max_item_price": 775,
+      "mean_item_price": 775,
+      "mean_item_volume_cm3": 791,
+      "mean_product_photos": 2226,
+      "order_status": 0,
+      "payment_record_count": 0,
+      "payment_type_count": 1,
+      "payment_value": 1,
+      "product_count": 775,
+      "promised_days": 0,
+      "purchase_month": 0,
+      "purchase_weekday": 0,
+      "purchase_year": 0,
+      "review_lag_days": 8265,
+      "review_score": 768,
+      "seller_count": 775,
+      "total_weight_g": 797
+    },
+    "rows": 99441,
+    "unique_order_id": true
+  },
+  "zero_installments": 2
 }

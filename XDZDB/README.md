@@ -3,7 +3,8 @@
 Python projekt pro analýzu objednávek brazilského tržiště Olist pomocí
 Python API CleverMineru. Balíček stahuje a kontroluje zdrojová data, ověřuje
 schémata a vazby a vytváří databázi SQLite s auditem. Analytický pohled
-a dobývání znalostí zatím nejsou implementovány.
+obsahuje jeden řádek na přijatou objednávku a 33 datových atributů.
+Dobývání znalostí zatím není implementováno.
 
 ## Instalace
 
@@ -28,12 +29,16 @@ na Linuxu, včetně vývojových a sestavovacích nástrojů.
 .venv/bin/python -m olist_project.cli --help
 .venv/bin/olist-guha download
 .venv/bin/olist-guha import
+.venv/bin/olist-guha prepare
 ```
 
 Příkazy spouštějte z adresáře `XDZDB`, případně předejte `--root /cesta/k/XDZDB`.
-Kořen lze uvést před názvem příkazu i za ním. Import znovu sestaví
-`data/olist.sqlite` a `outputs/quality.json`; kontrola vstupů proběhne před
-nahrazením těchto výstupů. Příkazy lze spouštět také přes
+Kořen lze uvést před názvem příkazu i za ním. Příkaz `import` sestaví pouze
+zdrojovou vrstvu `raw_*`; `prepare` navíc vytvoří analytický pohled,
+`data/processed/orders.csv` a rozšířený audit. Oba příkazy znovu sestaví
+`data/olist.sqlite` a `outputs/quality.json` po kontrole vstupů.
+Pro obnovení všech dosavadních datových výstupů použijte `prepare`.
+Příkazy lze spouštět také přes
 `.venv/bin/python -m olist_project.cli`.
 
 ## Zdroj dat
@@ -95,9 +100,46 @@ umožňuje rozpoznat zákazníka napříč objednávkami. `review_id` není glob
 unikátní: zdroj obsahuje 814 opakovaných výskytů nad první výskyt každého ID.
 Takové recenze se podle tohoto ID neslučují ani neodstraňují.
 
-Audit `outputs/quality.json` pokrývá zdrojový import. Odvození finančních
-a časových atributů, výběr recenze a analytické populace budou následovat
-při sestavení analytického pohledu.
+## Analytický pohled
+
+Příkaz `prepare` provede také zdrojové kontroly. Položky obohatí o produkt,
+prodejce a stát zákazníka validovanými vazbami many-to-one. Položky a platby
+agreguje samostatně na `order_id`; vybranou recenzi připojí až potom.
+Výsledná tabulka `orders_analytical` má unikátní index `order_id`.
+
+33 atributů popisuje stav a datum nákupu, stát zákazníka, časové intervaly,
+počty a hodnoty položek, kategorie, hmotnost a objem zboží, fotografie,
+mezistátní zasílání, platby a hodnocení. Identifikátory, původní časy,
+celočíselné částky v centavos a příznaky kvality jsou další technické sloupce.
+
+Peněžní částky se převádějí přes `Decimal` na celé centavos. Nečíselné,
+nekonečné a necelé centavos se odmítají. Záporná cena nebo dopravné položky
+vyřadí celou objednávku do evidované karantény. Záporná platba je neznámá.
+Součty a další agregáty vyžadující úplné podklady jsou při neúplnosti neznámé.
+Žádný platební záznam znamená počet 0 a neznámou částku. Nula fotografií
+a nula splátek jsou platné; hmotnost a rozměry musí být kladné.
+
+Hlavní kategorie a typ platby vycházejí z největšího součtu příslušných částek;
+shodu řeší lexikograficky nejmenší původní kód. Finanční audit porovnává
+součty před a po agregaci úplných objednávek. Známé dílčí částky neúplných
+objednávek eviduje samostatně, aniž by je vydával za úplnou cenu objednávky.
+
+Recenze se vybírá jako poslední podle známého času odpovědi, poté ID recenze
+a kanonického zápisu původních polí. Teprve vybraný záznam se kontroluje:
+skóre musí být celé číslo 1–5. Neplatná poslední recenze se nenahrazuje starší.
+Skóre 1–2 dává `low_rating=ano`, 3–5 `ne`; neznámé skóre zůstává neznámé.
+
+Dny jsou rozdíly kalendářních dat, schválení platby se počítá v přesných
+hodinách. Záporné intervaly jsou neznámé; zpoždění vůči slibu zůstává
+podepsané, protože záporná hodnota znamená dřívější doručení. Slib v den
+nákupu je platný i při půlnoci před přesným časem nákupu. Doba do recenze
+vyžaduje odpověď ve stejném okamžiku doručení nebo později.
+
+Audit rozlišuje chybějící záznamy, neúplné částky, nesoulad plateb větší než
+jedno centavo a časové rozpory. Příznaky kvality se překrývají a samy o sobě
+nevyřazují celé objednávky. Zdrojový export dal 99 441 řádků bez karantény;
+součty cen 1 359 164 370 a dopravného 225 190 954 centavos se zachovaly přesně.
+Výběr analytických populací a kategorizace zatím nejsou implementovány.
 
 ## Ověření
 

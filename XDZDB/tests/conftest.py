@@ -59,3 +59,27 @@ def dataset(tmp_path: Path, raw_tables, monkeypatch):
         "version": 2, "archive_sha256": source.ARCHIVE_SHA256, "files": hashes,
     })
     return tmp_path
+
+
+@pytest.fixture
+def analytical_tables(raw_tables):
+    raw_tables["orders"].loc[0, [
+        "order_approved_at", "order_delivered_carrier_date",
+        "order_delivered_customer_date", "order_estimated_delivery_date",
+    ]] = ["2018-01-01 13:00:00", "2018-01-02 11:00:00", "2018-01-05 10:00:00", "2018-01-06 00:00:00"]
+    raw_tables["order_items"]["price"] = ["0.29", "0.71"]
+    raw_tables["order_items"]["freight_value"] = ["0.10", "0.20"]
+    raw_tables["order_items"]["product_id"] = ["p1", "p2"]
+    raw_tables["order_items"]["seller_id"] = ["s1", "s2"]
+    raw_tables["products"] = pd.DataFrame([
+        ["p1", "alpha", "10", "20", "2", "100", "2", "3", "4"],
+        ["p2", "beta", "10", "20", "4", "200", "1", "2", "3"],
+    ], columns=SCHEMAS["products"], dtype="string")
+    raw_tables["sellers"] = pd.DataFrame([
+        ["s1", "00123", "city", "SP"], ["s2", "00123", "city", "RJ"],
+    ], columns=SCHEMAS["sellers"], dtype="string")
+    raw_tables["order_payments"] = pd.DataFrame([
+        ["o1", "1", "credit_card", "2", "0.60"], ["o1", "2", "voucher", "0", "0.70"],
+    ], columns=SCHEMAS["order_payments"], dtype="string")
+    raw_tables["order_reviews"].loc[0, ["review_score", "review_answer_timestamp"]] = ["2", "2018-01-06 10:00:00"]
+    return raw_tables

@@ -9,6 +9,7 @@ from zipfile import BadZipFile
 
 from .prepare import import_dataset
 from .source import download_dataset
+from .analytical import prepare_dataset
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -26,8 +27,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     commands = parser.add_subparsers(dest="command")
     download = commands.add_parser("download", help="stáhne a ověří datovou sadu Olist")
     download.add_argument("--archive", type=Path, help="místní ZIP stejné verze místo stažení")
-    prepare = commands.add_parser("import", help="ověří tabulky a vytvoří raw SQLite a audit")
-    for command in (download, prepare):
+    raw_import = commands.add_parser("import", help="ověří tabulky a vytvoří raw SQLite a audit")
+    prepare = commands.add_parser("prepare", help="sestaví analytický pohled objednávek a audit")
+    for command in (download, raw_import, prepare):
         command.add_argument("--root", type=Path, default=argparse.SUPPRESS, help="kořen projektu")
     args = parser.parse_args(argv)
     try:
@@ -39,6 +41,10 @@ def main(argv: Sequence[str] | None = None) -> int:
             for name, stats in audit["sources"].items():
                 print(f"{name}: {stats['rows']} řádků, {stats['exact_duplicates']} přesných kopií.")
             print(f"Ověřeno {len(audit['relations'])} vazeb; data/olist.sqlite a outputs/quality.json vytvořeny.")
+        elif args.command == "prepare":
+            result = prepare_dataset(args.root)
+            print(f"Analytický pohled: {len(result.orders)} objednávek, {result.audit['view']['data_attributes']} atributů.")
+            print("Vytvořeny data/processed/orders.csv, data/olist.sqlite a outputs/quality.json.")
         else:
             parser.print_help()
     except (ValueError, OSError, URLError, BadZipFile) as error:
