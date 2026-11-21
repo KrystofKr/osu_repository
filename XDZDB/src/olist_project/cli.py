@@ -3,6 +3,12 @@
 import argparse
 from collections.abc import Sequence
 from importlib.metadata import version
+from pathlib import Path
+from urllib.error import URLError
+from zipfile import BadZipFile
+
+from .prepare import import_dataset
+from .source import download_dataset
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -16,8 +22,27 @@ def main(argv: Sequence[str] | None = None) -> int:
         version=f"%(prog)s {version('olist-guha-project')}",
         help="zobrazí verzi balíčku",
     )
-    parser.parse_args(argv)
-    parser.print_help()
+    parser.add_argument("--root", type=Path, default=Path.cwd(), help="kořen projektu (výchozí: aktuální adresář)")
+    commands = parser.add_subparsers(dest="command")
+    download = commands.add_parser("download", help="stáhne a ověří datovou sadu Olist")
+    download.add_argument("--archive", type=Path, help="místní ZIP stejné verze místo stažení")
+    prepare = commands.add_parser("import", help="ověří tabulky a vytvoří raw SQLite a audit")
+    for command in (download, prepare):
+        command.add_argument("--root", type=Path, default=argparse.SUPPRESS, help="kořen projektu")
+    args = parser.parse_args(argv)
+    try:
+        if args.command == "download":
+            manifest = download_dataset(args.root, args.archive)
+            print(f"Olist — datová sada projektu v1: ověřeno {len(manifest['files'])} CSV.")
+        elif args.command == "import":
+            audit = import_dataset(args.root)
+            for name, stats in audit["sources"].items():
+                print(f"{name}: {stats['rows']} řádků, {stats['exact_duplicates']} přesných kopií.")
+            print(f"Ověřeno {len(audit['relations'])} vazeb; data/olist.sqlite a outputs/quality.json vytvořeny.")
+        else:
+            parser.print_help()
+    except (ValueError, OSError, URLError, BadZipFile) as error:
+        parser.exit(1, f"Chyba: {error}\n")
     return 0
 
 
