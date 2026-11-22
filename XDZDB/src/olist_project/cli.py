@@ -29,7 +29,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     download.add_argument("--archive", type=Path, help="místní ZIP stejné verze místo stažení")
     raw_import = commands.add_parser("import", help="ověří tabulky a vytvoří raw SQLite a audit")
     prepare = commands.add_parser("prepare", help="sestaví analytický pohled objednávek a audit")
-    for command in (download, raw_import, prepare):
+    notebook = commands.add_parser("notebook", help="vytvoří a provede interaktivní průzkum")
+    notebook.add_argument("--state", help="omezí průzkum na stát zákazníka, např. SP")
+    notebook.add_argument("--output", type=Path, help="cesta notebooku, relativně ke kořeni projektu")
+    for command in (download, raw_import, prepare, notebook):
         command.add_argument("--root", type=Path, default=argparse.SUPPRESS, help="kořen projektu")
     args = parser.parse_args(argv)
     try:
@@ -47,7 +50,14 @@ def main(argv: Sequence[str] | None = None) -> int:
             print("Vytvořeny data/processed/orders.csv, data/olist.sqlite a outputs/quality.json.")
             sizes = result.audit["population_sizes"]
             print(f"P_delivery: {sizes['P_delivery']}, P_review: {sizes['P_review']}; časová hranice {result.audit['time_split']['cutoff']}.")
+            print(f"Doplňkové srovnání P_review_after_delivery: {sizes['P_review_after_delivery']}.")
             print("Vytvořeny kategorizované CSV pohledy a outputs/categories.json.")
+        elif args.command == "notebook":
+            from .notebook import execute_notebook
+
+            result = execute_notebook(args.root, args.state, args.output)
+            print(f"Notebook proveden: {result['code_cells']} kódových buněk, {result['figures']} grafů.")
+            print(result["path"])
         else:
             parser.print_help()
     except (ValueError, OSError, URLError, BadZipFile) as error:

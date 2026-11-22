@@ -1,0 +1,313 @@
+{
+  "selection": {
+    "base": "P_review: delivered orders with a valid selected score and promise, independent of answer timing",
+    "comparison_population": "P_review_after_delivery",
+    "excluded_meaning": "Outside the supplementary comparison; these orders remain in the main analysis",
+    "periods": {
+      "all": {
+        "before_filter_n": 95824,
+        "delivery_n": 96470,
+        "excluded_n": 4653,
+        "low_n_before": 12272,
+        "low_n_excluded": 3643,
+        "low_n_retained": 8629,
+        "low_share_before": 0.128068124895642,
+        "low_share_excluded": 0.7829357403825489,
+        "low_share_retained": 0.09464632394072676,
+        "retained_fraction": 0.9514422274169311,
+        "retained_n": 91171,
+        "rows": [
+          {
+            "before_filter_n": 88163,
+            "delay_band": "before",
+            "excluded_n": 172,
+            "low_n_before": 8130,
+            "low_n_excluded": 28,
+            "low_n_retained": 8102,
+            "low_share_before": 0.09221555527829135,
+            "low_share_excluded": 0.16279069767441862,
+            "low_share_retained": 0.09207759884533645,
+            "retained_fraction": 0.9980490682032145,
+            "retained_n": 87991
+          },
+          {
+            "before_filter_n": 1280,
+            "delay_band": "on_time",
+            "excluded_n": 8,
+            "low_n_before": 159,
+            "low_n_excluded": 3,
+            "low_n_retained": 156,
+            "low_share_before": 0.12421875,
+            "low_share_excluded": 0.375,
+            "low_share_retained": 0.12264150943396226,
+            "retained_fraction": 0.99375,
+            "retained_n": 1272
+          },
+          {
+            "before_filter_n": 1852,
+            "delay_band": "late_1_3",
+            "excluded_n": 416,
+            "low_n_before": 595,
+            "low_n_excluded": 328,
+            "low_n_retained": 267,
+            "low_share_before": 0.3212742980561555,
+            "low_share_excluded": 0.7884615384615384,
+            "low_share_retained": 0.18593314763231197,
+            "retained_fraction": 0.775377969762419,
+            "retained_n": 1436
+          },
+          {
+            "before_filter_n": 1748,
+            "delay_band": "late_4_7",
+            "excluded_n": 1352,
+            "low_n_before": 1183,
+            "low_n_excluded": 1102,
+            "low_n_retained": 81,
+            "low_share_before": 0.6767734553775744,
+            "low_share_excluded": 0.8150887573964497,
+            "low_share_retained": 0.20454545454545456,
+            "retained_fraction": 0.22654462242562928,
+            "retained_n": 396
+          },
+          {
+            "before_filter_n": 2781,
+            "delay_band": "late_8_plus",
+            "excluded_n": 2705,
+            "low_n_before": 2205,
+            "low_n_excluded": 2182,
+            "low_n_retained": 23,
+            "low_share_before": 0.7928802588996764,
+            "low_share_excluded": 0.8066543438077634,
+            "low_share_retained": 0.3026315789473684,
+            "retained_fraction": 0.027328299172959366,
+            "retained_n": 76
+          },
+          {
+            "before_filter_n": 0,
+            "delay_band": "Missing",
+            "excluded_n": 0,
+            "low_n_before": 0,
+            "low_n_excluded": 0,
+            "low_n_retained": 0,
+            "low_share_before": null,
+            "low_share_excluded": null,
+            "low_share_retained": null,
+            "retained_fraction": null,
+            "retained_n": 0
+          }
+        ],
+        "scored_delivery_n": 95824,
+        "timing_counts": {
+          "Missing": 0,
+          "at_or_after_delivery": 91171,
+          "before_delivery": 4653
+        },
+        "without_valid_promise_n": 0,
+        "without_valid_score_n": 646
+      },
+      "control": {
+        "before_filter_n": 19180,
+        "delivery_n": 19264,
+        "excluded_n": 368,
+        "low_n_before": 1855,
+        "low_n_excluded": 263,
+        "low_n_retained": 1592,
+        "low_share_before": 0.09671532846715329,
+        "low_share_excluded": 0.7146739130434783,
+        "low_share_retained": 0.08462683393578567,
+        "retained_fraction": 0.9808133472367049,
+        "retained_n": 18812,
+        "rows": [
+          {
+            "before_filter_n": 18179,
+            "delay_band": "before",
+            "excluded_n": 9,
+            "low_n_before": 1522,
+            "low_n_excluded": 2,
+            "low_n_retained": 1520,
+            "low_share_before": 0.08372297706144452,
+            "low_share_excluded": 0.2222222222222222,
+            "low_share_retained": 0.08365437534397359,
+            "retained_fraction": 0.9995049232631058,
+            "retained_n": 18170
+          },
+          {
+            "before_filter_n": 344,
+            "delay_band": "on_time",
+            "excluded_n": 0,
+            "low_n_before": 25,
+            "low_n_excluded": 0,
+            "low_n_retained": 25,
+            "low_share_before": 0.07267441860465117,
+            "low_share_excluded": null,
+            "low_share_retained": 0.07267441860465117,
+            "retained_fraction": 1.0,
+            "retained_n": 344
+          },
+          {
+            "before_filter_n": 293,
+            "delay_band": "late_1_3",
+            "excluded_n": 52,
+            "low_n_before": 64,
+            "low_n_excluded": 32,
+            "low_n_retained": 32,
+            "low_share_before": 0.21843003412969283,
+            "low_share_excluded": 0.6153846153846154,
+            "low_share_retained": 0.13278008298755187,
+            "retained_fraction": 0.8225255972696246,
+            "retained_n": 241
+          },
+          {
+            "before_filter_n": 207,
+            "delay_band": "late_4_7",
+            "excluded_n": 158,
+            "low_n_before": 137,
+            "low_n_excluded": 125,
+            "low_n_retained": 12,
+            "low_share_before": 0.6618357487922706,
+            "low_share_excluded": 0.7911392405063291,
+            "low_share_retained": 0.24489795918367346,
+            "retained_fraction": 0.23671497584541062,
+            "retained_n": 49
+          },
+          {
+            "before_filter_n": 157,
+            "delay_band": "late_8_plus",
+            "excluded_n": 149,
+            "low_n_before": 107,
+            "low_n_excluded": 104,
+            "low_n_retained": 3,
+            "low_share_before": 0.6815286624203821,
+            "low_share_excluded": 0.697986577181208,
+            "low_share_retained": 0.375,
+            "retained_fraction": 0.050955414012738856,
+            "retained_n": 8
+          },
+          {
+            "before_filter_n": 0,
+            "delay_band": "Missing",
+            "excluded_n": 0,
+            "low_n_before": 0,
+            "low_n_excluded": 0,
+            "low_n_retained": 0,
+            "low_share_before": null,
+            "low_share_excluded": null,
+            "low_share_retained": null,
+            "retained_fraction": null,
+            "retained_n": 0
+          }
+        ],
+        "scored_delivery_n": 19180,
+        "timing_counts": {
+          "Missing": 0,
+          "at_or_after_delivery": 18812,
+          "before_delivery": 368
+        },
+        "without_valid_promise_n": 0,
+        "without_valid_score_n": 84
+      },
+      "discovery": {
+        "before_filter_n": 76644,
+        "delivery_n": 77206,
+        "excluded_n": 4285,
+        "low_n_before": 10417,
+        "low_n_excluded": 3380,
+        "low_n_retained": 7037,
+        "low_share_before": 0.13591409634152707,
+        "low_share_excluded": 0.7887981330221704,
+        "low_share_retained": 0.097251205793336,
+        "retained_fraction": 0.9440921663796252,
+        "retained_n": 72359,
+        "rows": [
+          {
+            "before_filter_n": 69984,
+            "delay_band": "before",
+            "excluded_n": 163,
+            "low_n_before": 6608,
+            "low_n_excluded": 26,
+            "low_n_retained": 6582,
+            "low_share_before": 0.09442158207590307,
+            "low_share_excluded": 0.15950920245398773,
+            "low_share_retained": 0.09426963234556938,
+            "retained_fraction": 0.9976708962048468,
+            "retained_n": 69821
+          },
+          {
+            "before_filter_n": 936,
+            "delay_band": "on_time",
+            "excluded_n": 8,
+            "low_n_before": 134,
+            "low_n_excluded": 3,
+            "low_n_retained": 131,
+            "low_share_before": 0.14316239316239315,
+            "low_share_excluded": 0.375,
+            "low_share_retained": 0.1411637931034483,
+            "retained_fraction": 0.9914529914529915,
+            "retained_n": 928
+          },
+          {
+            "before_filter_n": 1559,
+            "delay_band": "late_1_3",
+            "excluded_n": 364,
+            "low_n_before": 531,
+            "low_n_excluded": 296,
+            "low_n_retained": 235,
+            "low_share_before": 0.34060295060936496,
+            "low_share_excluded": 0.8131868131868132,
+            "low_share_retained": 0.19665271966527198,
+            "retained_fraction": 0.7665169980756895,
+            "retained_n": 1195
+          },
+          {
+            "before_filter_n": 1541,
+            "delay_band": "late_4_7",
+            "excluded_n": 1194,
+            "low_n_before": 1046,
+            "low_n_excluded": 977,
+            "low_n_retained": 69,
+            "low_share_before": 0.6787800129785854,
+            "low_share_excluded": 0.8182579564489112,
+            "low_share_retained": 0.1988472622478386,
+            "retained_fraction": 0.22517845554834523,
+            "retained_n": 347
+          },
+          {
+            "before_filter_n": 2624,
+            "delay_band": "late_8_plus",
+            "excluded_n": 2556,
+            "low_n_before": 2098,
+            "low_n_excluded": 2078,
+            "low_n_retained": 20,
+            "low_share_before": 0.7995426829268293,
+            "low_share_excluded": 0.8129890453834115,
+            "low_share_retained": 0.29411764705882354,
+            "retained_fraction": 0.025914634146341462,
+            "retained_n": 68
+          },
+          {
+            "before_filter_n": 0,
+            "delay_band": "Missing",
+            "excluded_n": 0,
+            "low_n_before": 0,
+            "low_n_excluded": 0,
+            "low_n_retained": 0,
+            "low_share_before": null,
+            "low_share_excluded": null,
+            "low_share_retained": null,
+            "retained_fraction": null,
+            "retained_n": 0
+          }
+        ],
+        "scored_delivery_n": 76644,
+        "timing_counts": {
+          "Missing": 0,
+          "at_or_after_delivery": 72359,
+          "before_delivery": 4285
+        },
+        "without_valid_promise_n": 0,
+        "without_valid_score_n": 562
+      }
+    },
+    "purpose": "Post hoc descriptive selection diagnostic; no new hypotheses or threshold tuning"
+  }
+}

@@ -235,6 +235,7 @@ def write_raw_database(
                 connection.execute("CREATE UNIQUE INDEX categorized_order_id ON orders_categorized(order_id)")
                 connection.execute("CREATE VIEW P_delivery AS SELECT * FROM orders_categorized WHERE delivery_eligible = 1")
                 connection.execute("CREATE VIEW P_review AS SELECT * FROM orders_categorized WHERE review_eligible = 1")
+                connection.execute("CREATE VIEW P_review_after_delivery AS SELECT * FROM orders_categorized WHERE review_after_delivery_eligible = 1")
             connection.commit()
         temporary.replace(destination)
     finally:

@@ -97,6 +97,11 @@
       "4",
       "5"
     ],
+    "review_timing": [
+      "before_delivery",
+      "at_or_after_delivery",
+      "Missing"
+    ],
     "seller_count_band": [
       "1",
       "2+",
@@ -110,6 +115,10 @@
       "discovery": 77206
     },
     "P_review": {
+      "control": 19180,
+      "discovery": 76644
+    },
+    "P_review_after_delivery": {
       "control": 18812,
       "discovery": 72359
     }
@@ -166,9 +175,15 @@
       "minimum": 1
     }
   },
+  "population_definitions": {
+    "P_delivery": "Delivered orders with valid purchase/delivery times and nonnegative delivery interval",
+    "P_review": "P_delivery with valid selected score 1-5 and known nonnegative promise; answer timing is not a filter",
+    "P_review_after_delivery": "P_review with answer timestamp at or after delivery; supplementary comparison"
+  },
   "population_sizes": {
     "P_delivery": 96470,
-    "P_review": 91171
+    "P_review": 95824,
+    "P_review_after_delivery": 91171
   },
   "price_cuts": [
     45.9,
@@ -180,10 +195,15 @@
     86.9,
     149.9
   ],
+  "primary_populations": [
+    "P_delivery",
+    "P_review"
+  ],
   "stability_available": true,
   "stability_by_population": {
     "P_delivery": true,
-    "P_review": true
+    "P_review": true,
+    "P_review_after_delivery": true
   },
   "top_categories": [
     "cama_mesa_banho",

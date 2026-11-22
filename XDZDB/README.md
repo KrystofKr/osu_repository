@@ -30,12 +30,13 @@ na Linuxu, včetně vývojových a sestavovacích nástrojů.
 .venv/bin/olist-guha download
 .venv/bin/olist-guha import
 .venv/bin/olist-guha prepare
+.venv/bin/olist-guha notebook
 ```
 
 Příkazy spouštějte z adresáře `XDZDB`, případně předejte `--root /cesta/k/XDZDB`.
 Kořen lze uvést před názvem příkazu i za ním. Příkaz `import` sestaví pouze
 zdrojovou vrstvu `raw_*`; `prepare` navíc vytvoří analytický pohled,
-čtyři CSV pohledy v `data/processed/`, kategorizaci a rozšířený audit. Oba příkazy znovu sestaví
+pět CSV pohledů v `data/processed/`, kategorizaci a rozšířený audit. Oba příkazy znovu sestaví
 `data/olist.sqlite` a `outputs/quality.json` po kontrole vstupů.
 Pro obnovení všech dosavadních datových výstupů použijte `prepare`.
 Příkazy lze spouštět také přes
@@ -153,20 +154,33 @@ Připravená data budou podkladem pro dvě úlohy CleverMineru:
   Cílem je `delivery_band`.
 
 `P_delivery` vyžaduje stav `delivered`, známý nákup a doručení a nezápornou
-dobu doručení. `P_review` navíc vyžaduje platné vybrané skóre 1–5,
-odpověď nejdříve při doručení a známý slib s nezáporným kalendářním intervalem.
+dobu doručení. Hlavní `P_review` navíc vyžaduje platné vybrané skóre 1–5
+a známý slib s nezáporným kalendářním intervalem. Zahrnuje také odpovědi
+před doručením, které mohou vyjadřovat nespokojenost během čekání.
+Doplňková `P_review_after_delivery` přidává podmínku odpovědi při doručení
+nebo později a slouží ke srovnání vlivu tohoto časového filtru.
 Audit zaznamenává zbývající a odebrané objednávky po každém filtru.
 
 | Populace | Celkem | Průzkumná část | Kontrolní část |
 |---|---:|---:|---:|
 | P_delivery | 96 470 | 77 206 | 19 264 |
-| P_review | 91 171 | 72 359 | 18 812 |
+| P_review | 95 824 | 76 644 | 19 180 |
+| P_review_after_delivery | 91 171 | 72 359 | 18 812 |
 
 Časová hranice je první datum nákupu zahrnující alespoň 80 % `P_delivery`.
 Ve zdrojových datech vychází `2018-05-26`. Nákupy včetně tohoto dne patří
-do `discovery`, pozdější do `control`; obě populace používají stejné datum.
+do `discovery`, pozdější do `control`; všechny populace používají stejné datum.
 Nákupy jednoho dne se nerozdělují. Prázdná kontrola je v metadatech
 označena jako nedostupná a nevytvářejí se pro ni smyšlené metriky.
+Souhrnná `stability_available` se týká hlavních `P_delivery` a `P_review`;
+dostupnost doplňkové kontroly je uvedena zvlášť ve `stability_by_population`.
+
+`review_timing` rozlišuje `before_delivery`, `at_or_after_delivery`
+a `Missing` podle přesných časů odpovědi a doručení. Při rovnosti časů
+patří recenze do druhé kategorie. Neznámý čas se nedoplňuje. Příznak
+`review_before_delivery` eviduje časovou souvislost a sám nedokazuje chybu
+recenze. `review_lag_days` nadále vyjadřuje pouze nezápornou dobu od doručení
+k odpovědi; u odpovědi před doručením je neznámý.
 
 ## Zmrazená kategorizace
 
@@ -196,10 +210,11 @@ Původní kódy `Other`, `Missing` a kódy začínající `raw:` se při zachov�
 mezi hlavními kategoriemi escapují prefixem `raw:`, aby nekolidovaly s popisky.
 
 SQLite obsahuje `orders_analytical`, `orders_categorized` a views
-`P_delivery`/`P_review`. Jejich obsah odpovídá čtyřem stejnojmenným CSV
+`P_delivery`, `P_review` a `P_review_after_delivery`. Jejich obsah odpovídá pěti stejnojmenným CSV
 exportům (`orders.csv` odpovídá `orders_analytical`). Analytický pohled
-obsahuje příznaky `delivery_eligible` a `review_eligible`, kategorizovaný
-pohled navíc časovou kohortu a pásma.
+obsahuje příznaky `delivery_eligible`, `review_eligible`,
+`review_after_delivery_eligible` a kategorii `review_timing`;
+kategorizovaný pohled navíc časovou kohortu a pásma.
 
 Pro načítání kategorií z CSV použijte explicitní čtečku, která zachová
 číselné názvy jako `1`, `2` nebo skóre `5` ve formě textu:
@@ -210,6 +225,53 @@ from olist_project.features import read_categorized_csv
 
 delivery = read_categorized_csv(Path("data/processed/P_delivery.csv"))
 ```
+
+## Interaktivní průzkum
+
+Po příkazu `prepare` vytvoří a skutečně provede příkaz `notebook` soubor
+`notebooks/analysis.ipynb`. Používá Python aktuálního projektového prostředí;
+kernel a jeho pracovní soubory drží v `.notebook-runtime/`. Při ručním
+otevření notebooku zvolte Python z `.venv`.
+
+Notebook ukazuje zdrojová schémata a počty, šest vazeb, finanční kontrolu,
+výběr populací a časovou hranici. Průzkumné tabulky a grafy používají
+výhradně `discovery`: rozdělení skóre a doby doručení, nízká hodnocení
+podle zpoždění, ceny a poměru dopravného, mediány doručení podle státu
+a porovnání mezistátního zasílání. Každý podíl a medián má uvedený počet
+platných pozorování. Chybějící jmenovatel zůstává nedostupný.
+
+Změňte buňku `selected_state = None` například na `selected_state = "SP"`
+a proveďte znovu následující buňky. Filtr nemění uložené cenové hranice
+ani členství v časových kohortách. Prázdný výběr má nulové četnosti,
+nedostupné podíly a nevykresluje grafy bez pozorování.
+Stejný průzkum lze provést příkazem:
+
+```bash
+.venv/bin/olist-guha notebook --state SP --output .cache/analysis-SP.ipynb
+```
+
+Samostatná diagnostika na konci notebooku nezávisí na filtru státu.
+V `outputs/diagnostics.json` porovnává pro `all`, `discovery` a `control`
+hlavní `P_review` s doplňkovou `P_review_after_delivery`. `before_filter_n`
+je počet hlavní populace, `retained_n` počet doplňkové a `excluded_n`
+jejich rozdíl; tyto objednávky zůstávají v hlavní analýze. U každého pásma
+zpoždění uvádí počty, zachovaný podíl a zastoupení skóre 1–2 ve všech třech
+skupinách. Uvádí také rozpad `review_timing` a samostatné počty bez platného
+skóre či slibu před sestavením hlavní populace. Kontrolní období
+zde slouží pouze k popisu výběru, nikoli k hledání hypotéz či změně prahů.
+
+V celém exportu má zpoždění 8+ dnů 2 781 hodnocených doručených objednávek,
+které hlavní `P_review` všechny zachovává; doplňkový časový filtr ponechá
+jen 76 (2,73 %). Podíl nízkých skóre je v hlavní skupině 79,29 %, v doplňkové
+30,26 %. V samotném `discovery` má hlavní pásmo 8+ dnů 2 624 objednávek,
+doplňkové jen 68. Časový filtr mění složení skupiny, nikoli známky zákazníků.
+Průzkumný graf zpoždění používá hlavní populaci a tabulka vedle něj ukazuje
+doplňkové počty i podíly. Závěry nadále popisují doručené objednávky
+s dostupným vybraným skóre a potřebnými termíny, nikoli všechny zákazníky.
+
+Příkaz uloží notebook až po úspěšném provedení všech kódových buněk.
+Při selhání zůstává rozpracovaný výstup v `.notebook-runtime/failed-analysis.ipynb`
+a dřívější dokončený notebook se nepřepíše.
 
 ## Ověření
 

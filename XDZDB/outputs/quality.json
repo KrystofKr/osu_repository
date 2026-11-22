@@ -52,9 +52,15 @@
     "sha256": "a81f0d1f27b27e7293f761bc79e3ce8f348ee39c4b3ed3e49bde38f478586278",
     "usage": "display_only; original category codes retained"
   },
+  "population_definitions": {
+    "P_delivery": "Delivered orders with valid purchase/delivery times and nonnegative delivery interval",
+    "P_review": "P_delivery with valid selected score 1-5 and known nonnegative promise; answer timing is not a filter",
+    "P_review_after_delivery": "P_review with answer timestamp at or after delivery; supplementary comparison"
+  },
   "population_sizes": {
     "P_delivery": 96470,
-    "P_review": 91171
+    "P_review": 95824,
+    "P_review_after_delivery": 91171
   },
   "quality_flags": {
     "approval_before_purchase": 0,
@@ -129,6 +135,18 @@
       "unmatched": 0
     }
   ],
+  "review_after_delivery_flow": [
+    {
+      "remaining": 95824,
+      "removed": 3617,
+      "step": "P_review"
+    },
+    {
+      "remaining": 91171,
+      "removed": 4653,
+      "step": "answer_at_or_after_delivery"
+    }
+  ],
   "review_flow": [
     {
       "remaining": 96470,
@@ -141,12 +159,7 @@
       "step": "valid_score"
     },
     {
-      "remaining": 91171,
-      "removed": 4653,
-      "step": "answer_at_or_after_delivery"
-    },
-    {
-      "remaining": 91171,
+      "remaining": 95824,
       "removed": 0,
       "step": "valid_nonnegative_promise"
     }
@@ -154,6 +167,14 @@
   "review_selection": {
     "conflicting_timestamp_rows": 0,
     "missing_answer_time": 0
+  },
+  "review_timing": {
+    "counts": {
+      "Missing": 0,
+      "at_or_after_delivery": 91171,
+      "before_delivery": 4653
+    },
+    "population": "P_review"
   },
   "scope": "orders_categorized",
   "source_metadata": {
@@ -403,6 +424,10 @@
         "discovery": 77206
       },
       "P_review": {
+        "control": 19180,
+        "discovery": 76644
+      },
+      "P_review_after_delivery": {
         "control": 18812,
         "discovery": 72359
       }
@@ -412,13 +437,15 @@
     "stability_available": true,
     "stability_by_population": {
       "P_delivery": true,
-      "P_review": true
+      "P_review": true,
+      "P_review_after_delivery": true
     }
   },
   "view": {
     "P_delivery": 96470,
-    "P_review": 91171,
-    "categorized_columns": 73,
+    "P_review": 95824,
+    "P_review_after_delivery": 91171,
+    "categorized_columns": 75,
     "data_attributes": 33,
     "missing_attributes": {
       "approval_hours": 160,

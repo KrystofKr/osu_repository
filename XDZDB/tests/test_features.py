@@ -54,11 +54,14 @@ def test_population_filters_and_recorded_flow(orders):
     orders.loc[7, "promised_days"] = -1
     result, audit = select_populations(orders)
     assert result.index[result["delivery_eligible"]].tolist() == [4, 5, 6, 7, 8, 9]
-    assert result.index[result["review_eligible"]].tolist() == [8, 9]
+    assert result.index[result["review_eligible"]].tolist() == [5, 8, 9]
+    assert result.index[result["review_after_delivery_eligible"]].tolist() == [8, 9]
     assert [step["remaining"] for step in audit["delivery_flow"]] == [10, 9, 7, 6]
     assert [step["removed"] for step in audit["delivery_flow"]] == [0, 1, 2, 1]
-    assert [step["remaining"] for step in audit["review_flow"]] == [6, 5, 4, 2]
-    assert [step["removed"] for step in audit["review_flow"]] == [4, 1, 1, 2]
+    assert [step["remaining"] for step in audit["review_flow"]] == [6, 5, 3]
+    assert [step["removed"] for step in audit["review_flow"]] == [4, 1, 2]
+    assert [step["remaining"] for step in audit["review_after_delivery_flow"]] == [3, 2]
+    assert [step["removed"] for step in audit["review_after_delivery_flow"]] == [7, 1]
 
 
 def test_review_accepts_equal_delivery_time_and_same_day_promise(orders):
@@ -68,6 +71,7 @@ def test_review_accepts_equal_delivery_time_and_same_day_promise(orders):
     orders.loc[0, "delivery_before_carrier"] = True
     result, _ = select_populations(orders)
     assert result.loc[0, "review_eligible"]
+    assert result.loc[0, "review_after_delivery_eligible"]
 
 
 def test_fit_uses_discovery_delivery_only(orders):
@@ -96,6 +100,7 @@ def test_fit_does_not_use_non_delivery_orders(orders):
     extra["main_category"] = "unavailable_category"
     extra["delivery_eligible"] = False
     extra["review_eligible"] = False
+    extra["review_after_delivery_eligible"] = False
     combined = pd.concat([selected, extra], ignore_index=True)
     assert fit_categories(combined) == original
 
@@ -233,9 +238,9 @@ def test_numeric_category_names_survive_csv_roundtrip(orders, tmp_path):
 def test_sqlite_views_match_exported_population_categories(dataset):
     prepare_dataset(dataset)
     metadata = read_json(dataset / "outputs/categories.json")
-    assert metadata["population_sizes"] == {"P_delivery": 1, "P_review": 1}
+    assert metadata["population_sizes"] == {"P_delivery": 1, "P_review": 1, "P_review_after_delivery": 1}
     with sqlite3.connect(dataset / "data/olist.sqlite") as connection:
-        for name in ("P_delivery", "P_review"):
+        for name in ("P_delivery", "P_review", "P_review_after_delivery"):
             sql = pd.read_sql_query(f"SELECT * FROM {name} ORDER BY order_id", connection)
             csv = read_categorized_csv(dataset / f"data/processed/{name}.csv").sort_values("order_id").reset_index(drop=True)
             assert sql.order_id.tolist() == csv.order_id.tolist()
@@ -270,5 +275,56 @@ def test_invalid_target_score_cannot_enter_review_population(orders, score):
     orders.loc[0, "review_score"] = score
     result = prepare_features(orders)
     assert not result.analytical.loc[0, "review_eligible"]
+    assert not result.analytical.loc[0, "review_after_delivery_eligible"]
     assert pd.isna(result.categorized.loc[0, "review_score"])
     assert pd.isna(result.categorized.loc[0, "low_rating"])
+
+
+@pytest.mark.parametrize("offset_ns,timing,strict", [
+    (-10**9, "before_delivery", False),
+    (0, "at_or_after_delivery", True),
+    (10**9, "at_or_after_delivery", True),
+    (None, "Missing", False),
+])
+def test_review_timing_does_not_exclude_valid_rating_from_main_population(orders, offset_ns, timing, strict):
+    delivered_at = orders.loc[0, "order_delivered_customer_date"]
+    orders.loc[0, "review_answer_timestamp"] = (
+        pd.NaT if offset_ns is None else delivered_at + pd.Timedelta(offset_ns, unit="ns")
+    )
+    result = prepare_features(orders)
+    row = result.analytical.iloc[0]
+    assert row["review_eligible"]
+    assert bool(row["review_after_delivery_eligible"]) == strict
+    assert row["review_timing"] == timing
+    assert result.categorized.loc[0, "review_timing"] == timing
+    assert row["order_id"] in set(result.populations["P_review"].order_id)
+    assert (row["order_id"] in set(result.populations["P_review_after_delivery"].order_id)) == strict
+
+
+def test_low_and_high_pre_delivery_scores_are_both_retained(orders):
+    orders.loc[:1, "review_score"] = [1, 5]
+    orders.loc[:1, "review_answer_timestamp"] = orders.loc[:1, "order_delivered_customer_date"] - pd.Timedelta(10**9, unit="ns")
+    result = prepare_features(orders)
+    assert result.analytical.loc[:1, "review_eligible"].all()
+    assert not result.analytical.loc[:1, "review_after_delivery_eligible"].any()
+    assert result.categorized.loc[:1, "low_rating"].tolist() == ["ano", "ne"]
+
+
+def test_supplementary_empty_control_does_not_disable_main_control(orders):
+    orders.loc[8:, "review_answer_timestamp"] = orders.loc[8:, "order_delivered_customer_date"] - pd.Timedelta(10**9, unit="ns")
+    result = prepare_features(orders)
+    assert result.categories["counts"]["P_review"] == {"discovery": 8, "control": 2}
+    assert result.categories["counts"]["P_review_after_delivery"] == {"discovery": 8, "control": 0}
+    assert result.categories["stability_available"]
+    assert not result.categories["stability_by_population"]["P_review_after_delivery"]
+    assert "P_review_after_delivery" in result.categories["control_unavailable_reasons"]
+
+
+def test_changing_review_timing_preserves_delivery_fitted_parameters(orders):
+    original = prepare_features(orders)
+    orders["review_answer_timestamp"] = orders["order_delivered_customer_date"] - pd.Timedelta(10**9, unit="ns")
+    changed = prepare_features(orders)
+    for key in ("cutoff", "fraction_requested", "price_cuts", "price_quantiles", "top_categories", "intervals", "fit_rows"):
+        assert changed.categories[key] == original.categories[key]
+    assert changed.analytical["review_eligible"].all()
+    assert not changed.analytical["review_after_delivery_eligible"].any()

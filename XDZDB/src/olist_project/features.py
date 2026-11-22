@@ -14,8 +14,14 @@ from .prepare import BRAZIL_STATES
 CATEGORY_COLUMNS = (
     "delivery_band", "delay_band", "goods_value_band", "freight_ratio_band",
     "item_count_band", "seller_count_band", "installments_band", "cross_state_band",
-    "main_category_group", "customer_state", "review_score", "low_rating",
+    "main_category_group", "customer_state", "review_score", "low_rating", "review_timing",
 )
+POPULATION_FLAGS = {
+    "P_delivery": "delivery_eligible",
+    "P_review": "review_eligible",
+    "P_review_after_delivery": "review_after_delivery_eligible",
+}
+REVIEW_TIMING_LEVELS = ("before_delivery", "at_or_after_delivery", "Missing")
 
 
 @dataclass
@@ -54,12 +60,26 @@ def select_populations(orders: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     review, review_flow = flow(delivery, [
         ("P_delivery", delivery),
         ("valid_score", result["review_score"].between(1, 5) & result["review_score"].mod(1).eq(0)),
-        ("answer_at_or_after_delivery", result["review_answer_timestamp"].ge(result["order_delivered_customer_date"])),
         ("valid_nonnegative_promise", result["order_estimated_delivery_date"].notna() & result["promised_days"].ge(0)),
+    ])
+    after_delivery, after_delivery_flow = flow(review, [
+        ("P_review", review),
+        ("answer_at_or_after_delivery", result["review_answer_timestamp"].ge(result["order_delivered_customer_date"])),
     ])
     result["delivery_eligible"] = delivery.astype(bool)
     result["review_eligible"] = review.astype(bool)
-    return result, {"delivery_flow": delivery_flow, "review_flow": review_flow}
+    result["review_after_delivery_eligible"] = after_delivery.astype(bool)
+    result["review_timing"] = pd.Series("Missing", index=result.index, dtype="string")
+    answer, delivered_at = result["review_answer_timestamp"], result["order_delivered_customer_date"]
+    result.loc[answer.lt(delivered_at).fillna(False), "review_timing"] = "before_delivery"
+    result.loc[answer.ge(delivered_at).fillna(False), "review_timing"] = "at_or_after_delivery"
+    return result, {
+        "delivery_flow": delivery_flow, "review_flow": review_flow,
+        "review_after_delivery_flow": after_delivery_flow,
+        "review_timing": {"population": "P_review", "counts": {
+            level: int((review & result["review_timing"].eq(level)).sum()) for level in REVIEW_TIMING_LEVELS
+        }},
+    }
 
 
 def _escape_category(value: str) -> str:
@@ -99,7 +119,7 @@ def fit_categories(orders: pd.DataFrame, fraction: float = 0.8) -> dict:
             cohort: int((orders[flag] & cohorts.eq(cohort).fillna(False)).sum())
             for cohort in ("discovery", "control")
         }
-        for name, flag in (("P_delivery", "delivery_eligible"), ("P_review", "review_eligible"))
+        for name, flag in POPULATION_FLAGS.items()
     }
     availability = {name: count["control"] > 0 for name, count in counts.items()}
     categories = {
@@ -115,6 +135,7 @@ def fit_categories(orders: pd.DataFrame, fraction: float = 0.8) -> dict:
         "customer_state": sorted(BRAZIL_STATES) + ["Missing"],
         "review_score": ["1", "2", "3", "4", "5"],
         "low_rating": ["ne", "ano"],
+        "review_timing": list(REVIEW_TIMING_LEVELS),
     }
     return {
         "cutoff": cutoff, "fraction_requested": float(fraction),
@@ -122,8 +143,15 @@ def fit_categories(orders: pd.DataFrame, fraction: float = 0.8) -> dict:
         "top_categories": top, "categories": categories, "counts": counts,
         "population_sizes": {name: sum(count.values()) for name, count in counts.items()},
         "fit_population": "P_delivery.discovery", "fit_rows": len(discovery),
-        "fit_price_rows": len(prices), "stability_available": all(availability.values()),
+        "fit_price_rows": len(prices),
+        "primary_populations": ["P_delivery", "P_review"],
+        "stability_available": availability["P_delivery"] and availability["P_review"],
         "stability_by_population": availability,
+        "population_definitions": {
+            "P_delivery": "Delivered orders with valid purchase/delivery times and nonnegative delivery interval",
+            "P_review": "P_delivery with valid selected score 1-5 and known nonnegative promise; answer timing is not a filter",
+            "P_review_after_delivery": "P_review with answer timestamp at or after delivery; supplementary comparison",
+        },
         "control_unavailable_reasons": {
             name: "Kontrolní populace je prázdná." for name, available in availability.items() if not available
         },
@@ -189,10 +217,10 @@ def prepare_features(orders: pd.DataFrame) -> CategorizedData:
     fitted = fit_categories(analytical)
     categorized = transform_categories(analytical, fitted)
     populations = {
-        "P_delivery": categorized.loc[categorized["delivery_eligible"]].copy(),
-        "P_review": categorized.loc[categorized["review_eligible"]].copy(),
+        name: categorized.loc[categorized[flag]].copy() for name, flag in POPULATION_FLAGS.items()
     }
     audit["population_sizes"] = fitted["population_sizes"]
+    audit["population_definitions"] = fitted["population_definitions"]
     audit["time_split"] = {
         key: fitted[key] for key in ("cutoff", "fraction_requested", "counts", "stability_available", "stability_by_population")
     }
