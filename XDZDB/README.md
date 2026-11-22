@@ -35,7 +35,7 @@ na Linuxu, včetně vývojových a sestavovacích nástrojů.
 Příkazy spouštějte z adresáře `XDZDB`, případně předejte `--root /cesta/k/XDZDB`.
 Kořen lze uvést před názvem příkazu i za ním. Příkaz `import` sestaví pouze
 zdrojovou vrstvu `raw_*`; `prepare` navíc vytvoří analytický pohled,
-`data/processed/orders.csv` a rozšířený audit. Oba příkazy znovu sestaví
+čtyři CSV pohledy v `data/processed/`, kategorizaci a rozšířený audit. Oba příkazy znovu sestaví
 `data/olist.sqlite` a `outputs/quality.json` po kontrole vstupů.
 Pro obnovení všech dosavadních datových výstupů použijte `prepare`.
 Příkazy lze spouštět také přes
@@ -139,7 +139,77 @@ Audit rozlišuje chybějící záznamy, neúplné částky, nesoulad plateb vět
 jedno centavo a časové rozpory. Příznaky kvality se překrývají a samy o sobě
 nevyřazují celé objednávky. Zdrojový export dal 99 441 řádků bez karantény;
 součty cen 1 359 164 370 a dopravného 225 190 954 centavos se zachovaly přesně.
-Výběr analytických populací a kategorizace zatím nejsou implementovány.
+
+## Analytické otázky a populace
+
+Připravená data budou podkladem pro dvě úlohy CleverMineru:
+
+- Které kombinace 1–3 vlastností objednávky souvisejí s hodnocením 1–2
+  hvězdičky při alespoň 100 společných případech, confidence alespoň 0,25
+  a lift alespoň 1,5? Úloha používá `P_review` a pevný cíl `low_rating=ano`.
+- Které skupiny vymezené 1–2 vlastnostmi mají nejméně 300 doručených
+  objednávek, alespoň 70 % případů v jediném pásmu doby doručení a alespoň
+  o 15 procentních bodů více než referenční `P_delivery` daného období?
+  Cílem je `delivery_band`.
+
+`P_delivery` vyžaduje stav `delivered`, známý nákup a doručení a nezápornou
+dobu doručení. `P_review` navíc vyžaduje platné vybrané skóre 1–5,
+odpověď nejdříve při doručení a známý slib s nezáporným kalendářním intervalem.
+Audit zaznamenává zbývající a odebrané objednávky po každém filtru.
+
+| Populace | Celkem | Průzkumná část | Kontrolní část |
+|---|---:|---:|---:|
+| P_delivery | 96 470 | 77 206 | 19 264 |
+| P_review | 91 171 | 72 359 | 18 812 |
+
+Časová hranice je první datum nákupu zahrnující alespoň 80 % `P_delivery`.
+Ve zdrojových datech vychází `2018-05-26`. Nákupy včetně tohoto dne patří
+do `discovery`, pozdější do `control`; obě populace používají stejné datum.
+Nákupy jednoho dne se nerozdělují. Prázdná kontrola je v metadatech
+označena jako nedostupná a nevytvářejí se pro ni smyšlené metriky.
+
+## Zmrazená kategorizace
+
+Kvartily ceny a pět nejčetnějších známých kategorií se učí pouze z průzkumné
+`P_delivery`. Funkce `fit_categories` vrací parametry, `transform_categories`
+je používá beze změny také na kontrolních datech. `outputs/categories.json`
+obsahuje časovou hranici, počty, pořadí kategorií a přesné hranice intervalů.
+
+| Atribut | Pásma |
+|---|---|
+| delivery_band | 0–7, 8–14, 15–21, 22+ kalendářních dnů |
+| delay_band | před slibem, v den slibu, zpoždění 1–3, 4–7, 8+ dnů |
+| goods_value_band | kvartily; hranice 45,9 / 86,9 / 149,9 BRL |
+| freight_ratio_band | 0–10 %, nad 10–20 %, nad 20–30 %, nad 30 % |
+| item_count_band | 1, 2, 3+ položek |
+| seller_count_band | 1, 2+ prodejců |
+| installments_band | 0–1, 2–3, 4–6, 7+ splátek |
+| cross_state_band | žádná, část nebo všechny položky z jiného státu |
+| main_category_group | pět nejčetnějších kategorií, Other, Missing |
+
+Intervaly zahrnují pravou hranici. Shodné cenové hrany se odstraňují;
+konstantní cena vytváří jediné známé pásmo. Při samých neznámých cenách
+v průzkumné části metadata uvádějí nulový počet cen pro učení a žádné naučené
+hrany. Chybějící vysvětlující hodnota má kategorii `Missing`; chybějící cíl
+zůstává neznámý. Neznámé hodnocení se nedoplňuje jako spokojenost.
+Původní kódy `Other`, `Missing` a kódy začínající `raw:` se při zachování
+mezi hlavními kategoriemi escapují prefixem `raw:`, aby nekolidovaly s popisky.
+
+SQLite obsahuje `orders_analytical`, `orders_categorized` a views
+`P_delivery`/`P_review`. Jejich obsah odpovídá čtyřem stejnojmenným CSV
+exportům (`orders.csv` odpovídá `orders_analytical`). Analytický pohled
+obsahuje příznaky `delivery_eligible` a `review_eligible`, kategorizovaný
+pohled navíc časovou kohortu a pásma.
+
+Pro načítání kategorií z CSV použijte explicitní čtečku, která zachová
+číselné názvy jako `1`, `2` nebo skóre `5` ve formě textu:
+
+```python
+from pathlib import Path
+from olist_project.features import read_categorized_csv
+
+delivery = read_categorized_csv(Path("data/processed/P_delivery.csv"))
+```
 
 ## Ověření
 

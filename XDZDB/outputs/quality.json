@@ -1,4 +1,26 @@
 {
+  "delivery_flow": [
+    {
+      "remaining": 99441,
+      "removed": 0,
+      "step": "accepted_orders"
+    },
+    {
+      "remaining": 96478,
+      "removed": 2963,
+      "step": "delivered_status"
+    },
+    {
+      "remaining": 96470,
+      "removed": 8,
+      "step": "valid_purchase_and_delivery"
+    },
+    {
+      "remaining": 96470,
+      "removed": 0,
+      "step": "nonnegative_delivery"
+    }
+  ],
   "financial_reconciliation": {
     "freight_value_cents": {
       "after": 225190954,
@@ -29,6 +51,10 @@
     "rows": 71,
     "sha256": "a81f0d1f27b27e7293f761bc79e3ce8f348ee39c4b3ed3e49bde38f478586278",
     "usage": "display_only; original category codes retained"
+  },
+  "population_sizes": {
+    "P_delivery": 96470,
+    "P_review": 91171
   },
   "quality_flags": {
     "approval_before_purchase": 0,
@@ -103,11 +129,33 @@
       "unmatched": 0
     }
   ],
+  "review_flow": [
+    {
+      "remaining": 96470,
+      "removed": 2971,
+      "step": "P_delivery"
+    },
+    {
+      "remaining": 95824,
+      "removed": 646,
+      "step": "valid_score"
+    },
+    {
+      "remaining": 91171,
+      "removed": 4653,
+      "step": "answer_at_or_after_delivery"
+    },
+    {
+      "remaining": 91171,
+      "removed": 0,
+      "step": "valid_nonnegative_promise"
+    }
+  ],
   "review_selection": {
     "conflicting_timestamp_rows": 0,
     "missing_answer_time": 0
   },
-  "scope": "orders_analytical",
+  "scope": "orders_categorized",
   "source_metadata": {
     "archive_sha256": "967e41e04fc306fe604e2a693f488995a8b41e5047418f8a5c8e4abd6deca784",
     "dataset": "Brazilian E-Commerce Public Dataset by Olist",
@@ -348,7 +396,29 @@
       "sha256": "1f643d2b950373b85735e7794b20986f528d7a000432e7c6f9bcbb44d0846a0e"
     }
   },
+  "time_split": {
+    "counts": {
+      "P_delivery": {
+        "control": 19264,
+        "discovery": 77206
+      },
+      "P_review": {
+        "control": 18812,
+        "discovery": 72359
+      }
+    },
+    "cutoff": "2018-05-26",
+    "fraction_requested": 0.8,
+    "stability_available": true,
+    "stability_by_population": {
+      "P_delivery": true,
+      "P_review": true
+    }
+  },
   "view": {
+    "P_delivery": 96470,
+    "P_review": 91171,
+    "categorized_columns": 73,
     "data_attributes": 33,
     "missing_attributes": {
       "approval_hours": 160,

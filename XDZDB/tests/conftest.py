@@ -19,7 +19,9 @@ def raw_tables():
     return {
         "orders": table("orders", [
             {"order_id": "o1", "customer_id": "c1", "order_status": "delivered",
-             "order_purchase_timestamp": "2018-01-01 12:00:00"},
+             "order_purchase_timestamp": "2018-01-01 12:00:00",
+             "order_delivered_customer_date": "2018-01-05 10:00:00",
+             "order_estimated_delivery_date": "2018-01-06 00:00:00"},
             {"order_id": "o2", "customer_id": "c2", "order_status": "canceled"},
         ]),
         "customers": table("customers", [
@@ -38,7 +40,8 @@ def raw_tables():
             {"order_id": "o1", "payment_sequential": "1", "payment_type": "credit_card", "payment_value": "0.29"},
         ]),
         "order_reviews": table("order_reviews", [
-            {"review_id": "r1", "order_id": "o1", "review_score": "5"},
+            {"review_id": "r1", "order_id": "o1", "review_score": "5",
+             "review_answer_timestamp": "2018-01-06 10:00:00"},
             {"review_id": "r1", "order_id": "o2", "review_score": "1"},
         ]),
     }

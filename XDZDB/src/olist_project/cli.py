@@ -45,6 +45,9 @@ def main(argv: Sequence[str] | None = None) -> int:
             result = prepare_dataset(args.root)
             print(f"Analytický pohled: {len(result.orders)} objednávek, {result.audit['view']['data_attributes']} atributů.")
             print("Vytvořeny data/processed/orders.csv, data/olist.sqlite a outputs/quality.json.")
+            sizes = result.audit["population_sizes"]
+            print(f"P_delivery: {sizes['P_delivery']}, P_review: {sizes['P_review']}; časová hranice {result.audit['time_split']['cutoff']}.")
+            print("Vytvořeny kategorizované CSV pohledy a outputs/categories.json.")
         else:
             parser.print_help()
     except (ValueError, OSError, URLError, BadZipFile) as error:

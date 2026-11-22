@@ -11,6 +11,7 @@ import numpy as np
 import pandas as pd
 
 from .io import write_json
+from .features import prepare_features
 from .prepare import ImportedData, SCHEMAS, TIME_COLUMNS, load_dataset, write_raw_database
 
 
@@ -337,15 +338,29 @@ def build_analytical(data: ImportedData) -> AnalyticalData:
 def prepare_dataset(root: Path) -> AnalyticalData:
     data = load_dataset(root)
     result = build_analytical(data)
+    features = prepare_features(result.orders)
+    result.orders = features.analytical
+    result.audit.update(features.audit)
+    result.audit["scope"] = "orders_categorized"
+    result.audit["view"].update(features.categories["population_sizes"])
+    result.audit["view"]["categorized_columns"] = len(features.categorized.columns)
     processed = root / "data" / "processed"
     processed.mkdir(parents=True, exist_ok=True)
-    with NamedTemporaryFile(dir=processed, suffix=".csv", delete=False) as stream:
-        temporary = Path(stream.name)
+    frames = {"orders": result.orders, "orders_categorized": features.categorized, **features.populations}
+    temporary = {}
     try:
-        result.orders.to_csv(temporary, index=False, date_format="%Y-%m-%d %H:%M:%S", float_format="%.17g")
-        write_raw_database(data, root / "data" / "olist.sqlite", analytical=result.orders)
-        temporary.replace(processed / "orders.csv")
+        for name, frame in frames.items():
+            with NamedTemporaryFile(dir=processed, suffix=".csv", delete=False) as stream:
+                temporary[name] = Path(stream.name)
+            frame.to_csv(temporary[name], index=False, date_format="%Y-%m-%d %H:%M:%S", float_format="%.17g")
+        write_raw_database(
+            data, root / "data" / "olist.sqlite", analytical=result.orders, categorized=features.categorized,
+        )
+        for name, path in temporary.items():
+            path.replace(processed / f"{name}.csv")
+        write_json(root / "outputs" / "categories.json", features.categories)
         write_json(root / "outputs" / "quality.json", result.audit)
     finally:
-        temporary.unlink(missing_ok=True)
+        for path in temporary.values():
+            path.unlink(missing_ok=True)
     return result
