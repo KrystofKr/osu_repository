@@ -31,3 +31,13 @@ def condition_mask(frame: pd.DataFrame, condition: dict[str, str]) -> pd.Series:
     for column, category in condition.items():
         mask &= frame[column].eq(category).fillna(False)
     return mask
+
+
+def align_histogram(counts: list[int], library_order: list, target_order: list[str]) -> dict[str, int]:
+    if len(counts) != len(library_order):
+        raise ValueError("Histogram knihovny nemá stejný počet četností a názvů kategorií.")
+    labels = [category_label(value, set(target_order)) for value in library_order]
+    if len(labels) != len(set(labels)) or any(type(count) is not int or count < 0 for count in counts):
+        raise ValueError("Histogram knihovny obsahuje opakované kategorie nebo neplatné četnosti.")
+    mapped = dict(zip(labels, counts))
+    return {category: mapped.get(category, 0) for category in target_order}

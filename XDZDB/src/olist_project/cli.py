@@ -34,7 +34,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     notebook.add_argument("--output", type=Path, help="cesta notebooku, relativně ke kořeni projektu")
     ft = commands.add_parser("mine-ft", help="najde a ověří pravidla pro nízká hodnocení")
     ft.add_argument("--config", type=Path, help="konfigurace, relativně ke kořeni projektu")
-    for command in (download, raw_import, prepare, notebook, ft):
+    cf = commands.add_parser("mine-cf", help="najde a ověří skupiny s odlišným rozdělením doby doručení")
+    cf.add_argument("--config", type=Path, help="konfigurace, relativně ke kořeni projektu")
+    for command in (download, raw_import, prepare, notebook, ft, cf):
         command.add_argument("--root", type=Path, default=argparse.SUPPRESS, help="kořen projektu")
     args = parser.parse_args(argv)
     try:
@@ -66,6 +68,12 @@ def main(argv: Sequence[str] | None = None) -> int:
             result = run_ft(args.root, args.config)
             print(f"4ftMiner: {result['population_n']} objednávek, {result['rule_count']} pravidel; všechny metriky ověřeny.")
             print("Vytvořeny outputs/ft.json, outputs/ft.csv a outputs/ft.log.")
+        elif args.command == "mine-cf":
+            from .mining import run_cf
+
+            result = run_cf(args.root, args.config)
+            print(f"CFMiner: {result['population_n']} objednávek; nálezů {result['rule_count']}, vybraných {result['selected_count']}.")
+            print("Všechny histogramy ověřeny; vytvořeny outputs/cf.json, outputs/cf.csv a outputs/cf.log.")
         else:
             parser.print_help()
     except (ValueError, OSError, URLError, BadZipFile) as error:

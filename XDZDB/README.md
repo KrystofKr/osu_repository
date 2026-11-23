@@ -5,7 +5,8 @@ Python API CleverMineru. Balíček stahuje a kontroluje zdrojová data, ověřuj
 schémata a vazby a vytváří databázi SQLite s auditem. Analytický pohled
 obsahuje jeden řádek na přijatou objednávku a 33 datových atributů.
 Asociační pravidla pro nízká hodnocení vyhledává a ověřuje procedura
-`4ftMiner`. Analýza histogramů pomocí `CFMiner` zatím není implementována.
+`4ftMiner`. Skupiny objednávek s odlišným rozdělením doby doručení
+vyhledává a ověřuje procedura `CFMiner`.
 
 ## Instalace
 
@@ -33,6 +34,7 @@ na Linuxu, včetně vývojových a sestavovacích nástrojů.
 .venv/bin/olist-guha prepare
 .venv/bin/olist-guha notebook
 .venv/bin/olist-guha mine-ft
+.venv/bin/olist-guha mine-cf
 ```
 
 Příkazy spouštějte z adresáře `XDZDB`, případně předejte `--root /cesta/k/XDZDB`.
@@ -145,7 +147,7 @@ součty cen 1 359 164 370 a dopravného 225 190 954 centavos se zachovaly přesn
 
 ## Analytické otázky a populace
 
-Připravená data budou podkladem pro dvě úlohy CleverMineru:
+Připravená data jsou podkladem pro dvě úlohy CleverMineru:
 
 - Které kombinace 1–3 vlastností objednávky souvisejí s hodnocením 1–2
   hvězdičky při alespoň 100 společných případech, confidence alespoň 0,25
@@ -369,6 +371,80 @@ a zachová předchozí dokončené výstupy; dostupný log selhání uloží do
 v JSON a CSV se záhlavím. Vstup bez požadované cílové kategorie `ano`
 není podporován knihovnou a příkaz jej odmítne s vysvětlením.
 
+## Skupiny s odlišnou dobou doručení
+
+Druhá analytická otázka zní: které skupiny alespoň 300 doručených objednávek
+mají alespoň 70 % případů v jediném pásmu doby doručení a o alespoň
+15 procentních bodů více než celá průzkumná populace ve stejném pásmu?
+
+Po přípravě dat spusťte:
+
+```bash
+.venv/bin/olist-guha mine-cf
+.venv/bin/olist-guha mine-cf --config config/analysis.yaml
+```
+
+Z Pythonu lze zavolat `run_cf(Path.cwd())` z modulu `olist_project.mining`,
+stejně jako `run_ft` u první otázky. Oba příkazy podporují `--root`.
+K hledání používají vlastní příslušnou populaci a vždy pouze `discovery`.
+
+Sekce `cf` v `config/analysis.yaml` deklaruje populaci `P_delivery`,
+kvantifikátory `Base: 300`, `RelMax: 0.70` a podmínku délky 1–2 vlastností.
+Použité atributy jsou `customer_state`, `main_category_group`,
+`goods_value_band`, `item_count_band`, `seller_count_band` a `cross_state_band`.
+Cílem je `delivery_band` s explicitním pořadím pásem **0–7, 8–14, 15–21, 22+ dní**.
+Skutečná doba doručení ani její kategorizace nesmí být vysvětlujícím atributem.
+Horní `population: P_review` v konfiguraci nadále patří první otázce.
+
+`CFMiner` hledá přes Python API podmínky s dostatečnou velikostí a dominantním
+pásmem. `RelMax` je největší podíl některého pásma ve skupině.
+**Base zde znamená celou skupinu**, nikoli pouze počet v dominantním pásmu.
+Četnosti z `get_hist` se spojují s názvy z `get_dataset_category_list`;
+program nepředpokládá pořadí vrácených indexů. Nepřítomná deklarovaná pásma
+se doplní nulami. Při shodě maxim se zvolí první pásmo v deklarovaném pořadí.
+
+Následně se pro nalezené podmínky nezávisle přepočítají histogramy, podíly
+a shoda knihovních metrik `base`, `rel_base`, `max` a `rel_max`. Zvlášť se
+vyhodnotí rozdíl mezi dominantním podílem skupiny a podílem stejného pásma
+v celé průzkumné `P_delivery`. Nastavení `min_difference: 0.15` požaduje
+rozdíl alespoň 15 procentních bodů; tolerance se uplatňuje na podíly.
+Tento dodatečný výběr nastavuje `selected` a nemaže původní nálezy knihovny.
+Zpřísnění rozdílu tedy může snížit počet vybraných skupin, aniž změní
+počet nálezů `CFMineru`.
+
+Skutečný běh nad **77 206** průzkumnými doručenými objednávkami nalezl
+**jednu skupinu**, která splnila také následný rozdíl. Kontrolních 19 264
+objednávek nebylo použito pro hledání ani výpočet reference.
+Podmínka je `customer_state=RJ & cross_state_band=none`: zákazník ve státě
+Rio de Janeiro a všechny položky od prodejců ze stejného státu.
+
+| Doba doručení | Počet ve skupině | Podíl ve skupině | Podíl v celé průzkumné populaci |
+|---|---:|---:|---:|
+| 0–7 dní | 501 | 72,40 % | 27,08 % |
+| 8–14 dní | 155 | 22,40 % | 39,75 % |
+| 15–21 dní | 18 | 2,60 % | 18,91 % |
+| 22+ dní | 18 | 2,60 % | 14,26 % |
+
+Celá skupina má `Base = 692`. Dominantní pásmo je 0–7 dní a jeho podíl
+je oproti celkové referenci vyšší o **45,32 procentního bodu**.
+Jde o popis historické skupiny, nikoli záruku doručení konkrétní objednávky.
+Ověření této stejné podmínky na kontrolní kohortě zatím není implementováno.
+
+Výsledky obsahují všechny nálezy, včetně případných `selected=false`:
+
+- `outputs/cf.json`: úplné histogramy a podíly skupin i celé reference,
+  dominantní pásmo, rozdíl v procentních bodech, `selected`, původní knihovní
+  četnosti a kvantifikátory. Metadata uchovávají populaci, konfiguraci,
+  pořadí pásem, verze, časy a SHA-256 vstupů stejně jako první úloha.
+- `outputs/cf.csv`: tabulkový export s metrikami; podmínka, histogramy
+  a podíly jsou JSON objekty s názvy kategorií. Nové CSV exporty používají
+  UTF-8 a konce řádků LF.
+- `outputs/cf.log`: skutečný výstup knihovny, počet nálezů a vybraných skupin.
+
+Nulový nález je dokončený běh s prázdným seznamem a záhlavím CSV.
+Při selhání kontroly zůstanou předchozí výsledky zachované; dostupný log
+selhání se uloží do `.cache/cf-failed.log`.
+
 ## Ověření
 
 ```bash
@@ -386,6 +462,12 @@ a liftem 2. Ověřují také číselné názvy kategorií, konjunkce, nulový n�
 oddělení kontrolní kohorty, odmítnutí chybných metrik a zachování dřívějších
 výsledků při chybě.
 
+Testovací tabulka pro `CFMiner` obsahuje skupinu 400 objednávek s histogramem
+`[320, 80, 0, 0]`, podílem 80 % v prvním pásmu a referencí 50 %.
+Testy ověřují skutečný nález, rozdíl 30 procentních bodů, zachování nálezu
+při zpřísnění následného výběru, doplnění nulových pásem a přiřazení
+četností podle názvů místo předpokládaného pořadí indexů.
+
 ## Soubory projektu
 
 - `src/olist_project/` obsahuje verzované zdrojové soubory balíčku.
@@ -396,5 +478,5 @@ výsledků při chybě.
   se neukládají do Gitu; manifest původu `data/raw/source.json` je verzovatelný.
 - `outputs/` je určen pro výsledky analýz a `report/` pro zprávu.
 
-Příprava dat používá pandas a SQLite. Asociační pravidla dobývá CleverMiner
-procedurou `4ftMiner`; druhou zamýšlenou procedurou je `CFMiner`.
+Příprava dat používá pandas a SQLite. Dobývání obou typů úloh provádí
+CleverMiner procedurami `4ftMiner` a `CFMiner`.

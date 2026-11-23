@@ -66,6 +66,7 @@ def test_actual_pipeline_uses_only_main_discovery_and_exports_verified_rules(min
     assert json.loads(rows[0]["condition"]) == {"delay_band": "A"}
     assert [int(rows[0][cell]) for cell in "abcd"] == [240, 160, 60, 540]
     assert float(rows[0]["lift"]) == 2.0
+    assert b"\r\n" not in (root / "outputs/ft.csv").read_bytes()
     assert "Starting to mine rules" in (root / "outputs/ft.log").read_text()
 
 

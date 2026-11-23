@@ -20,3 +20,23 @@ ft:
   target:
     name: low_rating
     value: ano
+cf:
+  population: P_delivery
+  max_length: 2
+  quantifiers:
+    Base: 300
+    RelMax: 0.70
+  min_difference: 0.15
+  attributes:
+    - customer_state
+    - main_category_group
+    - goods_value_band
+    - item_count_band
+    - seller_count_band
+    - cross_state_band
+  target: delivery_band
+  target_order:
+    - 0-7
+    - 8-14
+    - 15-21
+    - 22+
