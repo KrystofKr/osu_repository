@@ -1,0 +1,22 @@
+contract: Olist-main-review
+population: P_review
+cohort: discovery
+split_fraction: 0.8
+epsilon: 1.0e-12
+ft:
+  max_length: 3
+  quantifiers:
+    Base: 100
+    conf: 0.25
+    aad: 0.50
+  attributes:
+    - delay_band
+    - goods_value_band
+    - freight_ratio_band
+    - item_count_band
+    - seller_count_band
+    - main_category_group
+    - cross_state_band
+  target:
+    name: low_rating
+    value: ano

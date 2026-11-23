@@ -32,7 +32,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     notebook = commands.add_parser("notebook", help="vytvoří a provede interaktivní průzkum")
     notebook.add_argument("--state", help="omezí průzkum na stát zákazníka, např. SP")
     notebook.add_argument("--output", type=Path, help="cesta notebooku, relativně ke kořeni projektu")
-    for command in (download, raw_import, prepare, notebook):
+    ft = commands.add_parser("mine-ft", help="najde a ověří pravidla pro nízká hodnocení")
+    ft.add_argument("--config", type=Path, help="konfigurace, relativně ke kořeni projektu")
+    for command in (download, raw_import, prepare, notebook, ft):
         command.add_argument("--root", type=Path, default=argparse.SUPPRESS, help="kořen projektu")
     args = parser.parse_args(argv)
     try:
@@ -58,6 +60,12 @@ def main(argv: Sequence[str] | None = None) -> int:
             result = execute_notebook(args.root, args.state, args.output)
             print(f"Notebook proveden: {result['code_cells']} kódových buněk, {result['figures']} grafů.")
             print(result["path"])
+        elif args.command == "mine-ft":
+            from .mining import run_ft
+
+            result = run_ft(args.root, args.config)
+            print(f"4ftMiner: {result['population_n']} objednávek, {result['rule_count']} pravidel; všechny metriky ověřeny.")
+            print("Vytvořeny outputs/ft.json, outputs/ft.csv a outputs/ft.log.")
         else:
             parser.print_help()
     except (ValueError, OSError, URLError, BadZipFile) as error:

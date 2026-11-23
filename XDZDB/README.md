@@ -4,7 +4,8 @@ Python projekt pro analýzu objednávek brazilského tržiště Olist pomocí
 Python API CleverMineru. Balíček stahuje a kontroluje zdrojová data, ověřuje
 schémata a vazby a vytváří databázi SQLite s auditem. Analytický pohled
 obsahuje jeden řádek na přijatou objednávku a 33 datových atributů.
-Dobývání znalostí zatím není implementováno.
+Asociační pravidla pro nízká hodnocení vyhledává a ověřuje procedura
+`4ftMiner`. Analýza histogramů pomocí `CFMiner` zatím není implementována.
 
 ## Instalace
 
@@ -31,6 +32,7 @@ na Linuxu, včetně vývojových a sestavovacích nástrojů.
 .venv/bin/olist-guha import
 .venv/bin/olist-guha prepare
 .venv/bin/olist-guha notebook
+.venv/bin/olist-guha mine-ft
 ```
 
 Příkazy spouštějte z adresáře `XDZDB`, případně předejte `--root /cesta/k/XDZDB`.
@@ -273,6 +275,100 @@ Příkaz uloží notebook až po úspěšném provedení všech kódových buně
 Při selhání zůstává rozpracovaný výstup v `.notebook-runtime/failed-analysis.ipynb`
 a dřívější dokončený notebook se nepřepíše.
 
+## Asociační pravidla pro nízká hodnocení
+
+Analytická otázka zní: které kombinace 1–3 vlastností objednávky souvisejí
+s hodnocením 1–2 hvězdičky při alespoň 100 společných výskytech,
+confidence alespoň 25 % a liftu alespoň 1,5?
+
+Po přípravě dat spusťte:
+
+```bash
+.venv/bin/olist-guha mine-ft
+# Vlastní konfigurace, relativně ke kořeni projektu:
+.venv/bin/olist-guha mine-ft --config config/analysis.yaml
+```
+
+Stejný běh lze spustit z Pythonu:
+
+```python
+from pathlib import Path
+from olist_project.mining import run_ft
+
+result = run_ft(Path.cwd())  # aktuální adresář je XDZDB
+print(result["population_n"], result["rule_count"])
+print(result["rules"][0]["condition"])
+```
+
+Konfigurace `config/analysis.yaml` deklaruje hlavní `P_review`, kohortu
+`discovery`, numerickou toleranci `1e-12` a kvantifikátory
+`Base: 100`, `conf: 0.25`, `aad: 0.50`. Používá sedm atributů:
+`delay_band`, `goods_value_band`, `freight_ratio_band`, `item_count_band`,
+`seller_count_band`, `main_category_group` a `cross_state_band`.
+Podmínka je konjunkce, každý použitý atribut vybírá právě jednu kategorii.
+Následek je vždy `low_rating=ano`. Skóre recenze ani čas jejího vyplnění
+nejsou vysvětlujícími atributy.
+
+Hledání provádí [Python API CleverMineru](https://www.cleverminer.org/doc/index.html)
+procedurou `4ftMiner`, s atributy typu `subset` a pevným následkem typu
+`one`. Podmínky se čtou ze strukturovaných výsledků API. Text pravidla
+slouží jen k zobrazení; program jej nerozebírá. Pandas nezávisle ověřuje
+četnosti již nalezených pravidel. Volba `aad=0.50` znamená `lift−1 >= 0.50`.
+Ukazatel průběhu je vypnutý kvůli opakovanému přesměrování logu v jednom
+procesu a knihovní cache výsledků se nepoužívá.
+
+Vstupem hledání je pouze hlavní průzkumná populace: **76 644 objednávek**
+nakoupených nejpozději 26. 5. 2018, z toho **10 417** s nízkým skóre
+(13,59 %). Recenze před doručením zůstávají zahrnuté. Kontrolních 19 180
+objednávek se do mineru nepředává. Příkaz ověřuje shodu počtů, kategorií
+a časové hranice s metadaty vytvořenými při `prepare`.
+
+Skutečný běh CleverMineru 1.2.8 nalezl **294 pravidel**: 6 s jednou
+vlastností, 77 se dvěma a 211 se třemi. Jde o překrývající se skupiny,
+jejichž počty objednávek nelze sčítat.
+
+Například pravidlo `delay_band=late_8_plus => low_rating=ano` má tuto
+čtyřpolní tabulku v průzkumné populaci:
+
+| Skupina | Nízké skóre (`ano`) | Ostatní platná skóre (`ne`) |
+|---|---:|---:|
+| Zpoždění alespoň 8 dní | a = 2 098 | b = 526 |
+| Ostatní objednávky | c = 8 319 | d = 65 701 |
+
+Z tabulky vyplývá:
+
+- **Base = a = 2 098**: počet objednávek splňujících podmínku i následek.
+  Velikost celé skupiny je `a+b = 2 624`.
+- **Confidence = a/(a+b) = 79,95 %**: podíl nízkých skóre ve skupině.
+- **Support = a/N = 2,74 %**: podíl společných výskytů v celé populaci.
+- **Reference = (a+c)/N = 13,59 %**: podíl nízkých skóre v celé populaci.
+- **Lift = confidence/reference = 5,88**: poměr podílu ve skupině vůči
+  celkové referenci. `aad = lift−1 = 4,88`.
+
+Confidence není přesnost predikčního modelu. Pravidla popisují souvislosti
+v minulých objednávkách, pro něž je doručení už známé; neprokazují příčinu
+nízkého skóre. Část recenzí vznikla před skutečným doručením. Výsledky
+zatím nebyly ověřeny na pozdější kontrolní kohortě a nelze je vydávat
+za potvrzenou stabilitu v čase.
+
+Příkaz ukládá úplné výsledky:
+
+- `outputs/ft.json`: podmínky a následky, všechny čtyři četnosti,
+  přepočtené metriky i původní knihovní kvantifikátory. Obsahuje také
+  konfiguraci API, definici populace, časovou hranici, verze knihoven,
+  časy běhu a SHA-256 vstupního CSV, kategorií, konfigurace a manifestu.
+- `outputs/ft.csv`: plochý export všech pravidel. `condition` a `conclusion`
+  jsou JSON objekty; `a`, `b`, `c`, `d` mají samostatné sloupce.
+- `outputs/ft.log`: skutečný textový výstup knihovny a počet ověřených pravidel.
+
+Každé pravidlo musí mít přesně stejné čtyři četnosti jako CleverMiner.
+Metriky `base`, `rel_base`, `conf` a `aad` se porovnávají s nezávislým
+přepočtem a znovu se kontrolují prahy. Při neshodě příkaz skončí chybou
+a zachová předchozí dokončené výstupy; dostupný log selhání uloží do
+`.cache/ft-failed.log`. Úspěšný běh bez pravidel vytvoří prázdný seznam
+v JSON a CSV se záhlavím. Vstup bez požadované cílové kategorie `ano`
+není podporován knihovnou a příkaz jej odmítne s vysvětlením.
+
 ## Ověření
 
 ```bash
@@ -284,6 +380,12 @@ Testy používají malou relační databázi a místní ZIP, bez přístupu k s�
 Ověřují zejména konflikty klíčů, chybné vazby, poškozené soubory, zachování
 původních textů a ochranu existujících vstupů.
 
+Testy dobývání spouštějí skutečný CleverMiner nad tabulkou 1 000 objednávek
+s ručně odvoditelnými četnostmi `[240, 160, 60, 540]`, confidence 60 %
+a liftem 2. Ověřují také číselné názvy kategorií, konjunkce, nulový nález,
+oddělení kontrolní kohorty, odmítnutí chybných metrik a zachování dřívějších
+výsledků při chybě.
+
 ## Soubory projektu
 
 - `src/olist_project/` obsahuje verzované zdrojové soubory balíčku.
@@ -294,5 +396,5 @@ původních textů a ochranu existujících vstupů.
   se neukládají do Gitu; manifest původu `data/raw/source.json` je verzovatelný.
 - `outputs/` je určen pro výsledky analýz a `report/` pro zprávu.
 
-Příprava dat používá pandas a SQLite. Dobývání znalostí bude provádět
-CleverMiner procedurami `4ftMiner` a `CFMiner`.
+Příprava dat používá pandas a SQLite. Asociační pravidla dobývá CleverMiner
+procedurou `4ftMiner`; druhou zamýšlenou procedurou je `CFMiner`.
