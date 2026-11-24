@@ -261,6 +261,8 @@ Stejný průzkum lze provést příkazem:
 ```
 
 Samostatná diagnostika na konci notebooku nezávisí na filtru státu.
+Ruční spouštění buněk pouze zobrazuje průzkum a nepřepisuje projektové výstupy.
+Příkaz `notebook` ukládá diagnostiku až po úspěšném provedení všech buněk.
 V `outputs/diagnostics.json` porovnává pro `all`, `discovery` a `control`
 hlavní `P_review` s doplňkovou `P_review_after_delivery`. `before_filter_n`
 je počet hlavní populace, `retained_n` počet doplňkové a `excluded_n`
@@ -532,15 +534,23 @@ Každý běh má vlastní UTC `run_id` a archiv `outputs/runs/<run_id>/`:
 Aktuální soubory v `outputs/` odpovídají stejnému `run_id`; tento identifikátor
 je také v řádcích výsledkových CSV a metadatech provedeného notebooku.
 Archivy jsou lokální generované výstupy ignorované v Gitu. Samostatné
-`prepare`, `mine-ft`, `mine-cf` a `notebook` slouží jednotlivým částem práce;
-společnou identitu všech výstupů obnovuje příkaz `run`.
+`import`, `prepare`, `mine-ft`, `mine-cf` a `notebook` slouží jednotlivým částem práce.
+Před prvním přepsáním výstupů označí aktivní `metadata.json` stavem
+`invalidated` a uloží příkaz i čas zneplatnění. Původní `run_id` a hashe
+pak popisují dřívější dokončený běh, nikoli aktuální smíšené výstupy.
+Historický archiv zůstává dokončený a nemění se. Společnou identitu všech
+výstupů obnovuje úspěšný příkaz `run` s novým `run_id`. Selhání výpočtu před
+zahájením přepisování zachová předchozí aktivní metadata i výstupy.
 
 Celý výpočet vzniká v oddělené pracovní složce. Teprve po úspěšném ověření
 se zveřejní datové vrstvy a výsledky, metadata jako poslední. Při chybě
 publikace se původní soubory obnoví; pokud selže i obnovení, zpráva uvede
 cestu k zachované záloze. Neúspěšný běh má vlastní archiv s `failed`
 a nenahrazuje metadata posledního dokončeného běhu. Zámek v `.cache/run.lock`
-brání souběžným společným běhům v témže projektu.
+brání souběžným zápisům společného běhu i dílčích příkazů v témže projektu.
+Pokud po úspěšné publikaci selže jen odstranění zálohy, běh zůstává
+`complete`. Program vypíše upozornění s cestou k ponechané záloze;
+aktivní metadata a archiv nadále uvádějí shodný dokončený běh.
 
 ## Ověření
 

@@ -14,6 +14,7 @@ import yaml
 from .features import POPULATION_FLAGS, read_categorized_csv
 from .io import read_json, sha256_file, write_json
 from .miners.cleverminer_tasks import mine_4ft, mine_cf, validate_cf_parameters, validate_ft_parameters
+from .state import invalidate_active_run, project_lock
 
 
 FT_ATTRIBUTES = frozenset((
@@ -136,6 +137,11 @@ def write_cf_csv(path: Path, rules: list[dict]) -> None:
 
 
 def _run_task(root: Path, config_path: Path | None, kind: str) -> dict:
+    with project_lock(root):
+        return _run_locked_task(root, config_path, kind)
+
+
+def _run_locked_task(root: Path, config_path: Path | None, kind: str) -> dict:
     root = root.resolve()
     config_path = root / (config_path if config_path is not None else Path("config/analysis.yaml"))
     config = load_analysis_config(config_path)
@@ -186,6 +192,7 @@ def _run_task(root: Path, config_path: Path | None, kind: str) -> dict:
                 failed_log.parent.mkdir(parents=True, exist_ok=True)
                 (staging / f"{kind}.log").replace(failed_log)
             raise
+        invalidate_active_run(root, f"mine-{kind}")
         for filename in (f"{kind}.json", f"{kind}.csv", f"{kind}.log"):
             (staging / filename).replace(outputs / filename)
     return result

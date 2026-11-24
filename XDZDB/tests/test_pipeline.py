@@ -9,7 +9,7 @@ import pandas as pd
 import pytest
 import yaml
 
-from olist_project import pipeline, source
+from olist_project import notebook as notebook_module, pipeline, source, state
 from olist_project.cli import main
 from olist_project.io import read_json, sha256_file, write_json
 from olist_project.prepare import SCHEMAS
@@ -260,3 +260,141 @@ def test_failed_rollback_retains_original_files_in_backup(tmp_path, monkeypatch)
     backups = list((tmp_path / ".cache").glob(".publish-*/result.json"))
     assert len(backups) == 1 and backups[0].read_text() == "original"
     assert (staging / "result.json").read_text() == "new"
+
+
+def test_backup_cleanup_failure_keeps_published_run_complete(pipeline_project, monkeypatch, caplog):
+    root = pipeline_project
+    first = pipeline.run_pipeline(root, no_documents=True)
+    rmtree = pipeline.shutil.rmtree
+
+    def fail_backup_cleanup(path, *args, **kwargs):
+        if Path(path).name.startswith(".publish-"):
+            raise PermissionError("Zálohu nelze odstranit")
+        return rmtree(path, *args, **kwargs)
+
+    monkeypatch.setattr(pipeline.shutil, "rmtree", fail_backup_cleanup)
+    second = pipeline.run_pipeline(root, no_documents=True)
+    assert second["run_id"] != first["run_id"]
+    assert second["status"] == "complete" and second["error"] is None
+    assert read_json(root / "outputs/metadata.json") == second
+    assert read_json(root / "outputs/runs" / second["run_id"] / "metadata.json") == second
+    for name, expected in second["artifact_sha256"].items():
+        assert sha256_file(root / name) == expected
+    backups = list((root / ".cache").glob(".publish-*"))
+    assert len(backups) == 1
+    assert read_json(backups[0] / "outputs/metadata.json") == first
+    assert str(backups[0]) in caplog.text and "Zálohu nelze odstranit" in caplog.text
+
+
+def test_cleanup_failure_after_rollback_preserves_original_error(tmp_path, monkeypatch, caplog):
+    (tmp_path / ".cache").mkdir()
+    staging = tmp_path / "staging"
+    staging.mkdir()
+    (tmp_path / "result.json").write_text("original")
+    (staging / "result.json").write_text("new")
+    replace = pipeline._replace
+    rmtree = pipeline.shutil.rmtree
+
+    def fail_publication(source_path, destination):
+        if source_path == staging / "result.json":
+            raise OSError("Původní chyba publikace")
+        replace(source_path, destination)
+
+    def fail_cleanup(path, *args, **kwargs):
+        if Path(path).name.startswith(".publish-"):
+            raise PermissionError("Chyba úklidu")
+        return rmtree(path, *args, **kwargs)
+
+    monkeypatch.setattr(pipeline, "_replace", fail_publication)
+    monkeypatch.setattr(pipeline.shutil, "rmtree", fail_cleanup)
+    with pytest.raises(OSError, match="Původní chyba publikace"):
+        pipeline._publish(tmp_path, staging, ["result.json"])
+    assert (tmp_path / "result.json").read_text() == "original"
+    assert "Chyba úklidu" in caplog.text
+
+
+def _completed_notebook(client, **kwargs):
+    # Test publikace používá potvrzený výsledek klienta; skutečný kernel se ověřuje samostatně.
+    for index, cell in enumerate(client.nb.cells, start=1):
+        if cell.cell_type == "code":
+            cell.execution_count = index
+
+
+@pytest.mark.parametrize("command", ["import", "prepare", "mine-ft", "mine-cf", "notebook"])
+def test_partial_command_invalidates_active_manifest_and_preserves_archive(pipeline_project, monkeypatch, command):
+    root = pipeline_project
+    previous = pipeline.run_pipeline(root, no_documents=True)
+    archive = root / "outputs/runs" / previous["run_id"]
+    archived = {path.name: sha256_file(path) for path in archive.iterdir() if path.is_file()}
+    monkeypatch.setattr(notebook_module.NotebookClient, "execute", _completed_notebook)
+    assert main([command, "--root", str(root)]) == 0
+    active = read_json(root / "outputs/metadata.json")
+    assert active["status"] == "invalidated" and active["run_id"] == previous["run_id"]
+    assert active["invalidated_by"] == command and active["invalidated_utc"]
+    assert {path.name: sha256_file(path) for path in archive.iterdir() if path.is_file()} == archived
+    assert any(sha256_file(root / name) != expected for name, expected in active["artifact_sha256"].items())
+    restored = pipeline.run_pipeline(root, no_documents=True)
+    assert restored["status"] == "complete" and restored["run_id"] != previous["run_id"]
+    assert "invalidated_by" not in restored and "invalidated_utc" not in restored
+    assert read_json(root / "outputs/metadata.json") == restored
+    for name, expected in restored["artifact_sha256"].items():
+        assert sha256_file(root / name) == expected
+
+
+@pytest.mark.parametrize("command", ["import", "prepare", "mine-ft", "mine-cf", "notebook"])
+def test_partial_commands_obey_shared_run_lock(pipeline_project, command):
+    root = pipeline_project
+    previous = pipeline.run_pipeline(root, no_documents=True)
+    before = output_snapshot(root)
+    lock = root / ".cache/run.lock"
+    lock.write_text("another process")
+    with pytest.raises(SystemExit) as error:
+        main([command, "--root", str(root)])
+    assert error.value.code == 1 and lock.read_text() == "another process"
+    assert output_snapshot(root) == before
+    assert read_json(root / "outputs/metadata.json") == previous
+
+
+@pytest.mark.parametrize("command", ["import", "prepare", "mine-ft", "mine-cf", "notebook"])
+def test_failed_invalidation_prevents_partial_publication(pipeline_project, monkeypatch, command):
+    root = pipeline_project
+    pipeline.run_pipeline(root, no_documents=True)
+    before = output_snapshot(root)
+
+    def fail_invalidation(path, value):
+        raise PermissionError("Metadata nejsou zapisovatelná")
+
+    monkeypatch.setattr(state, "write_json", fail_invalidation)
+    monkeypatch.setattr(notebook_module.NotebookClient, "execute", _completed_notebook)
+    with pytest.raises(SystemExit) as error:
+        main([command, "--root", str(root)])
+    assert error.value.code == 1 and output_snapshot(root) == before
+    assert not (root / "notebooks/analysis.ipynb").exists()
+
+
+def test_failed_partial_mining_keeps_active_run_valid(pipeline_project, monkeypatch):
+    root = pipeline_project
+    pipeline.run_pipeline(root, no_documents=True)
+    before = output_snapshot(root)
+
+    def fail(*args, **kwargs):
+        raise ValueError("Výpočet mineru selhal")
+
+    monkeypatch.setattr("olist_project.mining.mine_4ft", fail)
+    with pytest.raises(SystemExit):
+        main(["mine-ft", "--root", str(root)])
+    assert output_snapshot(root) == before
+
+
+def test_manual_notebook_cells_do_not_overwrite_active_outputs(pipeline_project, monkeypatch):
+    root = pipeline_project
+    pipeline.run_pipeline(root, no_documents=True)
+    before = output_snapshot(root)
+    notebook = notebook_module.build_notebook("ZZ")
+    monkeypatch.chdir(root)
+    namespace = {"__name__": "__main__"}
+    for cell in notebook.cells:
+        if cell.cell_type == "code":
+            exec(cell.source, namespace)
+    assert namespace["exploration_counts"]["orders_n"] == 0
+    assert output_snapshot(root) == before

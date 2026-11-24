@@ -12,6 +12,7 @@ import pandas as pd
 
 from .io import sha256_file, write_json
 from .source import SOURCE_FILES, TRANSLATION_FILE, verify_sources
+from .state import invalidate_active_run, project_lock
 
 
 SCHEMAS = {
@@ -243,7 +244,9 @@ def write_raw_database(
 
 
 def import_dataset(root: Path) -> dict:
-    data = load_dataset(root)
-    write_raw_database(data, root / "data" / "olist.sqlite")
-    write_json(root / "outputs" / "quality.json", data.audit)
-    return data.audit
+    with project_lock(root):
+        data = load_dataset(root)
+        invalidate_active_run(root, "import")
+        write_raw_database(data, root / "data" / "olist.sqlite")
+        write_json(root / "outputs" / "quality.json", data.audit)
+        return data.audit

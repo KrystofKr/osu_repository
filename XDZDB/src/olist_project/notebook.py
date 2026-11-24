@@ -12,7 +12,10 @@ from jupyter_client import KernelManager
 from jupyter_client.kernelspec import KernelSpecManager
 from nbclient import NotebookClient
 
-from .io import write_json
+from .diagnostics import review_filter_diagnostics
+from .features import read_categorized_csv
+from .io import read_json, write_json
+from .state import invalidate_active_run, project_lock
 
 
 def build_notebook(selected_state: str | None = None):
@@ -36,6 +39,7 @@ def build_notebook(selected_state: str | None = None):
 
         Průzkumné tabulky a grafy používají pouze `discovery`. Samostatná
         diagnostika na konci popisuje výběr recenzí také v ostatních obdobích.
+        Ruční provádění buněk zobrazuje výsledky bez přepisování projektových výstupů.
     """)
     code("setup", """
         from pathlib import Path
@@ -48,7 +52,7 @@ def build_notebook(selected_state: str | None = None):
         from olist_project.diagnostics import review_filter_diagnostics
         from olist_project.explore import select_discovery, rating_summary, delivery_summary
         from olist_project.features import read_categorized_csv
-        from olist_project.io import read_json, write_json
+        from olist_project.io import read_json
         from olist_project.prepare import SCHEMAS
 
         candidates = [Path.cwd(), Path.cwd().parent, Path.cwd() / "XDZDB"]
@@ -274,7 +278,6 @@ def build_notebook(selected_state: str | None = None):
         if late["before_filter_n"]:
             print(f"Zpoždění 8+ dní, celý export: hlavní P_review {late['before_filter_n']} objednávek; "
                   f"doplňková P_review_after_delivery {late['retained_n']} ({late['retained_fraction']:.2%}).")
-        write_json(ROOT / "outputs/diagnostics.json", diagnostics)
     """)
     return nbformat.v4.new_notebook(cells=cells, metadata={
         "kernelspec": {"name": "olist-project", "display_name": "Olist (projektové prostředí)", "language": "python"},
@@ -283,6 +286,11 @@ def build_notebook(selected_state: str | None = None):
 
 
 def execute_notebook(root: Path, selected_state: str | None = None, output: Path | None = None) -> dict:
+    with project_lock(root):
+        return _execute_notebook(root, selected_state, output)
+
+
+def _execute_notebook(root: Path, selected_state: str | None, output: Path | None) -> dict:
     root = root.resolve()
     required = ["data/processed/orders_categorized.csv", "data/olist.sqlite", "outputs/categories.json", "outputs/quality.json"]
     if any(not (root / path).is_file() for path in required):
@@ -314,6 +322,10 @@ def execute_notebook(root: Path, selected_state: str | None = None, output: Path
     code_cells = [cell for cell in notebook.cells if cell.cell_type == "code"]
     if any(cell.execution_count is None or any(item.output_type == "error" for item in cell.outputs) for cell in code_cells):
         raise ValueError("Notebook neobsahuje úspěšně provedené všechny kódové buňky.")
+    parameters = read_json(root / "outputs/categories.json")
+    diagnostics = review_filter_diagnostics(
+        read_categorized_csv(root / "data/processed/orders_categorized.csv"), parameters["categories"]["delay_band"],
+    )
     destination = output if output is not None else Path("notebooks/analysis.ipynb")
     destination = root / destination
     destination.parent.mkdir(parents=True, exist_ok=True)
@@ -321,6 +333,8 @@ def execute_notebook(root: Path, selected_state: str | None = None, output: Path
         temporary = Path(stream.name)
     try:
         nbformat.write(notebook, temporary)
+        invalidate_active_run(root, "notebook")
+        write_json(root / "outputs/diagnostics.json", diagnostics)
         temporary.replace(destination)
     finally:
         temporary.unlink(missing_ok=True)

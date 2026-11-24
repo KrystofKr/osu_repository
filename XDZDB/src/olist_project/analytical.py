@@ -13,6 +13,7 @@ import pandas as pd
 from .io import write_json
 from .features import prepare_features
 from .prepare import ImportedData, SCHEMAS, TIME_COLUMNS, load_dataset, write_raw_database
+from .state import invalidate_active_run, project_lock
 
 
 DATA_ATTRIBUTES = (
@@ -336,6 +337,11 @@ def build_analytical(data: ImportedData) -> AnalyticalData:
 
 
 def prepare_dataset(root: Path, *, split_fraction: float = 0.8) -> AnalyticalData:
+    with project_lock(root):
+        return _prepare_dataset(root, split_fraction=split_fraction)
+
+
+def _prepare_dataset(root: Path, *, split_fraction: float) -> AnalyticalData:
     data = load_dataset(root)
     result = build_analytical(data)
     features = prepare_features(result.orders, split_fraction)
@@ -353,6 +359,7 @@ def prepare_dataset(root: Path, *, split_fraction: float = 0.8) -> AnalyticalDat
             with NamedTemporaryFile(dir=processed, suffix=".csv", delete=False) as stream:
                 temporary[name] = Path(stream.name)
             frame.to_csv(temporary[name], index=False, date_format="%Y-%m-%d %H:%M:%S", float_format="%.17g")
+        invalidate_active_run(root, "prepare")
         write_raw_database(
             data, root / "data" / "olist.sqlite", analytical=result.orders, categorized=features.categorized,
         )

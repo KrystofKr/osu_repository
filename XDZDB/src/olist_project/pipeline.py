@@ -1,9 +1,8 @@
 """Společný běh přípravy, dobývání a kontroly se zmrazenými parametry."""
 
-from contextlib import contextmanager
 from datetime import UTC, datetime
 from importlib.metadata import version
-import os
+import logging
 from pathlib import Path
 import platform
 import shutil
@@ -20,6 +19,7 @@ from .io import read_json, sha256_file, write_json
 from .mining import load_analysis_config, read_population, run_cf, run_ft, write_cf_csv, write_ft_csv
 from .notebook import execute_notebook
 from .source import verify_sources
+from .state import project_lock
 
 
 DATA_PATHS = ["data/olist.sqlite", *[
@@ -45,24 +45,16 @@ def code_hashes() -> dict[str, str]:
     return {name: sha256_file(path) for name, path in files.items()}
 
 
-@contextmanager
-def _run_lock(root: Path):
-    lock = root / ".cache/run.lock"
-    lock.parent.mkdir(parents=True, exist_ok=True)
-    try:
-        stream = lock.open("x", encoding="utf-8")
-    except FileExistsError as error:
-        raise ValueError("Projekt už má zámek běhu v .cache/run.lock.") from error
-    try:
-        with stream:
-            stream.write(f"pid={os.getpid()}\n")
-        yield
-    finally:
-        lock.unlink(missing_ok=True)
-
-
 def _replace(source: Path, destination: Path) -> None:
     source.replace(destination)
+
+
+def _discard_backup(backup: Path) -> None:
+    # Úklid po dokončené publikaci ani obnově nemění výsledek transakce.
+    try:
+        shutil.rmtree(backup)
+    except OSError as error:
+        logging.getLogger(__name__).warning("Zálohu publikace se nepodařilo odstranit: %s; %s", backup, error)
 
 
 def _publish(root: Path, staging: Path, paths: list[str]) -> None:
@@ -91,9 +83,9 @@ def _publish(root: Path, staging: Path, paths: list[str]) -> None:
                 _replace(backup / name, root / name)
         except BaseException as error:
             raise OSError(f"Obnovení publikace se nezdařilo; původní soubory zůstávají v {backup}.") from error
-        shutil.rmtree(backup)
+        _discard_backup(backup)
         raise
-    shutil.rmtree(backup)
+    _discard_backup(backup)
 
 
 def _archive(staging: Path, destination: Path) -> None:
@@ -117,7 +109,7 @@ def _archive(staging: Path, destination: Path) -> None:
 def run_pipeline(root: Path, config_path: Path | None = None, *, no_documents: bool = False) -> dict:
     root = root.resolve()
     config_path = root / (config_path if config_path is not None else Path("config/analysis.yaml"))
-    with _run_lock(root):
+    with project_lock(root):
         run_id = datetime.now(UTC).strftime("%Y%m%dT%H%M%S%fZ") + "-" + uuid4().hex[:8]
         archive = root / "outputs/runs" / run_id
         archive.mkdir(parents=True, exist_ok=False)
