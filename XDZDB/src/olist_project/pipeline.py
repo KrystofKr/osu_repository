@@ -14,6 +14,7 @@ import nbformat
 from .analytical import prepare_dataset
 from .diagnostics import review_filter_diagnostics
 from .evaluate import evaluate_control
+from .export import FIGURE_PATHS, PRESENTATION_INPUTS, build_presentation, presentation_identity, save_figures
 from .features import read_categorized_csv
 from .io import read_json, sha256_file, write_json
 from .mining import load_analysis_config, read_population, run_cf, run_ft, write_cf_csv, write_ft_csv
@@ -27,7 +28,7 @@ DATA_PATHS = ["data/olist.sqlite", *[
     for name in ("orders", "orders_categorized", "P_delivery", "P_review", "P_review_after_delivery")
 ]]
 OUTPUT_NAMES = ("quality.json", "categories.json", "diagnostics.json", "frozen.json",
-                "ft.json", "ft.csv", "ft.log", "cf.json", "cf.csv", "cf.log", "cleverminer.log")
+                "ft.json", "ft.csv", "ft.log", "cf.json", "cf.csv", "cf.log", "cleverminer.log", "presentation.json")
 
 
 def _now() -> str:
@@ -98,6 +99,11 @@ def _archive(staging: Path, destination: Path) -> None:
                         shutil.copy2(path, destination / "changed-frozen.json")
                     continue
                 shutil.copy2(path, destination / path.name)
+    for name in FIGURE_PATHS:
+        if (staging / name).is_file():
+            target = destination / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(staging / name, target)
     for source, name in (("config/analysis.yaml", "analysis.yaml"), ("data/raw/source.json", "source.json"),
                          ("notebooks/analysis.ipynb", "analysis.ipynb"),
                          (".notebook-runtime/failed-analysis.ipynb", "failed-analysis.ipynb"),
@@ -187,7 +193,14 @@ def run_pipeline(root: Path, config_path: Path | None = None, *, no_documents: b
                 combined_log = "run_id=" + run_id + "\n" + "\n".join(
                     f"{kind}\n" + (staging / f"outputs/{kind}.log").read_text(encoding="utf-8") for kind in ("ft", "cf"))
                 (staging / "outputs/cleverminer.log").write_text(combined_log, encoding="utf-8")
-                paths = [*DATA_PATHS, *[f"outputs/{name}" for name in OUTPUT_NAMES]]
+                metadata["phase"] = "presentation"
+                write_json(archive / "metadata.json", metadata)
+                presentation = build_presentation(orders, categories, read_json(staging / "outputs/quality.json"),
+                                                  results["ft"], results["cf"])
+                presentation["input_sha256"] = {name: sha256_file(staging / name) for name in PRESENTATION_INPUTS}
+                presentation["figures"] = save_figures(staging, presentation)
+                write_json(staging / "outputs/presentation.json", presentation)
+                paths = [*DATA_PATHS, *[f"outputs/{name}" for name in OUTPUT_NAMES], *FIGURE_PATHS]
                 if not no_documents:
                     metadata["phase"] = "notebook"
                     write_json(archive / "metadata.json", metadata)
@@ -200,6 +213,10 @@ def run_pipeline(root: Path, config_path: Path | None = None, *, no_documents: b
                                               for cell in code_cells)
                             or executed["code_cells"] != len(code_cells) or executed["figures"] != figures):
                         raise ValueError("Notebook není prokazatelně dokončený a provedený.")
+                    proofs = [item["data"]["application/json"] for cell in code_cells if cell.id == "mining-results"
+                              for item in cell.outputs if "application/json" in item.get("data", {})]
+                    if proofs != [presentation_identity(presentation)]:
+                        raise ValueError("Notebook neobsahuje příklady aktuálního společného běhu.")
                     notebook.metadata["olist_project"] = {"run_id": run_id, "frozen_sha256": frozen_sha256}
                     nbformat.write(notebook, notebook_path)
                     if read_json(staging / "outputs/diagnostics.json") != diagnostics:

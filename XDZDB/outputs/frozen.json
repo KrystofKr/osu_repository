@@ -200,7 +200,7 @@
       "P_delivery",
       "P_review"
     ],
-    "run_id": "20261124T133112196578Z-0c96ac66",
+    "run_id": "20261124T140255079182Z-e993b149",
     "stability_available": true,
     "stability_by_population": {
       "P_delivery": true,
@@ -224,14 +224,15 @@
     "src/olist_project/diagnostics.py": "f67cd3014f0c0f09f3447c9c2a24c121b1a2ec60186abd604314975a77003f51",
     "src/olist_project/evaluate.py": "3a1cd0658f488f0ff394a0af1c207a91f28e05318621e9333908b1b9830f57c6",
     "src/olist_project/explore.py": "a789ebe75a888563485fdf25657b3c1557b8cbe52f2f4ed97571c2518f3cdd6f",
+    "src/olist_project/export.py": "4d2f6bd263c81d8ac589075a7b456d3e41465b5b5d9f5f311c410bca8d4e5ed4",
     "src/olist_project/features.py": "1c320c548f2b750dc3ae6d056b1e5d397b30fbb4f1cd575c441d8f61a974a3d9",
     "src/olist_project/io.py": "e0317ed47d17d8ecab816a7e87bbfbe9dd9c9072fa06f71a08c686805857d509",
     "src/olist_project/miners/__init__.py": "d15755af89db29f261c8c1b7a0a73b65cda211fe01e0b712a95f9efb1ff960fd",
     "src/olist_project/miners/cleverminer_tasks.py": "5509fe8de6a9eb25171ee70d55e615c7b70fa22cce3bbfb168ff61c69ae57a3a",
     "src/olist_project/miners/common.py": "8c3379d0d4dc6fcb24d5033c98f2b66622cc60ff21c8481ae2749f83c6550266",
     "src/olist_project/mining.py": "d7b0fb3d1b16dc97e8b333464ab3aadb03eea41f2fd7cfa88f91bd86e2171a78",
-    "src/olist_project/notebook.py": "a1d64a1b58f72ab7207a0218fd88776dd790458ac8bf65e3117d29a89fac486f",
-    "src/olist_project/pipeline.py": "95b18b9e9cbabbbdc83989ca50b38b543810a3fa5fe45dadea5c258ebd11b199",
+    "src/olist_project/notebook.py": "7d3c5c01952d1f3367ed7811228dd982a7244ce005e5d2196a6d7a95ac3a55c3",
+    "src/olist_project/pipeline.py": "3c6cbeadfaef417423b144be607e88b92356b415331d636cfd1cb90000833d4b",
     "src/olist_project/prepare.py": "f622e586911a42496eaa7fe85725d3c2d08a912318ead956f82ffb4e0b49d475",
     "src/olist_project/source.py": "a847f92735fc8ffbca5667991c72115dc60477752d6ce20498cea1f50547ba66",
     "src/olist_project/state.py": "ab129d1f2d22248ca971d9c03538de3d8cc726bef08a80c3cd51f77d7469b824"
@@ -296,5 +297,5 @@
     "data/processed/orders.csv": "586e447367c9d1b50096bac8255c4c7f8a5114161be93dc9948ce7dec84c0b23",
     "data/processed/orders_categorized.csv": "12fa2914a91743bc76fc5baa57c905ab20541846fadb9cbe543fda717b085189"
   },
-  "run_id": "20261124T133112196578Z-0c96ac66"
+  "run_id": "20261124T140255079182Z-e993b149"
 }

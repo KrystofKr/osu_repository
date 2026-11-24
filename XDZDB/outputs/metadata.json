@@ -6,18 +6,25 @@
     "data/processed/P_review_after_delivery.csv": "153c62e98cd8d0b26be0ffcb1ef678e8850bc77fb7bbc2c99d7fd0105ac1c41e",
     "data/processed/orders.csv": "586e447367c9d1b50096bac8255c4c7f8a5114161be93dc9948ce7dec84c0b23",
     "data/processed/orders_categorized.csv": "12fa2914a91743bc76fc5baa57c905ab20541846fadb9cbe543fda717b085189",
-    "notebooks/analysis.ipynb": "f32874b57a016fc5f54c97391de80e988438b338826ae9fcdc94316b5e152a9a",
-    "outputs/categories.json": "c6f34f4e2021a13b2df158f60b1b956dc3558d9d2f89920c7e5108a17baa5f1f",
-    "outputs/cf.csv": "5493a89e2c47da09c72f1a9386676f23c49fdb2e7021eae40cb708f65ad41ea9",
-    "outputs/cf.json": "30d3af43997e82e15416d568ac3c766645d5672da0a3dad74bf0e6f27c7b81c7",
-    "outputs/cf.log": "ea1a9fcaae67c1e8deb63ec78f451e700a5e948d2c4dfd265762bac7534efe99",
-    "outputs/cleverminer.log": "db714c0c9dbeb559b4e2fe0327bf25c74aceda410f2d4ceba4b50fa78025542c",
-    "outputs/diagnostics.json": "7d234e247fc75df6372a36ffe8e8504bfc7d48ef6cde627e0c85ee3d743799e2",
-    "outputs/frozen.json": "d99da50ca31208963693671e23e2599063f6cad5c77f7e3f16b8a4c4114a3147",
-    "outputs/ft.csv": "bd1df625d599972578167d2fb627656505bf395131d737a4d95034cab0f9ee57",
-    "outputs/ft.json": "7915b8f47c6117f31d83c3f8026e9d84542920c6efc2e55b47d31e93c3dc82d3",
-    "outputs/ft.log": "0b701f91c3a3fff8463107ffb06cfbca2f219796a9b2a1d0bd9ad7c4578d9122",
-    "outputs/quality.json": "8dcc0de4a177387cf530706a2c836e00ac1d7e4661da096951f09066950547e1"
+    "figures/cf_histogram.png": "69a64d77d64b4d5bd22aacf6c39b8c2c3fac3f8e16f5276aa0c513bbb0943099",
+    "figures/delay_rating.png": "34293695f74b7c2e1621ebac522a0677cf4f2ed01e39c605be46f7198bad4ea6",
+    "figures/er_diagram.png": "4164c9f93dd463aa55f2910eb664b49f6a84686e1a7c0e0deedcc1605ee3739d",
+    "figures/overview.png": "72325ca30f12f576ad6ec114ad958d92a305e002390faeb09ebe42fd9b411bb6",
+    "figures/price_freight.png": "1f9804f954c5334645b57cacd9410473ac675b82cc7c1050fe685fb53c70a85d",
+    "figures/states.png": "7ccdbef72ed454ef63a69317603439a846531e70605c13a9d6748d8355d37c35",
+    "notebooks/analysis.ipynb": "7477afe2698c6e7bd8a6f38de344a1d42a6a32ac340eecbb31ff475018de9301",
+    "outputs/categories.json": "811bd48d672f687f04416e3a6bf147f30a73598ad43fc0782d87c8ad64d02217",
+    "outputs/cf.csv": "3a04d8aede35abd0d69af86cb271f0553ec74113d2a3f499a4ffe3182a543b7f",
+    "outputs/cf.json": "7e3f572fdab5dc1238bcf5fd5d4605520e6022a3642198f0dac9a2e111cb6470",
+    "outputs/cf.log": "33d9bf95bd1a79d987ebbb843a889e91ee12bebe8be327b8b51d40a8e913a95e",
+    "outputs/cleverminer.log": "af950a3e1256906b6ca6153ec6ee2e61b48e284539deb71213567b441ba2bf4a",
+    "outputs/diagnostics.json": "cefa731c4c6f7f6eaf58b2eb1e4ef32015cf49d466214f36eae1468708b0a2ff",
+    "outputs/frozen.json": "64279990ae7664d0569fdf77defbdbc588555f9a5886bfed3893a7df2e2af9c7",
+    "outputs/ft.csv": "29b31afe4aff6c534651038c72f876b66db3b896c2bd01a9631b888963ae9e8f",
+    "outputs/ft.json": "0020a215ac81500913a0d102f1154f99fb57c45ef9e36992251f919227668e7d",
+    "outputs/ft.log": "9a88c043a6b7a14be1477132d19d0fb15e1f2fbd33d470158292b4c7830e7026",
+    "outputs/presentation.json": "58f03d31b9bc130986b804f3863971ee8c58cad77466afb7aa008e985c9a0a62",
+    "outputs/quality.json": "f8e2b2e879e282b40b5088460a64852797259bd3184a3576888b7015a16a1953"
   },
   "code_sha256": {
     "pyproject.toml": "8ca735305a1f171f88c289604eaf57a0de43ef40808f40d5dfc4c4a1f38e4636",
@@ -28,19 +35,20 @@
     "src/olist_project/diagnostics.py": "f67cd3014f0c0f09f3447c9c2a24c121b1a2ec60186abd604314975a77003f51",
     "src/olist_project/evaluate.py": "3a1cd0658f488f0ff394a0af1c207a91f28e05318621e9333908b1b9830f57c6",
     "src/olist_project/explore.py": "a789ebe75a888563485fdf25657b3c1557b8cbe52f2f4ed97571c2518f3cdd6f",
+    "src/olist_project/export.py": "4d2f6bd263c81d8ac589075a7b456d3e41465b5b5d9f5f311c410bca8d4e5ed4",
     "src/olist_project/features.py": "1c320c548f2b750dc3ae6d056b1e5d397b30fbb4f1cd575c441d8f61a974a3d9",
     "src/olist_project/io.py": "e0317ed47d17d8ecab816a7e87bbfbe9dd9c9072fa06f71a08c686805857d509",
     "src/olist_project/miners/__init__.py": "d15755af89db29f261c8c1b7a0a73b65cda211fe01e0b712a95f9efb1ff960fd",
     "src/olist_project/miners/cleverminer_tasks.py": "5509fe8de6a9eb25171ee70d55e615c7b70fa22cce3bbfb168ff61c69ae57a3a",
     "src/olist_project/miners/common.py": "8c3379d0d4dc6fcb24d5033c98f2b66622cc60ff21c8481ae2749f83c6550266",
     "src/olist_project/mining.py": "d7b0fb3d1b16dc97e8b333464ab3aadb03eea41f2fd7cfa88f91bd86e2171a78",
-    "src/olist_project/notebook.py": "a1d64a1b58f72ab7207a0218fd88776dd790458ac8bf65e3117d29a89fac486f",
-    "src/olist_project/pipeline.py": "95b18b9e9cbabbbdc83989ca50b38b543810a3fa5fe45dadea5c258ebd11b199",
+    "src/olist_project/notebook.py": "7d3c5c01952d1f3367ed7811228dd982a7244ce005e5d2196a6d7a95ac3a55c3",
+    "src/olist_project/pipeline.py": "3c6cbeadfaef417423b144be607e88b92356b415331d636cfd1cb90000833d4b",
     "src/olist_project/prepare.py": "f622e586911a42496eaa7fe85725d3c2d08a912318ead956f82ffb4e0b49d475",
     "src/olist_project/source.py": "a847f92735fc8ffbca5667991c72115dc60477752d6ce20498cea1f50547ba66",
     "src/olist_project/state.py": "ab129d1f2d22248ca971d9c03538de3d8cc726bef08a80c3cd51f77d7469b824"
   },
-  "completed_utc": "2026-11-24T13:32:01.358500+00:00",
+  "completed_utc": "2026-11-24T14:03:46.765588+00:00",
   "config": {
     "cf": {
       "attributes": [
@@ -111,10 +119,10 @@
   "cutoff": "2018-05-26",
   "documents_requested": true,
   "error": null,
-  "frozen_sha256": "d99da50ca31208963693671e23e2599063f6cad5c77f7e3f16b8a4c4114a3147",
+  "frozen_sha256": "64279990ae7664d0569fdf77defbdbc588555f9a5886bfed3893a7df2e2af9c7",
   "notebook": {
-    "code_cells": 11,
-    "figures": 5,
+    "code_cells": 14,
+    "figures": 7,
     "path": "notebooks/analysis.ipynb"
   },
   "notebook_executed": true,
@@ -144,7 +152,7 @@
       "verified_rule_count": 294
     }
   },
-  "run_id": "20261124T133112196578Z-0c96ac66",
+  "run_id": "20261124T140255079182Z-e993b149",
   "source_sha256": {
     "data/raw/olist_customers_dataset.csv": "983a422239e1712ded753b3bf9ecf47dc73f144d306029dcfa99e70a226883d2",
     "data/raw/olist_order_items_dataset.csv": "0bc4d068c4fe38cbb01bd90e8746e3c613fe7b4baef75fab7b0e329701c3e279",
@@ -156,7 +164,7 @@
     "data/raw/product_category_name_translation.csv": "a81f0d1f27b27e7293f761bc79e3ce8f348ee39c4b3ed3e49bde38f478586278",
     "data/raw/source.json": "45d79bb977fbbd4d47e63dcb69853f017540f8c8761b0300a181fce7839dfa41"
   },
-  "started_utc": "2026-11-24T13:31:12.197394+00:00",
+  "started_utc": "2026-11-24T14:02:55.079734+00:00",
   "status": "complete",
   "versions": {
     "cleverminer": "1.2.8",

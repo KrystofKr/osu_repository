@@ -457,6 +457,48 @@ Nulový nález je dokončený běh s prázdným seznamem a záhlavím CSV.
 Při selhání kontroly zůstanou předchozí výsledky zachované; dostupný log
 selhání se uloží do `.cache/cf-failed.log`.
 
+## Výběr příkladů a grafy
+
+Společný `run` ukládá `outputs/presentation.json`: nejvýše tři příklady
+z každé úlohy, pravidla výběru, zdrojové hashe, tabulky pro grafy a přehled
+obrázků. Úplných 294 FT pravidel a celý výstup CF zůstávají v původních
+výsledkových souborech. Výběr nevytváří nové hypotézy ani nemění prahy.
+
+FT příklady se řadí podle kratší podmínky, vyšší Base, vyššího liftu a
+kanonické podmínky. Téměř totožné skupiny s Jaccardovou shodou nad 0,95
+se nepřidávají; porovnávají se celé skupiny podmínky, nikoli jen nízká skóre.
+CF příklady pocházejí pouze z `selected=true`; přednost má kratší podmínka
+a větší skupina. Kontrolní metriky se do pořadí ani překryvu nezapočítávají.
+
+Současný výběr FT tvoří zpoždění 8+ dní, dvě položky a zpoždění 4–7 dní.
+U dvou položek klesne confidence z 25,92 % na 23,20 %, takže na kontrole
+nesplní původní hranici 25 %, přestože splní Base i lift. Tento příklad
+zůstává prezentovaný, protože se nevybírá podle příznivého výsledku kontroly.
+CF má jeden vybraný příklad RJ se všemi položkami ze stejného státu;
+počet tři je maximum, nikoli požadavek na počet nálezů.
+
+| Soubor v `figures/` | Obsah a populace |
+|---|---|
+| `overview.png` | Skóre v P_review.discovery a doručení v P_delivery.discovery |
+| `delay_rating.png` | Podíl nízkých skóre podle zpoždění v P_review.discovery, včetně četností |
+| `price_freight.png` | Nízká skóre podle ceny v BRL a poměru dopravného v P_review.discovery |
+| `states.png` | Medián doručení v kalendářních dnech a známé četnosti v P_delivery.discovery |
+| `cf_histogram.png` | CF skupiny proti celé P_delivery.discovery; při nulovém výběru vysvětlující obrázek |
+| `er_diagram.png` | Sedm zdrojových tabulek a šest vazeb nad celým exportem |
+
+PNG obsahují identifikátor běhu, populaci a období také v metadatech.
+ER diagram ukazuje pozorovaná maxima potomků, nikoli obecná obchodní
+omezení: položek bylo nejvýše 21, plateb 29 a recenzí 3. Vazba
+customers→orders přes `customer_id` je v exportu 1:1; opakovaného zákazníka
+určuje `customer_unique_id`.
+
+Notebook zachovává měnitelný filtr pro průzkum a doplňuje již nalezené
+globální příklady, čtyřpolní tabulky, CF histogram a kontrolní metriky.
+Filtr státu nemění předem vybranou prezentaci minerů. Čtení kontroluje
+identitu běhu, vstupní hashe i obrázky; při zastaralých podkladech zobrazí
+pokyn k novému `run`. Společný běh navíc ověřuje, že provedený notebook
+opravdu načetl příklady právě zveřejňovaného běhu.
+
 ## Společný běh a kontrolní kohorta
 
 ```bash
@@ -467,9 +509,10 @@ selhání se uloží do `.cache/cf-failed.log`.
 
 Předpokladem jsou ověřené zdrojové CSV a manifest z příkazu `download`.
 Běh provede import a agregace, odvození populací, časové rozdělení,
-kategorizaci, oba skutečné minery, kontrolní výpočty a diagnostiku výběru
-recenzí. Standardně také vytvoří a skutečně provede dosavadní průzkumný
-notebook. `--no-documents` nastaví `notebook_executed=false`; starší notebook
+kategorizaci, oba skutečné minery, kontrolní výpočty, diagnostiku výběru
+recenzí, výběr příkladů a šest grafických souborů. Standardně také vytvoří
+a skutečně provede notebook s průzkumem a výsledky obou úloh.
+`--no-documents` nastaví `notebook_executed=false`; starší notebook
 se při této volbě neaktualizuje a nepatří k novému běhu. PDF zpráva dosud
 není implementována.
 
@@ -530,6 +573,8 @@ Každý běh má vlastní UTC `run_id` a archiv `outputs/runs/<run_id>/`:
   kontroly; `cleverminer.log` spojuje skutečné výpisy obou minerů.
 - `analysis.yaml` a `source.json` uchovávají vstupní konfiguraci a původ dat.
   Při provedení notebooku se archivuje také `analysis.ipynb`.
+- `presentation.json` a složka `figures/` uchovávají příklady i všech šest
+  obrázků stejného běhu; vznikají také při `--no-documents`.
 
 Aktuální soubory v `outputs/` odpovídají stejnému `run_id`; tento identifikátor
 je také v řádcích výsledkových CSV a metadatech provedeného notebooku.
@@ -580,6 +625,10 @@ CF pásmo, úplnou sadu prahů a nedostupné či prázdné skupiny. Integrační
 test společného běhu používá relační zdroje s 1 100 objednávkami a oba
 skutečné minery. Ověřuje oddělení kohort, jednotnou identitu, zachování
 archivů, zmrazení parametrů, selhání publikace i odmítnutí neprovedeného notebooku.
+Testy prezentace ověřují deterministické pořadí, nezávislost na kontrolních
+metrikách, přesnou hranici překryvu, odmítnutí změněných podkladů a nahrazení
+starého CF obrázku při nulových nálezech. Notebook musí doložit identitu
+načtených příkladů, nestačí pouze nenulové čítače provedení buněk.
 
 ## Soubory projektu
 

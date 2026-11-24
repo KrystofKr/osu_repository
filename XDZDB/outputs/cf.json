@@ -1,7 +1,7 @@
 {
-  "categories_sha256": "c6f34f4e2021a13b2df158f60b1b956dc3558d9d2f89920c7e5108a17baa5f1f",
+  "categories_sha256": "811bd48d672f687f04416e3a6bf147f30a73598ad43fc0782d87c8ad64d02217",
   "cohort": "discovery",
-  "completed_utc": "2026-11-24T13:31:50.958297+00:00",
+  "completed_utc": "2026-11-24T14:03:35.148593+00:00",
   "config": {
     "cf": {
       "attributes": [
@@ -65,7 +65,7 @@
   },
   "cutoff": "2018-05-26",
   "epsilon": 1e-12,
-  "frozen_sha256": "d99da50ca31208963693671e23e2599063f6cad5c77f7e3f16b8a4c4114a3147",
+  "frozen_sha256": "64279990ae7664d0569fdf77defbdbc588555f9a5886bfed3893a7df2e2af9c7",
   "input_sha256": "a893d7b7c3c94c2f5f7b29c93719950a3e660020bb6ce9231ad26d10f75effc2",
   "library_target_order": [
     "0-7",
@@ -244,7 +244,7 @@
         "8-14": 0.39749501334093207
       },
       "rule_id": 1,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 692,
       "selected": true,
       "shares": {
@@ -257,10 +257,10 @@
       "text": "customer_state(RJ) & cross_state_band(none)"
     }
   ],
-  "run_id": "20261124T133112196578Z-0c96ac66",
+  "run_id": "20261124T140255079182Z-e993b149",
   "selected_count": 1,
   "source_manifest_sha256": "45d79bb977fbbd4d47e63dcb69853f017540f8c8761b0300a181fce7839dfa41",
-  "started_utc": "2026-11-24T13:31:50.704015+00:00",
+  "started_utc": "2026-11-24T14:03:34.937653+00:00",
   "status": "complete",
   "target_order": [
     "0-7",

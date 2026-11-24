@@ -28,7 +28,7 @@ def build_notebook(selected_state: str | None = None):
         cells.append(nbformat.v4.new_code_cell(dedent(text).strip(), id=identifier))
 
     markdown("purpose", """
-        # Olist: průzkum objednávek a výběr recenzí
+        # Olist: průzkum objednávek a výsledky dobývání
 
         Jednotkou je jedna objednávka. Zkoumáme vztah vlastností objednávek
         k nízkému hodnocení a rozdělení doby doručení v různých skupinách.
@@ -47,10 +47,11 @@ def build_notebook(selected_state: str | None = None):
 
         import matplotlib.pyplot as plt
         import pandas as pd
-        from IPython.display import display
+        from IPython.display import Image, display
 
         from olist_project.diagnostics import review_filter_diagnostics
         from olist_project.explore import select_discovery, rating_summary, delivery_summary
+        from olist_project.export import read_presentation, presentation_identity, condition_text
         from olist_project.features import read_categorized_csv
         from olist_project.io import read_json
         from olist_project.prepare import SCHEMAS
@@ -86,6 +87,33 @@ def build_notebook(selected_state: str | None = None):
         display(pd.DataFrame(quality["relations"]))
         display(pd.DataFrame([{"attribute": name, **values}
                               for name, values in quality["financial_reconciliation"].items()]))
+    """)
+    markdown("er-description", """
+        ## Vazby a původ prezentovaných výsledků
+
+        Diagram používá celý zdrojový export. Maxima potomků jsou pozorované
+        hodnoty, nikoli obecná obchodní omezení. Přes `customer_id` je vazba
+        zákazník–objednávka v exportu 1:1; návraty zákazníka určuje `customer_unique_id`.
+
+        Příklady obou minerů pocházejí ze společného běhu. Výběr používá pouze
+        discovery a zůstává stejný při změně filtru státu. Časová kontrola
+        neslouží k výběru příkladů. Neplatné nebo změněné podklady nezobrazujeme
+        jako aktuální výsledky; společný běh obnovuje příkaz `olist-guha run`.
+    """)
+    code("mining-results", """
+        try:
+            presentation = read_presentation(ROOT)
+        except ValueError as error:
+            print(error)
+            presentation = None
+        if presentation is None:
+            print("Prezentace minerů není dostupná. Pro úplnou analýzu spusťte olist-guha run.")
+        else:
+            display({"application/json": presentation_identity(presentation)}, raw=True)
+            print("Celkem nalezeno FT:", presentation["totals"]["ft_rules"],
+                  "; CF:", presentation["totals"]["cf_rules"],
+                  "; CF po dodatečném výběru:", presentation["totals"]["cf_selected"])
+            display(Image(filename=str(ROOT / presentation["figures"]["er_diagram"]["path"])))
     """)
     markdown("population-description", """
         ## Populace a časové rozdělení
@@ -278,6 +306,89 @@ def build_notebook(selected_state: str | None = None):
         if late["before_filter_n"]:
             print(f"Zpoždění 8+ dní, celý export: hlavní P_review {late['before_filter_n']} objednávek; "
                   f"doplňková P_review_after_delivery {late['retained_n']} ({late['retained_fraction']:.2%}).")
+    """)
+    markdown("ft-results-description", """
+        ## AO1 — nalezená pravidla pro nízké hodnocení
+
+        Které konjunkce 1–3 vlastností souvisejí se skóre 1–2 při Base ≥ 100,
+        confidence ≥ 25 % a lift ≥ 1,5? Hledání provedl 4ftMiner na celé
+        `P_review.discovery`; následek je vždy `low_rating=ano`.
+
+        Z úplných nálezů vybíráme nejvýše tři: kratší podmínky, vyšší Base,
+        vyšší lift a kanonické pořadí podmínky. Téměř totožné skupiny s
+        Jaccardovou shodou nad 0,95 nepřidáváme. Žádné pravidlo tím nemažeme.
+        Filtr státu výše tento výběr nemění.
+
+        Čtyřpolní tabulka rozlišuje podmínku A a nízké skóre S. Base = a,
+        velikost skupiny = a+b, confidence = a/(a+b), support = a/N,
+        reference = (a+c)/N, lift = confidence/reference a aad = lift−1.
+    """)
+    code("ft-examples", """
+        if presentation is not None:
+            if not presentation["ft"]:
+                print("4ftMiner nenalezl žádné pravidlo splňující průzkumná kritéria.")
+            for rule in presentation["ft"]:
+                print("Pravidlo", rule["rule_id"], ":", condition_text(rule["condition"]), "=> low_rating=ano")
+                a, b, c, d = rule["fourfold"]
+                display(pd.DataFrame([[a, b], [c, d]], index=["A", "ne A"], columns=["S: skóre 1–2", "ne S: skóre 3–5"]))
+                display(pd.DataFrame([{key: rule[key] for key in
+                    ("base", "segment_n", "population_n", "confidence", "support", "reference", "lift", "aad")}]))
+                control = rule["control"]
+                print("Kontrola stejné podmínky:")
+                if control["status"] == "available":
+                    display(pd.DataFrame([{key: control[key] for key in
+                        ("base", "segment_n", "population_n", "confidence", "reference", "lift", "stable_thresholds")}]))
+                    display(control["thresholds_passed"])
+                else:
+                    print(control["reason"])
+    """)
+    markdown("cf-results-description", """
+        ## AO2 — skupiny s odlišným rozdělením doby doručení
+
+        Které skupiny mají alespoň 300 objednávek, alespoň 70 % případů v
+        jediném pásmu a převahu alespoň 15 procentních bodů nad globálem?
+        CFMiner hledal konjunkce 1–2 vlastností v `P_delivery.discovery`.
+        Base zde označuje celou skupinu, RelMax největší podíl pásma.
+
+        Nejvýše tři příklady vybíráme ze `selected=true` podle kratší
+        podmínky, větší skupiny a kanonického pořadí. Histogram porovnává
+        skupinu s celou průzkumnou populací. Kontrola testuje stejné pásmo
+        jako discovery, i kdyby v pozdějším období převládalo jiné pásmo.
+    """)
+    code("cf-examples", """
+        if presentation is not None:
+            display(Image(filename=str(ROOT / presentation["figures"]["cf_histogram"]["path"])))
+            for rule in presentation["cf"]:
+                print("Skupina:", condition_text(rule["condition"]))
+                display(pd.DataFrame([{"band": band, "n": rule["histogram"][band],
+                    "share": rule["shares"][band], "global_n": rule["reference_histogram"][band],
+                    "global_share": rule["reference_shares"][band]} for band in presentation["target_order"]]))
+                print("Velikost:", rule["segment_n"], "; dominantní pásmo:", rule["dominant_band"],
+                      "; rozdíl (procentní body):", rule["difference_pp"])
+                control = rule["control"]
+                if control["status"] == "available":
+                    display(pd.DataFrame([{key: control[key] for key in
+                        ("segment_n", "dominant_band", "dominant_share", "reference_share", "difference_pp", "stable_thresholds")}]))
+                    display(control["thresholds_passed"])
+                else:
+                    print(control["reason"])
+    """)
+    markdown("conclusions", """
+        ## Co lze z výsledků vyvodit
+
+        Pravidla popisují souvislosti v historických doručených objednávkách
+        s dostupnými podklady. Vztah neprokazuje příčinu a confidence není
+        přesnost predikce. Skutečné zpoždění není při nákupu známé a část
+        recenzí vznikla před doručením. Doplňkový výběr po doručení výrazně
+        mění složení skupin; chybějící recenze není spokojenost.
+
+        Počet pravidel není počet nezávislých objevů. Kontrola porovnává
+        pozdější nákupní kohortu nad finálním exportem a nesimuluje dostupnost
+        informací k datu T. Splnění prahů není test významnosti po výběru
+        mnoha podmínek. Menší kontrolní vzorek může nesplnit absolutní Base
+        i při vysokém podílu. CF pásmo nepředpovídá přesný termín konkrétní
+        objednávky. Závěry se automaticky nevztahují na zrušené objednávky,
+        zákazníky bez recenze ani současný trh.
     """)
     return nbformat.v4.new_notebook(cells=cells, metadata={
         "kernelspec": {"name": "olist-project", "display_name": "Olist (projektové prostředí)", "language": "python"},

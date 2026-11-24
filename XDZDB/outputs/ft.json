@@ -1,7 +1,7 @@
 {
-  "categories_sha256": "c6f34f4e2021a13b2df158f60b1b956dc3558d9d2f89920c7e5108a17baa5f1f",
+  "categories_sha256": "811bd48d672f687f04416e3a6bf147f30a73598ad43fc0782d87c8ad64d02217",
   "cohort": "discovery",
-  "completed_utc": "2026-11-24T13:31:49.848451+00:00",
+  "completed_utc": "2026-11-24T14:03:34.075391+00:00",
   "config": {
     "cf": {
       "attributes": [
@@ -65,7 +65,7 @@
   },
   "cutoff": "2018-05-26",
   "epsilon": 1e-12,
-  "frozen_sha256": "d99da50ca31208963693671e23e2599063f6cad5c77f7e3f16b8a4c4114a3147",
+  "frozen_sha256": "64279990ae7664d0569fdf77defbdbc588555f9a5886bfed3893a7df2e2af9c7",
   "input_sha256": "0b6ec311753d31c2746f730eb16928c4adbf722342ee83a739bf3347d67520b6",
   "parameters": {
     "ante": {
@@ -207,7 +207,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 1,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 433,
       "support": 0.0014613016022128281,
       "text": "delay_band(before) & goods_value_band(price_3) & item_count_band(3+) => low_rating(ano) | ---"
@@ -271,7 +271,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 2,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 264,
       "support": 0.001565680288085173,
       "text": "delay_band(before) & goods_value_band(price_3) & seller_count_band(2+) => low_rating(ano) | ---"
@@ -335,7 +335,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 3,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 992,
       "support": 0.004396952142372528,
       "text": "delay_band(before) & goods_value_band(price_4) & item_count_band(3+) => low_rating(ano) | ---"
@@ -399,7 +399,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 4,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 482,
       "support": 0.0032879286049788633,
       "text": "delay_band(before) & goods_value_band(price_4) & seller_count_band(2+) => low_rating(ano) | ---"
@@ -463,7 +463,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 5,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 357,
       "support": 0.0015917749595532591,
       "text": "delay_band(before) & freight_ratio_band(10-20%) & item_count_band(3+) => low_rating(ano) | ---"
@@ -527,7 +527,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 6,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 262,
       "support": 0.0016439643024894317,
       "text": "delay_band(before) & freight_ratio_band(10-20%) & seller_count_band(2+) => low_rating(ano) | ---"
@@ -591,7 +591,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 7,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 243,
       "support": 0.0016570116382234748,
       "text": "delay_band(before) & freight_ratio_band(20-30%) & seller_count_band(2+) => low_rating(ano) | ---"
@@ -655,7 +655,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 8,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 837,
       "support": 0.0032748812692448203,
       "text": "delay_band(before) & freight_ratio_band(30%+) & item_count_band(3+) => low_rating(ano) | ---"
@@ -719,7 +719,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 9,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 337,
       "support": 0.0019701476958405096,
       "text": "delay_band(before) & freight_ratio_band(30%+) & seller_count_band(2+) => low_rating(ano) | ---"
@@ -783,7 +783,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 10,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 693,
       "support": 0.004149052763425708,
       "text": "delay_band(before) & item_count_band(2) & seller_count_band(2+) => low_rating(ano) | ---"
@@ -847,7 +847,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 11,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 786,
       "support": 0.002648609154010751,
       "text": "delay_band(before) & item_count_band(2) & main_category_group(cama_mesa_banho) => low_rating(ano) | ---"
@@ -911,7 +911,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 12,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 455,
       "support": 0.0015787276238192162,
       "text": "delay_band(before) & item_count_band(2) & main_category_group(informatica_acessorios) => low_rating(ano) | ---"
@@ -975,7 +975,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 13,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 3423,
       "support": 0.011716507489170712,
       "text": "delay_band(before) & item_count_band(2) & cross_state_band(all) => low_rating(ano) | ---"
@@ -1038,7 +1038,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 14,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 1669,
       "support": 0.006680235895830071,
       "text": "delay_band(before) & item_count_band(3+) => low_rating(ano) | ---"
@@ -1102,7 +1102,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 15,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 1444,
       "support": 0.00503627159334064,
       "text": "delay_band(before) & item_count_band(3+) & seller_count_band(1) => low_rating(ano) | ---"
@@ -1166,7 +1166,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 16,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 225,
       "support": 0.0016439643024894317,
       "text": "delay_band(before) & item_count_band(3+) & seller_count_band(2+) => low_rating(ano) | ---"
@@ -1230,7 +1230,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 17,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 787,
       "support": 0.003000887218829915,
       "text": "delay_band(before) & item_count_band(3+) & main_category_group(Other) => low_rating(ano) | ---"
@@ -1294,7 +1294,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 18,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 1040,
       "support": 0.004344762799436355,
       "text": "delay_band(before) & item_count_band(3+) & cross_state_band(all) => low_rating(ano) | ---"
@@ -1358,7 +1358,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 19,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 583,
       "support": 0.0019701476958405096,
       "text": "delay_band(before) & item_count_band(3+) & cross_state_band(none) => low_rating(ano) | ---"
@@ -1421,7 +1421,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 20,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 918,
       "support": 0.00579301706591514,
       "text": "delay_band(before) & seller_count_band(2+) => low_rating(ano) | ---"
@@ -1485,7 +1485,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 21,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 420,
       "support": 0.0024920411252022335,
       "text": "delay_band(before) & seller_count_band(2+) & main_category_group(Other) => low_rating(ano) | ---"
@@ -1549,7 +1549,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 22,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 200,
       "support": 0.0013569229163404833,
       "text": "delay_band(before) & seller_count_band(2+) & main_category_group(cama_mesa_banho) => low_rating(ano) | ---"
@@ -1613,7 +1613,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 23,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 493,
       "support": 0.0033140232764469497,
       "text": "delay_band(before) & seller_count_band(2+) & cross_state_band(all) => low_rating(ano) | ---"
@@ -1677,7 +1677,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 24,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 246,
       "support": 0.001435206930744742,
       "text": "delay_band(before) & seller_count_band(2+) & cross_state_band(none) => low_rating(ano) | ---"
@@ -1739,7 +1739,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 25,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 1559,
       "support": 0.006928135274776891,
       "text": "delay_band(late_1_3) => low_rating(ano) | ---"
@@ -1802,7 +1802,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 26,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 373,
       "support": 0.0013699702520745265,
       "text": "delay_band(late_1_3) & goods_value_band(price_1) => low_rating(ano) | ---"
@@ -1866,7 +1866,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 27,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 365,
       "support": 0.0013047335734043108,
       "text": "delay_band(late_1_3) & goods_value_band(price_1) & item_count_band(1) => low_rating(ano) | ---"
@@ -1930,7 +1930,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 28,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 373,
       "support": 0.0013699702520745265,
       "text": "delay_band(late_1_3) & goods_value_band(price_1) & seller_count_band(1) => low_rating(ano) | ---"
@@ -1993,7 +1993,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 29,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 397,
       "support": 0.0019831950315745525,
       "text": "delay_band(late_1_3) & goods_value_band(price_2) => low_rating(ano) | ---"
@@ -2057,7 +2057,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 30,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 360,
       "support": 0.0017483429883617765,
       "text": "delay_band(late_1_3) & goods_value_band(price_2) & item_count_band(1) => low_rating(ano) | ---"
@@ -2121,7 +2121,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 31,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 395,
       "support": 0.0019831950315745525,
       "text": "delay_band(late_1_3) & goods_value_band(price_2) & seller_count_band(1) => low_rating(ano) | ---"
@@ -2185,7 +2185,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 32,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 289,
       "support": 0.0015917749595532591,
       "text": "delay_band(late_1_3) & goods_value_band(price_2) & cross_state_band(all) => low_rating(ano) | ---"
@@ -2248,7 +2248,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 33,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 402,
       "support": 0.0018527216742341213,
       "text": "delay_band(late_1_3) & goods_value_band(price_3) => low_rating(ano) | ---"
@@ -2312,7 +2312,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 34,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 364,
       "support": 0.0016439643024894317,
       "text": "delay_band(late_1_3) & goods_value_band(price_3) & item_count_band(1) => low_rating(ano) | ---"
@@ -2376,7 +2376,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 35,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 400,
       "support": 0.0018266270027660352,
       "text": "delay_band(late_1_3) & goods_value_band(price_3) & seller_count_band(1) => low_rating(ano) | ---"
@@ -2440,7 +2440,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 36,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 297,
       "support": 0.0013830175878085695,
       "text": "delay_band(late_1_3) & goods_value_band(price_3) & cross_state_band(all) => low_rating(ano) | ---"
@@ -2503,7 +2503,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 37,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 387,
       "support": 0.0017222483168936903,
       "text": "delay_band(late_1_3) & goods_value_band(price_4) => low_rating(ano) | ---"
@@ -2567,7 +2567,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 38,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 338,
       "support": 0.0014091122592766556,
       "text": "delay_band(late_1_3) & goods_value_band(price_4) & item_count_band(1) => low_rating(ano) | ---"
@@ -2631,7 +2631,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 39,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 385,
       "support": 0.0016961536454256042,
       "text": "delay_band(late_1_3) & goods_value_band(price_4) & seller_count_band(1) => low_rating(ano) | ---"
@@ -2694,7 +2694,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 40,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 437,
       "support": 0.0019049110171702939,
       "text": "delay_band(late_1_3) & freight_ratio_band(10-20%) => low_rating(ano) | ---"
@@ -2758,7 +2758,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 41,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 418,
       "support": 0.0017613903240958197,
       "text": "delay_band(late_1_3) & freight_ratio_band(10-20%) & item_count_band(1) => low_rating(ano) | ---"
@@ -2822,7 +2822,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 42,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 436,
       "support": 0.0018918636814362507,
       "text": "delay_band(late_1_3) & freight_ratio_band(10-20%) & seller_count_band(1) => low_rating(ano) | ---"
@@ -2885,7 +2885,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 43,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 312,
       "support": 0.0013830175878085695,
       "text": "delay_band(late_1_3) & freight_ratio_band(20-30%) => low_rating(ano) | ---"
@@ -2949,7 +2949,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 44,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 310,
       "support": 0.0013569229163404833,
       "text": "delay_band(late_1_3) & freight_ratio_band(20-30%) & seller_count_band(1) => low_rating(ano) | ---"
@@ -3012,7 +3012,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 45,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 571,
       "support": 0.002622514482542665,
       "text": "delay_band(late_1_3) & freight_ratio_band(30%+) => low_rating(ano) | ---"
@@ -3076,7 +3076,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 46,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 504,
       "support": 0.002191952403319242,
       "text": "delay_band(late_1_3) & freight_ratio_band(30%+) & item_count_band(1) => low_rating(ano) | ---"
@@ -3140,7 +3140,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 47,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 568,
       "support": 0.0026094671468086215,
       "text": "delay_band(late_1_3) & freight_ratio_band(30%+) & seller_count_band(1) => low_rating(ano) | ---"
@@ -3204,7 +3204,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 48,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 368,
       "support": 0.0017222483168936903,
       "text": "delay_band(late_1_3) & freight_ratio_band(30%+) & main_category_group(Other) => low_rating(ano) | ---"
@@ -3268,7 +3268,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 49,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 489,
       "support": 0.0023093784249256302,
       "text": "delay_band(late_1_3) & freight_ratio_band(30%+) & cross_state_band(all) => low_rating(ano) | ---"
@@ -3331,7 +3331,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 50,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 1427,
       "support": 0.0061061531235321745,
       "text": "delay_band(late_1_3) & item_count_band(1) => low_rating(ano) | ---"
@@ -3395,7 +3395,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 51,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 1427,
       "support": 0.0061061531235321745,
       "text": "delay_band(late_1_3) & item_count_band(1) & seller_count_band(1) => low_rating(ano) | ---"
@@ -3459,7 +3459,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 52,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 854,
       "support": 0.003509733312457596,
       "text": "delay_band(late_1_3) & item_count_band(1) & main_category_group(Other) => low_rating(ano) | ---"
@@ -3523,7 +3523,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 53,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 1054,
       "support": 0.004579614842649131,
       "text": "delay_band(late_1_3) & item_count_band(1) & cross_state_band(all) => low_rating(ano) | ---"
@@ -3587,7 +3587,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 54,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 373,
       "support": 0.0015265382808830436,
       "text": "delay_band(late_1_3) & item_count_band(1) & cross_state_band(none) => low_rating(ano) | ---"
@@ -3650,7 +3650,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 55,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 1553,
       "support": 0.006875945931840718,
       "text": "delay_band(late_1_3) & seller_count_band(1) => low_rating(ano) | ---"
@@ -3714,7 +3714,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 56,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 914,
       "support": 0.003940295391681019,
       "text": "delay_band(late_1_3) & seller_count_band(1) & main_category_group(Other) => low_rating(ano) | ---"
@@ -3778,7 +3778,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 57,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 1141,
       "support": 0.005153697614947028,
       "text": "delay_band(late_1_3) & seller_count_band(1) & cross_state_band(all) => low_rating(ano) | ---"
@@ -3842,7 +3842,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 58,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 412,
       "support": 0.0017222483168936903,
       "text": "delay_band(late_1_3) & seller_count_band(1) & cross_state_band(none) => low_rating(ano) | ---"
@@ -3905,7 +3905,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 59,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 917,
       "support": 0.003953342727415062,
       "text": "delay_band(late_1_3) & main_category_group(Other) => low_rating(ano) | ---"
@@ -3969,7 +3969,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 60,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 689,
       "support": 0.0029747925473618286,
       "text": "delay_band(late_1_3) & main_category_group(Other) & cross_state_band(all) => low_rating(ano) | ---"
@@ -4032,7 +4032,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 61,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 1145,
       "support": 0.005179792286415114,
       "text": "delay_band(late_1_3) & cross_state_band(all) => low_rating(ano) | ---"
@@ -4095,7 +4095,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 62,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 413,
       "support": 0.0017352956526277335,
       "text": "delay_band(late_1_3) & cross_state_band(none) => low_rating(ano) | ---"
@@ -4157,7 +4157,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 63,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 1541,
       "support": 0.013647513177809092,
       "text": "delay_band(late_4_7) => low_rating(ano) | ---"
@@ -4220,7 +4220,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 64,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 324,
       "support": 0.0029486978758937426,
       "text": "delay_band(late_4_7) & goods_value_band(price_1) => low_rating(ano) | ---"
@@ -4284,7 +4284,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 65,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 297,
       "support": 0.002752987839883096,
       "text": "delay_band(late_4_7) & goods_value_band(price_1) & freight_ratio_band(30%+) => low_rating(ano) | ---"
@@ -4348,7 +4348,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 66,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 319,
       "support": 0.0029095558686916133,
       "text": "delay_band(late_4_7) & goods_value_band(price_1) & item_count_band(1) => low_rating(ano) | ---"
@@ -4412,7 +4412,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 67,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 323,
       "support": 0.0029356505401596992,
       "text": "delay_band(late_4_7) & goods_value_band(price_1) & seller_count_band(1) => low_rating(ano) | ---"
@@ -4476,7 +4476,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 68,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 203,
       "support": 0.0019440530243724232,
       "text": "delay_band(late_4_7) & goods_value_band(price_1) & main_category_group(Other) => low_rating(ano) | ---"
@@ -4540,7 +4540,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 69,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 252,
       "support": 0.002413757110797975,
       "text": "delay_band(late_4_7) & goods_value_band(price_1) & cross_state_band(all) => low_rating(ano) | ---"
@@ -4603,7 +4603,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 70,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 375,
       "support": 0.0032096445905746046,
       "text": "delay_band(late_4_7) & goods_value_band(price_2) => low_rating(ano) | ---"
@@ -4667,7 +4667,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 71,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 155,
       "support": 0.0013047335734043108,
       "text": "delay_band(late_4_7) & goods_value_band(price_2) & freight_ratio_band(20-30%) => low_rating(ano) | ---"
@@ -4731,7 +4731,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 72,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 154,
       "support": 0.0013699702520745265,
       "text": "delay_band(late_4_7) & goods_value_band(price_2) & freight_ratio_band(30%+) => low_rating(ano) | ---"
@@ -4795,7 +4795,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 73,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 347,
       "support": 0.0029226032044256563,
       "text": "delay_band(late_4_7) & goods_value_band(price_2) & item_count_band(1) => low_rating(ano) | ---"
@@ -4859,7 +4859,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 74,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 374,
       "support": 0.0031965972548405617,
       "text": "delay_band(late_4_7) & goods_value_band(price_2) & seller_count_band(1) => low_rating(ano) | ---"
@@ -4923,7 +4923,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 75,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 202,
       "support": 0.0017483429883617765,
       "text": "delay_band(late_4_7) & goods_value_band(price_2) & main_category_group(Other) => low_rating(ano) | ---"
@@ -4987,7 +4987,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 76,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 286,
       "support": 0.00251813579667032,
       "text": "delay_band(late_4_7) & goods_value_band(price_2) & cross_state_band(all) => low_rating(ano) | ---"
@@ -5050,7 +5050,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 77,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 387,
       "support": 0.0034184019623192943,
       "text": "delay_band(late_4_7) & goods_value_band(price_3) => low_rating(ano) | ---"
@@ -5114,7 +5114,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 78,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 194,
       "support": 0.001800532331297949,
       "text": "delay_band(late_4_7) & goods_value_band(price_3) & freight_ratio_band(10-20%) => low_rating(ano) | ---"
@@ -5178,7 +5178,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 79,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 345,
       "support": 0.0030530765617660873,
       "text": "delay_band(late_4_7) & goods_value_band(price_3) & item_count_band(1) => low_rating(ano) | ---"
@@ -5242,7 +5242,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 80,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 386,
       "support": 0.0034184019623192943,
       "text": "delay_band(late_4_7) & goods_value_band(price_3) & seller_count_band(1) => low_rating(ano) | ---"
@@ -5306,7 +5306,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 81,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 194,
       "support": 0.0017744376598298626,
       "text": "delay_band(late_4_7) & goods_value_band(price_3) & main_category_group(Other) => low_rating(ano) | ---"
@@ -5370,7 +5370,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 82,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 289,
       "support": 0.002505088460936277,
       "text": "delay_band(late_4_7) & goods_value_band(price_3) & cross_state_band(all) => low_rating(ano) | ---"
@@ -5433,7 +5433,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 83,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 455,
       "support": 0.00407076874902145,
       "text": "delay_band(late_4_7) & goods_value_band(price_4) => low_rating(ano) | ---"
@@ -5497,7 +5497,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 84,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 238,
       "support": 0.002257189081989458,
       "text": "delay_band(late_4_7) & goods_value_band(price_4) & freight_ratio_band(0-10%) => low_rating(ano) | ---"
@@ -5561,7 +5561,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 85,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 399,
       "support": 0.003614111998329941,
       "text": "delay_band(late_4_7) & goods_value_band(price_4) & item_count_band(1) => low_rating(ano) | ---"
@@ -5625,7 +5625,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 86,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 452,
       "support": 0.00403162674181932,
       "text": "delay_band(late_4_7) & goods_value_band(price_4) & seller_count_band(1) => low_rating(ano) | ---"
@@ -5689,7 +5689,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 87,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 268,
       "support": 0.0024659464537341476,
       "text": "delay_band(late_4_7) & goods_value_band(price_4) & main_category_group(Other) => low_rating(ano) | ---"
@@ -5753,7 +5753,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 88,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 359,
       "support": 0.003248786597776734,
       "text": "delay_band(late_4_7) & goods_value_band(price_4) & cross_state_band(all) => low_rating(ano) | ---"
@@ -5816,7 +5816,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 89,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 280,
       "support": 0.002635561818276708,
       "text": "delay_band(late_4_7) & freight_ratio_band(0-10%) => low_rating(ano) | ---"
@@ -5880,7 +5880,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 90,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 274,
       "support": 0.0025833724753405356,
       "text": "delay_band(late_4_7) & freight_ratio_band(0-10%) & item_count_band(1) => low_rating(ano) | ---"
@@ -5944,7 +5944,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 91,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 279,
       "support": 0.002622514482542665,
       "text": "delay_band(late_4_7) & freight_ratio_band(0-10%) & seller_count_band(1) => low_rating(ano) | ---"
@@ -6008,7 +6008,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 92,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 179,
       "support": 0.0017092009811596471,
       "text": "delay_band(late_4_7) & freight_ratio_band(0-10%) & main_category_group(Other) => low_rating(ano) | ---"
@@ -6072,7 +6072,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 93,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 184,
       "support": 0.001800532331297949,
       "text": "delay_band(late_4_7) & freight_ratio_band(0-10%) & cross_state_band(all) => low_rating(ano) | ---"
@@ -6135,7 +6135,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 94,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 407,
       "support": 0.0035749699911278117,
       "text": "delay_band(late_4_7) & freight_ratio_band(10-20%) => low_rating(ano) | ---"
@@ -6199,7 +6199,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 95,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 371,
       "support": 0.0033140232764469497,
       "text": "delay_band(late_4_7) & freight_ratio_band(10-20%) & item_count_band(1) => low_rating(ano) | ---"
@@ -6263,7 +6263,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 96,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 406,
       "support": 0.0035619226553937687,
       "text": "delay_band(late_4_7) & freight_ratio_band(10-20%) & seller_count_band(1) => low_rating(ano) | ---"
@@ -6327,7 +6327,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 97,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 194,
       "support": 0.001813579667031992,
       "text": "delay_band(late_4_7) & freight_ratio_band(10-20%) & main_category_group(Other) => low_rating(ano) | ---"
@@ -6391,7 +6391,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 98,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 277,
       "support": 0.002452899118000104,
       "text": "delay_band(late_4_7) & freight_ratio_band(10-20%) & cross_state_band(all) => low_rating(ano) | ---"
@@ -6454,7 +6454,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 99,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 313,
       "support": 0.0026094671468086215,
       "text": "delay_band(late_4_7) & freight_ratio_band(20-30%) => low_rating(ano) | ---"
@@ -6518,7 +6518,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 100,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 285,
       "support": 0.002322425760659673,
       "text": "delay_band(late_4_7) & freight_ratio_band(20-30%) & item_count_band(1) => low_rating(ano) | ---"
@@ -6582,7 +6582,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 101,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 311,
       "support": 0.0025964198110745786,
       "text": "delay_band(late_4_7) & freight_ratio_band(20-30%) & seller_count_band(1) => low_rating(ano) | ---"
@@ -6646,7 +6646,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 102,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 170,
       "support": 0.0013699702520745265,
       "text": "delay_band(late_4_7) & freight_ratio_band(20-30%) & main_category_group(Other) => low_rating(ano) | ---"
@@ -6710,7 +6710,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 103,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 247,
       "support": 0.0021006210531809406,
       "text": "delay_band(late_4_7) & freight_ratio_band(20-30%) & cross_state_band(all) => low_rating(ano) | ---"
@@ -6773,7 +6773,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 104,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 541,
       "support": 0.00482751422159595,
       "text": "delay_band(late_4_7) & freight_ratio_band(30%+) => low_rating(ano) | ---"
@@ -6837,7 +6837,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 105,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 480,
       "support": 0.00427952612076614,
       "text": "delay_band(late_4_7) & freight_ratio_band(30%+) & item_count_band(1) => low_rating(ano) | ---"
@@ -6901,7 +6901,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 106,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 539,
       "support": 0.004801419550127864,
       "text": "delay_band(late_4_7) & freight_ratio_band(30%+) & seller_count_band(1) => low_rating(ano) | ---"
@@ -6965,7 +6965,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 107,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 324,
       "support": 0.0030400292260320443,
       "text": "delay_band(late_4_7) & freight_ratio_band(30%+) & main_category_group(Other) => low_rating(ano) | ---"
@@ -7029,7 +7029,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 108,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 478,
       "support": 0.004331715463702312,
       "text": "delay_band(late_4_7) & freight_ratio_band(30%+) & cross_state_band(all) => low_rating(ano) | ---"
@@ -7092,7 +7092,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 109,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 1410,
       "support": 0.012499347633213299,
       "text": "delay_band(late_4_7) & item_count_band(1) => low_rating(ano) | ---"
@@ -7156,7 +7156,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 110,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 1410,
       "support": 0.012499347633213299,
       "text": "delay_band(late_4_7) & item_count_band(1) & seller_count_band(1) => low_rating(ano) | ---"
@@ -7220,7 +7220,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 111,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 821,
       "support": 0.0074761233756067014,
       "text": "delay_band(late_4_7) & item_count_band(1) & main_category_group(Other) => low_rating(ano) | ---"
@@ -7284,7 +7284,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 112,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 149,
       "support": 0.001317780909138354,
       "text": "delay_band(late_4_7) & item_count_band(1) & main_category_group(cama_mesa_banho) => low_rating(ano) | ---"
@@ -7348,7 +7348,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 113,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 1090,
       "support": 0.009772454464798288,
       "text": "delay_band(late_4_7) & item_count_band(1) & cross_state_band(all) => low_rating(ano) | ---"
@@ -7412,7 +7412,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 114,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 320,
       "support": 0.0027268931684150096,
       "text": "delay_band(late_4_7) & item_count_band(1) & cross_state_band(none) => low_rating(ano) | ---"
@@ -7475,7 +7475,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 115,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 1535,
       "support": 0.013582276499138875,
       "text": "delay_band(late_4_7) & seller_count_band(1) => low_rating(ano) | ---"
@@ -7539,7 +7539,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 116,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 866,
       "support": 0.007919732790564167,
       "text": "delay_band(late_4_7) & seller_count_band(1) & main_category_group(Other) => low_rating(ano) | ---"
@@ -7603,7 +7603,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 117,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 171,
       "support": 0.0015004436094149575,
       "text": "delay_band(late_4_7) & seller_count_band(1) & main_category_group(cama_mesa_banho) => low_rating(ano) | ---"
@@ -7667,7 +7667,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 118,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 1182,
       "support": 0.010633578623245134,
       "text": "delay_band(late_4_7) & seller_count_band(1) & cross_state_band(all) => low_rating(ano) | ---"
@@ -7731,7 +7731,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 119,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 353,
       "support": 0.0029486978758937426,
       "text": "delay_band(late_4_7) & seller_count_band(1) & cross_state_band(none) => low_rating(ano) | ---"
@@ -7794,7 +7794,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 120,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 867,
       "support": 0.00793278012629821,
       "text": "delay_band(late_4_7) & main_category_group(Other) => low_rating(ano) | ---"
@@ -7858,7 +7858,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 121,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 662,
       "support": 0.006132247795000261,
       "text": "delay_band(late_4_7) & main_category_group(Other) & cross_state_band(all) => low_rating(ano) | ---"
@@ -7922,7 +7922,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 122,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 205,
       "support": 0.001800532331297949,
       "text": "delay_band(late_4_7) & main_category_group(Other) & cross_state_band(none) => low_rating(ano) | ---"
@@ -7985,7 +7985,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 123,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 173,
       "support": 0.0015265382808830436,
       "text": "delay_band(late_4_7) & main_category_group(cama_mesa_banho) => low_rating(ano) | ---"
@@ -8048,7 +8048,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 124,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 1186,
       "support": 0.010685767966181306,
       "text": "delay_band(late_4_7) & cross_state_band(all) => low_rating(ano) | ---"
@@ -8111,7 +8111,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 125,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 355,
       "support": 0.0029617452116277856,
       "text": "delay_band(late_4_7) & cross_state_band(none) => low_rating(ano) | ---"
@@ -8173,7 +8173,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 126,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 2624,
       "support": 0.02737331037002244,
       "text": "delay_band(late_8_plus) => low_rating(ano) | ---"
@@ -8236,7 +8236,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 127,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 542,
       "support": 0.0057277803872449245,
       "text": "delay_band(late_8_plus) & goods_value_band(price_1) => low_rating(ano) | ---"
@@ -8300,7 +8300,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 128,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 520,
       "support": 0.005519023015500235,
       "text": "delay_band(late_8_plus) & goods_value_band(price_1) & freight_ratio_band(30%+) => low_rating(ano) | ---"
@@ -8364,7 +8364,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 129,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 520,
       "support": 0.005479881008298106,
       "text": "delay_band(late_8_plus) & goods_value_band(price_1) & item_count_band(1) => low_rating(ano) | ---"
@@ -8428,7 +8428,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 130,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 542,
       "support": 0.0057277803872449245,
       "text": "delay_band(late_8_plus) & goods_value_band(price_1) & seller_count_band(1) => low_rating(ano) | ---"
@@ -8492,7 +8492,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 131,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 330,
       "support": 0.00348363864098951,
       "text": "delay_band(late_8_plus) & goods_value_band(price_1) & main_category_group(Other) => low_rating(ano) | ---"
@@ -8556,7 +8556,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 132,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 455,
       "support": 0.004892750900266166,
       "text": "delay_band(late_8_plus) & goods_value_band(price_1) & cross_state_band(all) => low_rating(ano) | ---"
@@ -8619,7 +8619,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 133,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 650,
       "support": 0.006680235895830071,
       "text": "delay_band(late_8_plus) & goods_value_band(price_2) => low_rating(ano) | ---"
@@ -8683,7 +8683,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 134,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 277,
       "support": 0.0027921298470852253,
       "text": "delay_band(late_8_plus) & goods_value_band(price_2) & freight_ratio_band(20-30%) => low_rating(ano) | ---"
@@ -8747,7 +8747,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 135,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 299,
       "support": 0.00310526590470226,
       "text": "delay_band(late_8_plus) & goods_value_band(price_2) & freight_ratio_band(30%+) => low_rating(ano) | ---"
@@ -8811,7 +8811,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 136,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 624,
       "support": 0.006458431188351339,
       "text": "delay_band(late_8_plus) & goods_value_band(price_2) & item_count_band(1) => low_rating(ano) | ---"
@@ -8875,7 +8875,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 137,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 650,
       "support": 0.006680235895830071,
       "text": "delay_band(late_8_plus) & goods_value_band(price_2) & seller_count_band(1) => low_rating(ano) | ---"
@@ -8939,7 +8939,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 138,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 323,
       "support": 0.003353165283649079,
       "text": "delay_band(late_8_plus) & goods_value_band(price_2) & main_category_group(Other) => low_rating(ano) | ---"
@@ -9003,7 +9003,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 139,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 561,
       "support": 0.005779969730181097,
       "text": "delay_band(late_8_plus) & goods_value_band(price_2) & cross_state_band(all) => low_rating(ano) | ---"
@@ -9066,7 +9066,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 140,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 668,
       "support": 0.006928135274776891,
       "text": "delay_band(late_8_plus) & goods_value_band(price_3) => low_rating(ano) | ---"
@@ -9130,7 +9130,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 141,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 390,
       "support": 0.0039794373988831485,
       "text": "delay_band(late_8_plus) & goods_value_band(price_3) & freight_ratio_band(10-20%) => low_rating(ano) | ---"
@@ -9194,7 +9194,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 142,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 138,
       "support": 0.0014613016022128281,
       "text": "delay_band(late_8_plus) & goods_value_band(price_3) & freight_ratio_band(20-30%) => low_rating(ano) | ---"
@@ -9258,7 +9258,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 143,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 614,
       "support": 0.006327957831010907,
       "text": "delay_band(late_8_plus) & goods_value_band(price_3) & item_count_band(1) => low_rating(ano) | ---"
@@ -9322,7 +9322,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 144,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 668,
       "support": 0.006928135274776891,
       "text": "delay_band(late_8_plus) & goods_value_band(price_3) & seller_count_band(1) => low_rating(ano) | ---"
@@ -9386,7 +9386,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 145,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 336,
       "support": 0.0033923072908512084,
       "text": "delay_band(late_8_plus) & goods_value_band(price_3) & main_category_group(Other) => low_rating(ano) | ---"
@@ -9450,7 +9450,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 146,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 580,
       "support": 0.006053963780596003,
       "text": "delay_band(late_8_plus) & goods_value_band(price_3) & cross_state_band(all) => low_rating(ano) | ---"
@@ -9513,7 +9513,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 147,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 764,
       "support": 0.008037158812170556,
       "text": "delay_band(late_8_plus) & goods_value_band(price_4) => low_rating(ano) | ---"
@@ -9577,7 +9577,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 148,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 348,
       "support": 0.0036532540055320703,
       "text": "delay_band(late_8_plus) & goods_value_band(price_4) & freight_ratio_band(0-10%) => low_rating(ano) | ---"
@@ -9641,7 +9641,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 149,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 263,
       "support": 0.0028051771828192682,
       "text": "delay_band(late_8_plus) & goods_value_band(price_4) & freight_ratio_band(10-20%) => low_rating(ano) | ---"
@@ -9705,7 +9705,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 150,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 674,
       "support": 0.007123845310787537,
       "text": "delay_band(late_8_plus) & goods_value_band(price_4) & item_count_band(1) => low_rating(ano) | ---"
@@ -9769,7 +9769,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 151,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 764,
       "support": 0.008037158812170556,
       "text": "delay_band(late_8_plus) & goods_value_band(price_4) & seller_count_band(1) => low_rating(ano) | ---"
@@ -9833,7 +9833,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 152,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 484,
       "support": 0.005075413600542769,
       "text": "delay_band(late_8_plus) & goods_value_band(price_4) & main_category_group(Other) => low_rating(ano) | ---"
@@ -9897,7 +9897,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 153,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 650,
       "support": 0.006849851260372632,
       "text": "delay_band(late_8_plus) & goods_value_band(price_4) & cross_state_band(all) => low_rating(ano) | ---"
@@ -9960,7 +9960,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 154,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 372,
       "support": 0.003914200720212932,
       "text": "delay_band(late_8_plus) & freight_ratio_band(0-10%) => low_rating(ano) | ---"
@@ -10024,7 +10024,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 155,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 355,
       "support": 0.003731538019936329,
       "text": "delay_band(late_8_plus) & freight_ratio_band(0-10%) & item_count_band(1) => low_rating(ano) | ---"
@@ -10088,7 +10088,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 156,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 372,
       "support": 0.003914200720212932,
       "text": "delay_band(late_8_plus) & freight_ratio_band(0-10%) & seller_count_band(1) => low_rating(ano) | ---"
@@ -10152,7 +10152,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 157,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 252,
       "support": 0.0026877511612128802,
       "text": "delay_band(late_8_plus) & freight_ratio_band(0-10%) & main_category_group(Other) => low_rating(ano) | ---"
@@ -10216,7 +10216,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 158,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 282,
       "support": 0.0029486978758937426,
       "text": "delay_band(late_8_plus) & freight_ratio_band(0-10%) & cross_state_band(all) => low_rating(ano) | ---"
@@ -10279,7 +10279,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 159,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 730,
       "support": 0.007606596732947132,
       "text": "delay_band(late_8_plus) & freight_ratio_band(10-20%) => low_rating(ano) | ---"
@@ -10343,7 +10343,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 160,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 701,
       "support": 0.007306508011064141,
       "text": "delay_band(late_8_plus) & freight_ratio_band(10-20%) & item_count_band(1) => low_rating(ano) | ---"
@@ -10407,7 +10407,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 161,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 730,
       "support": 0.007606596732947132,
       "text": "delay_band(late_8_plus) & freight_ratio_band(10-20%) & seller_count_band(1) => low_rating(ano) | ---"
@@ -10471,7 +10471,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 162,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 372,
       "support": 0.003731538019936329,
       "text": "delay_band(late_8_plus) & freight_ratio_band(10-20%) & main_category_group(Other) => low_rating(ano) | ---"
@@ -10535,7 +10535,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 163,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 596,
       "support": 0.006184437137936433,
       "text": "delay_band(late_8_plus) & freight_ratio_band(10-20%) & cross_state_band(all) => low_rating(ano) | ---"
@@ -10599,7 +10599,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 164,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 134,
       "support": 0.0014221595950106988,
       "text": "delay_band(late_8_plus) & freight_ratio_band(10-20%) & cross_state_band(none) => low_rating(ano) | ---"
@@ -10662,7 +10662,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 165,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 529,
       "support": 0.005453786336830019,
       "text": "delay_band(late_8_plus) & freight_ratio_band(20-30%) => low_rating(ano) | ---"
@@ -10726,7 +10726,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 166,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 473,
       "support": 0.004866656228798079,
       "text": "delay_band(late_8_plus) & freight_ratio_band(20-30%) & item_count_band(1) => low_rating(ano) | ---"
@@ -10790,7 +10790,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 167,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 529,
       "support": 0.005453786336830019,
       "text": "delay_band(late_8_plus) & freight_ratio_band(20-30%) & seller_count_band(1) => low_rating(ano) | ---"
@@ -10854,7 +10854,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 168,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 260,
       "support": 0.0026616564897447943,
       "text": "delay_band(late_8_plus) & freight_ratio_band(20-30%) & main_category_group(Other) => low_rating(ano) | ---"
@@ -10918,7 +10918,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 169,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 457,
       "support": 0.004801419550127864,
       "text": "delay_band(late_8_plus) & freight_ratio_band(20-30%) & cross_state_band(all) => low_rating(ano) | ---"
@@ -10981,7 +10981,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 170,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 993,
       "support": 0.010398726580032358,
       "text": "delay_band(late_8_plus) & freight_ratio_band(30%+) => low_rating(ano) | ---"
@@ -11045,7 +11045,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 171,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 903,
       "support": 0.00948541307864934,
       "text": "delay_band(late_8_plus) & freight_ratio_band(30%+) & item_count_band(1) => low_rating(ano) | ---"
@@ -11109,7 +11109,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 172,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 993,
       "support": 0.010398726580032358,
       "text": "delay_band(late_8_plus) & freight_ratio_band(30%+) & seller_count_band(1) => low_rating(ano) | ---"
@@ -11173,7 +11173,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 173,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 589,
       "support": 0.0062235791451385625,
       "text": "delay_band(late_8_plus) & freight_ratio_band(30%+) & main_category_group(Other) => low_rating(ano) | ---"
@@ -11237,7 +11237,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 174,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 911,
       "support": 0.009641981107457858,
       "text": "delay_band(late_8_plus) & freight_ratio_band(30%+) & cross_state_band(all) => low_rating(ano) | ---"
@@ -11300,7 +11300,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 175,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 2432,
       "support": 0.02539011533844789,
       "text": "delay_band(late_8_plus) & item_count_band(1) => low_rating(ano) | ---"
@@ -11364,7 +11364,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 176,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 2432,
       "support": 0.02539011533844789,
       "text": "delay_band(late_8_plus) & item_count_band(1) & seller_count_band(1) => low_rating(ano) | ---"
@@ -11428,7 +11428,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 177,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 1386,
       "support": 0.014391211314649549,
       "text": "delay_band(late_8_plus) & item_count_band(1) & main_category_group(Other) => low_rating(ano) | ---"
@@ -11492,7 +11492,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 178,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 240,
       "support": 0.0025442304681384063,
       "text": "delay_band(late_8_plus) & item_count_band(1) & main_category_group(beleza_saude) => low_rating(ano) | ---"
@@ -11556,7 +11556,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 179,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 261,
       "support": 0.002739940504149053,
       "text": "delay_band(late_8_plus) & item_count_band(1) & main_category_group(cama_mesa_banho) => low_rating(ano) | ---"
@@ -11620,7 +11620,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 180,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 205,
       "support": 0.002087573717446897,
       "text": "delay_band(late_8_plus) & item_count_band(1) & main_category_group(esporte_lazer) => low_rating(ano) | ---"
@@ -11684,7 +11684,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 181,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 146,
       "support": 0.0016309169667553885,
       "text": "delay_band(late_8_plus) & item_count_band(1) & main_category_group(informatica_acessorios) => low_rating(ano) | ---"
@@ -11748,7 +11748,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 182,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 156,
       "support": 0.0015787276238192162,
       "text": "delay_band(late_8_plus) & item_count_band(1) & main_category_group(moveis_decoracao) => low_rating(ano) | ---"
@@ -11812,7 +11812,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 183,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 2082,
       "support": 0.021841240018788163,
       "text": "delay_band(late_8_plus) & item_count_band(1) & cross_state_band(all) => low_rating(ano) | ---"
@@ -11876,7 +11876,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 184,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 350,
       "support": 0.0035488753196597253,
       "text": "delay_band(late_8_plus) & item_count_band(1) & cross_state_band(none) => low_rating(ano) | ---"
@@ -11939,7 +11939,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 185,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 150,
       "support": 0.0015265382808830436,
       "text": "delay_band(late_8_plus) & item_count_band(2) => low_rating(ano) | ---"
@@ -12003,7 +12003,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 186,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 150,
       "support": 0.0015265382808830436,
       "text": "delay_band(late_8_plus) & item_count_band(2) & seller_count_band(1) => low_rating(ano) | ---"
@@ -12067,7 +12067,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 187,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 129,
       "support": 0.0013569229163404833,
       "text": "delay_band(late_8_plus) & item_count_band(2) & cross_state_band(all) => low_rating(ano) | ---"
@@ -12130,7 +12130,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 188,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 2624,
       "support": 0.02737331037002244,
       "text": "delay_band(late_8_plus) & seller_count_band(1) => low_rating(ano) | ---"
@@ -12194,7 +12194,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 189,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 1473,
       "support": 0.015304524816032566,
       "text": "delay_band(late_8_plus) & seller_count_band(1) & main_category_group(Other) => low_rating(ano) | ---"
@@ -12258,7 +12258,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 190,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 250,
       "support": 0.0026616564897447943,
       "text": "delay_band(late_8_plus) & seller_count_band(1) & main_category_group(beleza_saude) => low_rating(ano) | ---"
@@ -12322,7 +12322,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 191,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 290,
       "support": 0.0030400292260320443,
       "text": "delay_band(late_8_plus) & seller_count_band(1) & main_category_group(cama_mesa_banho) => low_rating(ano) | ---"
@@ -12386,7 +12386,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 192,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 218,
       "support": 0.0022180470747873286,
       "text": "delay_band(late_8_plus) & seller_count_band(1) & main_category_group(esporte_lazer) => low_rating(ano) | ---"
@@ -12450,7 +12450,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 193,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 170,
       "support": 0.0018266270027660352,
       "text": "delay_band(late_8_plus) & seller_count_band(1) & main_category_group(informatica_acessorios) => low_rating(ano) | ---"
@@ -12514,7 +12514,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 194,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 181,
       "support": 0.0018527216742341213,
       "text": "delay_band(late_8_plus) & seller_count_band(1) & main_category_group(moveis_decoracao) => low_rating(ano) | ---"
@@ -12578,7 +12578,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 195,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 2246,
       "support": 0.023576535671415898,
       "text": "delay_band(late_8_plus) & seller_count_band(1) & cross_state_band(all) => low_rating(ano) | ---"
@@ -12642,7 +12642,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 196,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 378,
       "support": 0.0037967746986065447,
       "text": "delay_band(late_8_plus) & seller_count_band(1) & cross_state_band(none) => low_rating(ano) | ---"
@@ -12705,7 +12705,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 197,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 1473,
       "support": 0.015304524816032566,
       "text": "delay_band(late_8_plus) & main_category_group(Other) => low_rating(ano) | ---"
@@ -12769,7 +12769,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 198,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 1257,
       "support": 0.013099525076979281,
       "text": "delay_band(late_8_plus) & main_category_group(Other) & cross_state_band(all) => low_rating(ano) | ---"
@@ -12833,7 +12833,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 199,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 216,
       "support": 0.002204999739053285,
       "text": "delay_band(late_8_plus) & main_category_group(Other) & cross_state_band(none) => low_rating(ano) | ---"
@@ -12896,7 +12896,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 200,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 250,
       "support": 0.0026616564897447943,
       "text": "delay_band(late_8_plus) & main_category_group(beleza_saude) => low_rating(ano) | ---"
@@ -12960,7 +12960,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 201,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 223,
       "support": 0.002374615103595846,
       "text": "delay_band(late_8_plus) & main_category_group(beleza_saude) & cross_state_band(all) => low_rating(ano) | ---"
@@ -13023,7 +13023,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 202,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 290,
       "support": 0.0030400292260320443,
       "text": "delay_band(late_8_plus) & main_category_group(cama_mesa_banho) => low_rating(ano) | ---"
@@ -13087,7 +13087,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 203,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 241,
       "support": 0.0025572778038724492,
       "text": "delay_band(late_8_plus) & main_category_group(cama_mesa_banho) & cross_state_band(all) => low_rating(ano) | ---"
@@ -13150,7 +13150,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 204,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 218,
       "support": 0.0022180470747873286,
       "text": "delay_band(late_8_plus) & main_category_group(esporte_lazer) => low_rating(ano) | ---"
@@ -13214,7 +13214,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 205,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 186,
       "support": 0.001917958352904337,
       "text": "delay_band(late_8_plus) & main_category_group(esporte_lazer) & cross_state_band(all) => low_rating(ano) | ---"
@@ -13277,7 +13277,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 206,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 170,
       "support": 0.0018266270027660352,
       "text": "delay_band(late_8_plus) & main_category_group(informatica_acessorios) => low_rating(ano) | ---"
@@ -13341,7 +13341,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 207,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 151,
       "support": 0.0016309169667553885,
       "text": "delay_band(late_8_plus) & main_category_group(informatica_acessorios) & cross_state_band(all) => low_rating(ano) | ---"
@@ -13404,7 +13404,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 208,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 181,
       "support": 0.0018527216742341213,
       "text": "delay_band(late_8_plus) & main_category_group(moveis_decoracao) => low_rating(ano) | ---"
@@ -13468,7 +13468,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 209,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 156,
       "support": 0.0016309169667553885,
       "text": "delay_band(late_8_plus) & main_category_group(moveis_decoracao) & cross_state_band(all) => low_rating(ano) | ---"
@@ -13531,7 +13531,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 210,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 2246,
       "support": 0.023576535671415898,
       "text": "delay_band(late_8_plus) & cross_state_band(all) => low_rating(ano) | ---"
@@ -13594,7 +13594,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 211,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 378,
       "support": 0.0037967746986065447,
       "text": "delay_band(late_8_plus) & cross_state_band(none) => low_rating(ano) | ---"
@@ -13658,7 +13658,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 212,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 374,
       "support": 0.0015134909451490007,
       "text": "goods_value_band(price_1) & item_count_band(2) & cross_state_band(all) => low_rating(ano) | ---"
@@ -13722,7 +13722,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 213,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 745,
       "support": 0.002570325139606492,
       "text": "goods_value_band(price_2) & item_count_band(2) & cross_state_band(all) => low_rating(ano) | ---"
@@ -13786,7 +13786,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 214,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 733,
       "support": 0.002400709775063932,
       "text": "goods_value_band(price_3) & freight_ratio_band(20-30%) & item_count_band(2) => low_rating(ano) | ---"
@@ -13850,7 +13850,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 215,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 573,
       "support": 0.0023354730963937166,
       "text": "goods_value_band(price_3) & freight_ratio_band(30%+) & item_count_band(2) => low_rating(ano) | ---"
@@ -13914,7 +13914,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 216,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 360,
       "support": 0.0013960649235426126,
       "text": "goods_value_band(price_3) & freight_ratio_band(30%+) & item_count_band(3+) => low_rating(ano) | ---"
@@ -13977,7 +13977,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 217,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 1667,
       "support": 0.005714733051510881,
       "text": "goods_value_band(price_3) & item_count_band(2) => low_rating(ano) | ---"
@@ -14041,7 +14041,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 218,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 217,
       "support": 0.0013308282448723971,
       "text": "goods_value_band(price_3) & item_count_band(2) & seller_count_band(2+) => low_rating(ano) | ---"
@@ -14105,7 +14105,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 219,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 844,
       "support": 0.00289650853295757,
       "text": "goods_value_band(price_3) & item_count_band(2) & main_category_group(Other) => low_rating(ano) | ---"
@@ -14169,7 +14169,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 220,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 1057,
       "support": 0.004162100099159752,
       "text": "goods_value_band(price_3) & item_count_band(2) & cross_state_band(all) => low_rating(ano) | ---"
@@ -14232,7 +14232,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 221,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 466,
       "support": 0.0017483429883617765,
       "text": "goods_value_band(price_3) & item_count_band(3+) => low_rating(ano) | ---"
@@ -14296,7 +14296,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 222,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 416,
       "support": 0.0014873962736809143,
       "text": "goods_value_band(price_3) & item_count_band(3+) & seller_count_band(1) => low_rating(ano) | ---"
@@ -14359,7 +14359,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 223,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 267,
       "support": 0.0015917749595532591,
       "text": "goods_value_band(price_3) & seller_count_band(2+) => low_rating(ano) | ---"
@@ -14423,7 +14423,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 224,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 1195,
       "support": 0.003966390063149105,
       "text": "goods_value_band(price_4) & freight_ratio_band(10-20%) & item_count_band(2) => low_rating(ano) | ---"
@@ -14487,7 +14487,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 225,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 351,
       "support": 0.0016961536454256042,
       "text": "goods_value_band(price_4) & freight_ratio_band(10-20%) & item_count_band(3+) => low_rating(ano) | ---"
@@ -14551,7 +14551,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 226,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 217,
       "support": 0.0013699702520745265,
       "text": "goods_value_band(price_4) & freight_ratio_band(10-20%) & seller_count_band(2+) => low_rating(ano) | ---"
@@ -14615,7 +14615,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 227,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 402,
       "support": 0.0017092009811596471,
       "text": "goods_value_band(price_4) & freight_ratio_band(20-30%) & item_count_band(2) => low_rating(ano) | ---"
@@ -14678,7 +14678,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 228,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 1041,
       "support": 0.003718490684202286,
       "text": "goods_value_band(price_4) & freight_ratio_band(30%+) => low_rating(ano) | ---"
@@ -14742,7 +14742,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 229,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 283,
       "support": 0.0014221595950106988,
       "text": "goods_value_band(price_4) & freight_ratio_band(30%+) & item_count_band(3+) => low_rating(ano) | ---"
@@ -14806,7 +14806,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 230,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 971,
       "support": 0.0032226919263086476,
       "text": "goods_value_band(price_4) & freight_ratio_band(30%+) & seller_count_band(1) => low_rating(ano) | ---"
@@ -14870,7 +14870,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 231,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 697,
       "support": 0.0023354730963937166,
       "text": "goods_value_band(price_4) & freight_ratio_band(30%+) & main_category_group(Other) => low_rating(ano) | ---"
@@ -14934,7 +14934,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 232,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 965,
       "support": 0.0035358279839256823,
       "text": "goods_value_band(price_4) & freight_ratio_band(30%+) & cross_state_band(all) => low_rating(ano) | ---"
@@ -14997,7 +14997,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 233,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 2350,
       "support": 0.008219821512447158,
       "text": "goods_value_band(price_4) & item_count_band(2) => low_rating(ano) | ---"
@@ -15061,7 +15061,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 234,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 330,
       "support": 0.002087573717446897,
       "text": "goods_value_band(price_4) & item_count_band(2) & seller_count_band(2+) => low_rating(ano) | ---"
@@ -15125,7 +15125,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 235,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 1099,
       "support": 0.0038098220343405877,
       "text": "goods_value_band(price_4) & item_count_band(2) & main_category_group(Other) => low_rating(ano) | ---"
@@ -15189,7 +15189,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 236,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 407,
       "support": 0.0016439643024894317,
       "text": "goods_value_band(price_4) & item_count_band(2) & main_category_group(cama_mesa_banho) => low_rating(ano) | ---"
@@ -15253,7 +15253,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 237,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 1566,
       "support": 0.006184437137936433,
       "text": "goods_value_band(price_4) & item_count_band(2) & cross_state_band(all) => low_rating(ano) | ---"
@@ -15316,7 +15316,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 238,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 1060,
       "support": 0.004918845571734252,
       "text": "goods_value_band(price_4) & item_count_band(3+) => low_rating(ano) | ---"
@@ -15380,7 +15380,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 239,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 901,
       "support": 0.0036402066697980274,
       "text": "goods_value_band(price_4) & item_count_band(3+) & seller_count_band(1) => low_rating(ano) | ---"
@@ -15444,7 +15444,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 240,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 497,
       "support": 0.0021789050675851992,
       "text": "goods_value_band(price_4) & item_count_band(3+) & main_category_group(Other) => low_rating(ano) | ---"
@@ -15508,7 +15508,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 241,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 702,
       "support": 0.0033923072908512084,
       "text": "goods_value_band(price_4) & item_count_band(3+) & cross_state_band(all) => low_rating(ano) | ---"
@@ -15571,7 +15571,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 242,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 489,
       "support": 0.003366212619383122,
       "text": "goods_value_band(price_4) & seller_count_band(2+) => low_rating(ano) | ---"
@@ -15635,7 +15635,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 243,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 206,
       "support": 0.0013308282448723971,
       "text": "goods_value_band(price_4) & seller_count_band(2+) & main_category_group(Other) => low_rating(ano) | ---"
@@ -15699,7 +15699,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 244,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 282,
       "support": 0.0021006210531809406,
       "text": "goods_value_band(price_4) & seller_count_band(2+) & cross_state_band(all) => low_rating(ano) | ---"
@@ -15763,7 +15763,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 245,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 807,
       "support": 0.00289650853295757,
       "text": "freight_ratio_band(10-20%) & item_count_band(2) & cross_state_band(all) => low_rating(ano) | ---"
@@ -15826,7 +15826,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 246,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 376,
       "support": 0.0017744376598298626,
       "text": "freight_ratio_band(10-20%) & item_count_band(3+) => low_rating(ano) | ---"
@@ -15890,7 +15890,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 247,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 325,
       "support": 0.0013438755806064401,
       "text": "freight_ratio_band(10-20%) & item_count_band(3+) & seller_count_band(1) => low_rating(ano) | ---"
@@ -15953,7 +15953,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 248,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 264,
       "support": 0.0016700589739575178,
       "text": "freight_ratio_band(10-20%) & seller_count_band(2+) => low_rating(ano) | ---"
@@ -16016,7 +16016,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 249,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 1327,
       "support": 0.00465789885705339,
       "text": "freight_ratio_band(20-30%) & item_count_band(2) => low_rating(ano) | ---"
@@ -16080,7 +16080,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 250,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 673,
       "support": 0.0022310944105213715,
       "text": "freight_ratio_band(20-30%) & item_count_band(2) & main_category_group(Other) => low_rating(ano) | ---"
@@ -16144,7 +16144,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 251,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 830,
       "support": 0.0033140232764469497,
       "text": "freight_ratio_band(20-30%) & item_count_band(2) & cross_state_band(all) => low_rating(ano) | ---"
@@ -16207,7 +16207,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 252,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 358,
       "support": 0.0014873962736809143,
       "text": "freight_ratio_band(20-30%) & item_count_band(3+) => low_rating(ano) | ---"
@@ -16270,7 +16270,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 253,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 249,
       "support": 0.0017092009811596471,
       "text": "freight_ratio_band(20-30%) & seller_count_band(2+) => low_rating(ano) | ---"
@@ -16333,7 +16333,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 254,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 2490,
       "support": 0.008767809613276969,
       "text": "freight_ratio_band(30%+) & item_count_band(2) => low_rating(ano) | ---"
@@ -16397,7 +16397,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 255,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 2245,
       "support": 0.007397839361202443,
       "text": "freight_ratio_band(30%+) & item_count_band(2) & seller_count_band(1) => low_rating(ano) | ---"
@@ -16461,7 +16461,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 256,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 245,
       "support": 0.0013699702520745265,
       "text": "freight_ratio_band(30%+) & item_count_band(2) & seller_count_band(2+) => low_rating(ano) | ---"
@@ -16525,7 +16525,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 257,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 1322,
       "support": 0.004683993528521476,
       "text": "freight_ratio_band(30%+) & item_count_band(2) & main_category_group(Other) => low_rating(ano) | ---"
@@ -16589,7 +16589,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 258,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 1838,
       "support": 0.007202129325191796,
       "text": "freight_ratio_band(30%+) & item_count_band(2) & cross_state_band(all) => low_rating(ano) | ---"
@@ -16652,7 +16652,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 259,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 898,
       "support": 0.0037967746986065447,
       "text": "freight_ratio_band(30%+) & item_count_band(3+) => low_rating(ano) | ---"
@@ -16716,7 +16716,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 260,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 799,
       "support": 0.003144407911904389,
       "text": "freight_ratio_band(30%+) & item_count_band(3+) & seller_count_band(1) => low_rating(ano) | ---"
@@ -16780,7 +16780,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 261,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 443,
       "support": 0.001813579667031992,
       "text": "freight_ratio_band(30%+) & item_count_band(3+) & main_category_group(Other) => low_rating(ano) | ---"
@@ -16844,7 +16844,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 262,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 661,
       "support": 0.0029226032044256563,
       "text": "freight_ratio_band(30%+) & item_count_band(3+) & cross_state_band(all) => low_rating(ano) | ---"
@@ -16907,7 +16907,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 263,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 344,
       "support": 0.002022337038776682,
       "text": "freight_ratio_band(30%+) & seller_count_band(2+) => low_rating(ano) | ---"
@@ -16971,7 +16971,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 264,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 224,
       "support": 0.0013960649235426126,
       "text": "freight_ratio_band(30%+) & seller_count_band(2+) & cross_state_band(all) => low_rating(ano) | ---"
@@ -17033,7 +17033,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 265,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 5927,
       "support": 0.020040707687490215,
       "text": "item_count_band(2) => low_rating(ano) | ---"
@@ -17097,7 +17097,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 266,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 437,
       "support": 0.0015004436094149575,
       "text": "item_count_band(2) & seller_count_band(1) & main_category_group(informatica_acessorios) => low_rating(ano) | ---"
@@ -17161,7 +17161,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 267,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 3356,
       "support": 0.01187307551797923,
       "text": "item_count_band(2) & seller_count_band(1) & cross_state_band(all) => low_rating(ano) | ---"
@@ -17224,7 +17224,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 268,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 707,
       "support": 0.004266478785032096,
       "text": "item_count_band(2) & seller_count_band(2+) => low_rating(ano) | ---"
@@ -17288,7 +17288,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 269,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 343,
       "support": 0.0019831950315745525,
       "text": "item_count_band(2) & seller_count_band(2+) & main_category_group(Other) => low_rating(ano) | ---"
@@ -17352,7 +17352,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 270,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 386,
       "support": 0.0025572778038724492,
       "text": "item_count_band(2) & seller_count_band(2+) & cross_state_band(all) => low_rating(ano) | ---"
@@ -17415,7 +17415,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 271,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 2931,
       "support": 0.009837691143468504,
       "text": "item_count_band(2) & main_category_group(Other) => low_rating(ano) | ---"
@@ -17479,7 +17479,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 272,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 1859,
       "support": 0.007149939982255623,
       "text": "item_count_band(2) & main_category_group(Other) & cross_state_band(all) => low_rating(ano) | ---"
@@ -17542,7 +17542,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 273,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 851,
       "support": 0.0031574552476384323,
       "text": "item_count_band(2) & main_category_group(cama_mesa_banho) => low_rating(ano) | ---"
@@ -17606,7 +17606,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 274,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 487,
       "support": 0.0021267157246490265,
       "text": "item_count_band(2) & main_category_group(cama_mesa_banho) & cross_state_band(all) => low_rating(ano) | ---"
@@ -17669,7 +17669,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 275,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 494,
       "support": 0.0018657690099681645,
       "text": "item_count_band(2) & main_category_group(informatica_acessorios) => low_rating(ano) | ---"
@@ -17733,7 +17733,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 276,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 371,
       "support": 0.0014613016022128281,
       "text": "item_count_band(2) & main_category_group(informatica_acessorios) & cross_state_band(all) => low_rating(ano) | ---"
@@ -17797,7 +17797,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 277,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 434,
       "support": 0.0016178696310213455,
       "text": "item_count_band(2) & main_category_group(moveis_decoracao) & cross_state_band(all) => low_rating(ano) | ---"
@@ -17860,7 +17860,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 278,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 3742,
       "support": 0.014430353321851677,
       "text": "item_count_band(2) & cross_state_band(all) => low_rating(ano) | ---"
@@ -17922,7 +17922,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 279,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 1785,
       "support": 0.007645738740149261,
       "text": "item_count_band(3+) => low_rating(ano) | ---"
@@ -17985,7 +17985,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 280,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 1558,
       "support": 0.005975679766191744,
       "text": "item_count_band(3+) & seller_count_band(1) => low_rating(ano) | ---"
@@ -18049,7 +18049,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 281,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 743,
       "support": 0.0028182245185533112,
       "text": "item_count_band(3+) & seller_count_band(1) & main_category_group(Other) => low_rating(ano) | ---"
@@ -18113,7 +18113,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 282,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 1011,
       "support": 0.0042403841135640104,
       "text": "item_count_band(3+) & seller_count_band(1) & cross_state_band(all) => low_rating(ano) | ---"
@@ -18176,7 +18176,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 283,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 227,
       "support": 0.0016700589739575178,
       "text": "item_count_band(3+) & seller_count_band(2+) => low_rating(ano) | ---"
@@ -18239,7 +18239,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 284,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 826,
       "support": 0.003366212619383122,
       "text": "item_count_band(3+) & main_category_group(Other) => low_rating(ano) | ---"
@@ -18303,7 +18303,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 285,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 511,
       "support": 0.0023093784249256302,
       "text": "item_count_band(3+) & main_category_group(Other) & cross_state_band(all) => low_rating(ano) | ---"
@@ -18366,7 +18366,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 286,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 338,
       "support": 0.0013960649235426126,
       "text": "item_count_band(3+) & main_category_group(moveis_decoracao) => low_rating(ano) | ---"
@@ -18429,7 +18429,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 287,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 1129,
       "support": 0.005101508272010855,
       "text": "item_count_band(3+) & cross_state_band(all) => low_rating(ano) | ---"
@@ -18492,7 +18492,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 288,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 610,
       "support": 0.0021789050675851992,
       "text": "item_count_band(3+) & cross_state_band(none) => low_rating(ano) | ---"
@@ -18554,7 +18554,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 289,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 934,
       "support": 0.005936537758989615,
       "text": "seller_count_band(2+) => low_rating(ano) | ---"
@@ -18617,7 +18617,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 290,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 426,
       "support": 0.002531183132404363,
       "text": "seller_count_band(2+) & main_category_group(Other) => low_rating(ano) | ---"
@@ -18681,7 +18681,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 291,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 231,
       "support": 0.0015395856166170868,
       "text": "seller_count_band(2+) & main_category_group(Other) & cross_state_band(all) => low_rating(ano) | ---"
@@ -18744,7 +18744,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 292,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 206,
       "support": 0.0014221595950106988,
       "text": "seller_count_band(2+) & main_category_group(cama_mesa_banho) => low_rating(ano) | ---"
@@ -18807,7 +18807,7 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 293,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 504,
       "support": 0.0034184019623192943,
       "text": "seller_count_band(2+) & cross_state_band(all) => low_rating(ano) | ---"
@@ -18870,15 +18870,15 @@
       "population_n": 76644,
       "reference": 0.13591409634152707,
       "rule_id": 294,
-      "run_id": "20261124T133112196578Z-0c96ac66",
+      "run_id": "20261124T140255079182Z-e993b149",
       "segment_n": 250,
       "support": 0.0014613016022128281,
       "text": "seller_count_band(2+) & cross_state_band(none) => low_rating(ano) | ---"
     }
   ],
-  "run_id": "20261124T133112196578Z-0c96ac66",
+  "run_id": "20261124T140255079182Z-e993b149",
   "source_manifest_sha256": "45d79bb977fbbd4d47e63dcb69853f017540f8c8761b0300a181fce7839dfa41",
-  "started_utc": "2026-11-24T13:31:45.788059+00:00",
+  "started_utc": "2026-11-24T14:03:30.013065+00:00",
   "status": "complete",
   "verified_rule_count": 294,
   "versions": {

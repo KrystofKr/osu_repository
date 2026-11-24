@@ -11,6 +11,7 @@ import yaml
 
 from olist_project import notebook as notebook_module, pipeline, source, state
 from olist_project.cli import main
+from olist_project.export import FIGURE_PATHS, read_presentation
 from olist_project.io import read_json, sha256_file, write_json
 from olist_project.prepare import SCHEMAS
 
@@ -60,7 +61,7 @@ def pipeline_project(tmp_path, monkeypatch):
 
 
 def output_snapshot(root):
-    names = [*pipeline.DATA_PATHS, *[f"outputs/{name}" for name in pipeline.OUTPUT_NAMES], "outputs/metadata.json"]
+    names = [*pipeline.DATA_PATHS, *[f"outputs/{name}" for name in pipeline.OUTPUT_NAMES], *FIGURE_PATHS, "outputs/metadata.json"]
     return {name: sha256_file(root / name) for name in names if (root / name).is_file()}
 
 
@@ -93,6 +94,14 @@ def test_real_pipeline_control_identity_archives_and_csv(pipeline_project, capsy
         assert sha256_file(root / name) == expected
     for name in pipeline.OUTPUT_NAMES:
         assert sha256_file(archive / name) == sha256_file(root / "outputs" / name)
+    presentation = read_presentation(root)
+    assert presentation["selection"]["control_used_for_selection"] is False
+    assert [rule["rule_id"] for rule in presentation["ft"]] == [1]
+    assert [rule["rule_id"] for rule in presentation["cf"]] == [1]
+    assert sum(row["n"] for row in presentation["tables"]["scores"]) == 1000
+    assert sum(row["n"] for row in presentation["tables"]["scores"][:2]) == 300
+    for name in FIGURE_PATHS:
+        assert sha256_file(archive / name) == sha256_file(root / name)
     for name in ("quality.json", "categories.json", "diagnostics.json", "frozen.json", "ft.json", "cf.json"):
         assert read_json(root / "outputs" / name)["run_id"] == run_id
     ft, cf = [read_json(root / f"outputs/{kind}.json") for kind in ("ft", "cf")]
@@ -387,14 +396,76 @@ def test_failed_partial_mining_keeps_active_run_valid(pipeline_project, monkeypa
 
 
 def test_manual_notebook_cells_do_not_overwrite_active_outputs(pipeline_project, monkeypatch):
+    from IPython.display import Image
     root = pipeline_project
     pipeline.run_pipeline(root, no_documents=True)
     before = output_snapshot(root)
     notebook = notebook_module.build_notebook("ZZ")
     monkeypatch.chdir(root)
+    images = []
+
+    def display(*values, **kwargs):
+        images.extend(value for value in values if isinstance(value, Image))
+
+    monkeypatch.setattr("IPython.display.display", display)
     namespace = {"__name__": "__main__"}
     for cell in notebook.cells:
         if cell.cell_type == "code":
             exec(cell.source, namespace)
     assert namespace["exploration_counts"]["orders_n"] == 0
+    assert len(images) == 2 and all(value._repr_png_() for value in images)
     assert output_snapshot(root) == before
+
+
+def test_empty_mining_results_replace_previous_cf_figure(pipeline_project):
+    from PIL import Image
+    root = pipeline_project
+    pipeline.run_pipeline(root, no_documents=True)
+    previous = sha256_file(root / "figures/cf_histogram.png")
+    config_path = root / "config/analysis.yaml"
+    config = yaml.safe_load(config_path.read_text())
+    config["ft"]["quantifiers"]["Base"] = 100000
+    config["cf"]["quantifiers"]["Base"] = 100000
+    config_path.write_text(yaml.safe_dump(config))
+    metadata = pipeline.run_pipeline(root, no_documents=True)
+    presentation = read_presentation(root)
+    assert presentation["ft"] == presentation["cf"] == []
+    assert presentation["totals"]["ft_rules"] == presentation["totals"]["cf_rules"] == 0
+    assert sha256_file(root / "figures/cf_histogram.png") != previous
+    for path in FIGURE_PATHS:
+        with Image.open(root / path) as image:
+            assert image.info["run_id"] == metadata["run_id"]
+            assert image.width >= 1000 and image.height >= 400
+
+
+@pytest.mark.parametrize("path", ["outputs/ft.json", "data/processed/orders_categorized.csv", "figures/cf_histogram.png"])
+def test_changed_presentation_inputs_or_figures_are_rejected(pipeline_project, path):
+    root = pipeline_project
+    pipeline.run_pipeline(root, no_documents=True)
+    with (root / path).open("ab") as stream:
+        stream.write(b"\n")
+    with pytest.raises(ValueError, match="se změnily"):
+        read_presentation(root)
+
+
+def test_notebook_with_missing_presentation_proof_cannot_complete_run(pipeline_project, monkeypatch):
+    def missing_proof(stage):
+        notebook = nbformat.v4.new_notebook(cells=[nbformat.v4.new_code_cell("1+1", execution_count=1)])
+        target = stage / "notebooks/analysis.ipynb"
+        target.parent.mkdir()
+        nbformat.write(notebook, target)
+        return {"code_cells": 1, "figures": 0}
+    monkeypatch.setattr(pipeline, "execute_notebook", missing_proof)
+    with pytest.raises(ValueError, match="příklady aktuálního"):
+        pipeline.run_pipeline(pipeline_project)
+    assert last_failed(pipeline_project)["phase"] == "notebook"
+    assert not (pipeline_project / "outputs/metadata.json").exists()
+
+
+def test_partial_mining_cannot_leave_presentation_available_as_current(pipeline_project):
+    root = pipeline_project
+    pipeline.run_pipeline(root, no_documents=True)
+    assert read_presentation(root)["ft"]
+    assert main(["mine-ft", "--root", str(root)]) == 0
+    with pytest.raises(ValueError, match="platná aktivní metadata"):
+        read_presentation(root)
