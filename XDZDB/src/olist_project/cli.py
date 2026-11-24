@@ -36,7 +36,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     ft.add_argument("--config", type=Path, help="konfigurace, relativně ke kořeni projektu")
     cf = commands.add_parser("mine-cf", help="najde a ověří skupiny s odlišným rozdělením doby doručení")
     cf.add_argument("--config", type=Path, help="konfigurace, relativně ke kořeni projektu")
-    for command in (download, raw_import, prepare, notebook, ft, cf):
+    run = commands.add_parser("run", help="provede společnou analýzu včetně kontrolní kohorty")
+    run.add_argument("--config", type=Path, help="konfigurace, relativně ke kořeni projektu")
+    run.add_argument("--no-documents", action="store_true", help="vynechá provedení notebooku")
+    for command in (download, raw_import, prepare, notebook, ft, cf, run):
         command.add_argument("--root", type=Path, default=argparse.SUPPRESS, help="kořen projektu")
     args = parser.parse_args(argv)
     try:
@@ -74,6 +77,12 @@ def main(argv: Sequence[str] | None = None) -> int:
             result = run_cf(args.root, args.config)
             print(f"CFMiner: {result['population_n']} objednávek; nálezů {result['rule_count']}, vybraných {result['selected_count']}.")
             print("Všechny histogramy ověřeny; vytvořeny outputs/cf.json, outputs/cf.csv a outputs/cf.log.")
+        elif args.command == "run":
+            from .pipeline import run_pipeline
+
+            result = run_pipeline(args.root, args.config, no_documents=args.no_documents)
+            print(f"Běh {result['run_id']} dokončen; FT pravidel {result['results']['ft']['rule_count']}, CF nálezů {result['results']['cf']['rule_count']}.")
+            print(f"Notebook proveden: {result['notebook_executed']}; archiv outputs/runs/{result['run_id']}/.")
         else:
             parser.print_help()
     except (ValueError, OSError, URLError, BadZipFile) as error:

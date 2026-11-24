@@ -7,6 +7,8 @@ obsahuje jeden řádek na přijatou objednávku a 33 datových atributů.
 Asociační pravidla pro nízká hodnocení vyhledává a ověřuje procedura
 `4ftMiner`. Skupiny objednávek s odlišným rozdělením doby doručení
 vyhledává a ověřuje procedura `CFMiner`.
+Společný běh znovu připraví data, ověří nalezené podmínky na kontrolní
+kohortě a uloží konfiguraci i výsledky pod společným identifikátorem.
 
 ## Instalace
 
@@ -35,6 +37,8 @@ na Linuxu, včetně vývojových a sestavovacích nástrojů.
 .venv/bin/olist-guha notebook
 .venv/bin/olist-guha mine-ft
 .venv/bin/olist-guha mine-cf
+.venv/bin/olist-guha run
+.venv/bin/olist-guha run --no-documents
 ```
 
 Příkazy spouštějte z adresáře `XDZDB`, případně předejte `--root /cesta/k/XDZDB`.
@@ -43,6 +47,8 @@ zdrojovou vrstvu `raw_*`; `prepare` navíc vytvoří analytický pohled,
 pět CSV pohledů v `data/processed/`, kategorizaci a rozšířený audit. Oba příkazy znovu sestaví
 `data/olist.sqlite` a `outputs/quality.json` po kontrole vstupů.
 Pro obnovení všech dosavadních datových výstupů použijte `prepare`.
+Pro úplnou aktuální analýzu včetně obou minerů, kontroly a notebooku použijte
+`run`; `--no-documents` vynechá provedení notebooku.
 Příkazy lze spouštět také přes
 `.venv/bin/python -m olist_project.cli`.
 
@@ -350,8 +356,9 @@ Z tabulky vyplývá:
 Confidence není přesnost predikčního modelu. Pravidla popisují souvislosti
 v minulých objednávkách, pro něž je doručení už známé; neprokazují příčinu
 nízkého skóre. Část recenzí vznikla před skutečným doručením. Výsledky
-zatím nebyly ověřeny na pozdější kontrolní kohortě a nelze je vydávat
-za potvrzenou stabilitu v čase.
+jsou samostatně vyhodnoceny také na pozdější kontrolní kohortě. Splnění
+původních prahů na kontrole uvádí `control.stable_thresholds`; výběr
+v průzkumných datech sám tuto vlastnost nezaručuje.
 
 Příkaz ukládá úplné výsledky:
 
@@ -428,7 +435,10 @@ Rio de Janeiro a všechny položky od prodejců ze stejného státu.
 Celá skupina má `Base = 692`. Dominantní pásmo je 0–7 dní a jeho podíl
 je oproti celkové referenci vyšší o **45,32 procentního bodu**.
 Jde o popis historické skupiny, nikoli záruku doručení konkrétní objednávky.
-Ověření této stejné podmínky na kontrolní kohortě zatím není implementováno.
+Na kontrolní kohortě má stejná podmínka 252 objednávek, z nichž 203
+(80,56 %) patří do původního pásma 0–7 dní. Celková kontrolní reference
+je 50,81 % a rozdíl činí 29,74 procentního bodu. Relativní podmínky zůstaly
+splněné, ale velikost 252 nesplňuje původní `Base >= 300`.
 
 Výsledky obsahují všechny nálezy, včetně případných `selected=false`:
 
@@ -444,6 +454,93 @@ Výsledky obsahují všechny nálezy, včetně případných `selected=false`:
 Nulový nález je dokončený běh s prázdným seznamem a záhlavím CSV.
 Při selhání kontroly zůstanou předchozí výsledky zachované; dostupný log
 selhání se uloží do `.cache/cf-failed.log`.
+
+## Společný běh a kontrolní kohorta
+
+```bash
+.venv/bin/olist-guha run
+.venv/bin/olist-guha run --no-documents
+.venv/bin/olist-guha run --config config/analysis.yaml --root /cesta/k/XDZDB
+```
+
+Předpokladem jsou ověřené zdrojové CSV a manifest z příkazu `download`.
+Běh provede import a agregace, odvození populací, časové rozdělení,
+kategorizaci, oba skutečné minery, kontrolní výpočty a diagnostiku výběru
+recenzí. Standardně také vytvoří a skutečně provede dosavadní průzkumný
+notebook. `--no-documents` nastaví `notebook_executed=false`; starší notebook
+se při této volbě neaktualizuje a nepatří k novému běhu. PDF zpráva dosud
+není implementována.
+
+Parametr `split_fraction` se použije už při přípravě dat. Časovou hranici
+určí kumulativní podíl `P_delivery` po celých dnech nákupu. Cenová pásma
+a hlavní kategorie se učí pouze z takto vymezené `P_delivery.discovery`.
+Před kontrolním výpočtem se uloží `frozen.json`: konfigurace obou úloh,
+všechny parametry kategorizace, časová hranice a kontrolní součty připravených
+dat i kódu. Jeho SHA-256 svazuje oba výsledky se stejnými parametry.
+Změna zmrazeného souboru během běhu kontrolu zastaví.
+
+Na `control` se vyhodnocují **pouze stejné nalezené podmínky**. Nové skupiny
+se nehledají a kategorie ani prahy se podle kontroly neupravují.
+U první úlohy se znovu spočítá čtyřpolní tabulka a reference nízkého skóre
+v celé kontrolní `P_review`. U druhé úlohy zůstává hodnoceným pásmem původní
+dominantní pásmo z `discovery`, i kdyby na kontrole převládalo jiné pásmo;
+reference se přepočítá v celé kontrolní `P_delivery`.
+
+Každý nález má objekt `control` s četnostmi, metrikami, jednotlivými
+`thresholds_passed` a příznakem `stable_thresholds`. Ten vyžaduje současné
+splnění všech původních prahů:
+
+- `4ftMiner`: společná četnost `Base`, confidence a `aad = lift−1`.
+- `CFMiner`: velikost celé skupiny `Base`, podíl původního pásma `RelMax`
+  a rozdíl proti referenci `min_difference`.
+
+U CF znamená samotné `control.selected` jen splnění rozdílu proti referenci.
+Pokud chybí celá kontrolní populace, výsledek má `status=unavailable`,
+vysvětlení a `stable_thresholds=null`, bez smyšlených metrik. Pokud kontrolní
+populace existuje, ale daná skupina je prázdná, četnost je skutečně nula
+a podíly podmíněné skupinou jsou `null`.
+
+Ve skutečné kontrolní `P_review` je **19 180 objednávek**, z toho 1 855
+s nízkým skóre (9,67 %). Všech **294** průzkumných pravidel zůstává uložených.
+Minimum Base splnilo 24 pravidel, confidence 225 a lift 290; celou sadu
+současně splnilo **19 pravidel**. Tyto počty popisují splnění kritérií,
+nikoli vyřazování objednávek nebo mazání pravidel.
+
+| Příklad | Průzkumná kohorta | Kontrolní kohorta | Všechny prahy na kontrole |
+|---|---|---|---|
+| Zpoždění 8+ dní → nízké skóre | 2 098 / 2 624 = 79,95 %, lift 5,88 | 107 / 157 = 68,15 %, lift 7,05 | ano |
+| Více prodejců → nízké skóre | 455 / 934 = 48,72 %, lift 3,58 | 140 / 327 = 42,81 %, lift 4,43 | ano |
+| RJ a položky ze stejného státu, doručení do 7 dní | 501 / 692 = 72,40 % | 203 / 252 = 80,56 % | ne; Base je pod 300 |
+
+Časové porovnání se týká nákupních kohort nad finálním zdrojovým exportem.
+Nesimuluje informace dostupné v okamžiku nákupu nebo k časové hranici.
+Splnění prahů není důkaz příčiny ani statistické významnosti po hledání
+mnoha překrývajících se pravidel. Menší kontrolní vzorek může nesplnit
+absolutní Base i při vysokém relativním podílu.
+
+Každý běh má vlastní UTC `run_id` a archiv `outputs/runs/<run_id>/`:
+
+- `metadata.json` zaznamenává stav `running`, `complete` nebo `failed`, fázi,
+  časy, skutečné verze, počty, konfiguraci, hashe zdrojů/kódu/výstupů a chybu.
+- `frozen.json`, `quality.json`, `categories.json` a `diagnostics.json`
+  uchovávají parametry a audit příslušného běhu.
+- `ft.json`, `cf.json`, jejich CSV a logy obsahují všechny nálezy včetně
+  kontroly; `cleverminer.log` spojuje skutečné výpisy obou minerů.
+- `analysis.yaml` a `source.json` uchovávají vstupní konfiguraci a původ dat.
+  Při provedení notebooku se archivuje také `analysis.ipynb`.
+
+Aktuální soubory v `outputs/` odpovídají stejnému `run_id`; tento identifikátor
+je také v řádcích výsledkových CSV a metadatech provedeného notebooku.
+Archivy jsou lokální generované výstupy ignorované v Gitu. Samostatné
+`prepare`, `mine-ft`, `mine-cf` a `notebook` slouží jednotlivým částem práce;
+společnou identitu všech výstupů obnovuje příkaz `run`.
+
+Celý výpočet vzniká v oddělené pracovní složce. Teprve po úspěšném ověření
+se zveřejní datové vrstvy a výsledky, metadata jako poslední. Při chybě
+publikace se původní soubory obnoví; pokud selže i obnovení, zpráva uvede
+cestu k zachované záloze. Neúspěšný běh má vlastní archiv s `failed`
+a nenahrazuje metadata posledního dokončeného běhu. Zámek v `.cache/run.lock`
+brání souběžným společným běhům v témže projektu.
 
 ## Ověření
 
@@ -467,6 +564,12 @@ Testovací tabulka pro `CFMiner` obsahuje skupinu 400 objednávek s histogramem
 Testy ověřují skutečný nález, rozdíl 30 procentních bodů, zachování nálezu
 při zpřísnění následného výběru, doplnění nulových pásem a přiřazení
 četností podle názvů místo předpokládaného pořadí indexů.
+
+Testy kontrolního období ověřují nové reference, stejné podmínky i pevné
+CF pásmo, úplnou sadu prahů a nedostupné či prázdné skupiny. Integrační
+test společného běhu používá relační zdroje s 1 100 objednávkami a oba
+skutečné minery. Ověřuje oddělení kohort, jednotnou identitu, zachování
+archivů, zmrazení parametrů, selhání publikace i odmítnutí neprovedeného notebooku.
 
 ## Soubory projektu
 

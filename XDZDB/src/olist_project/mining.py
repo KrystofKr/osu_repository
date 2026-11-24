@@ -28,11 +28,13 @@ CF_TARGET_ORDER = ("0-7", "8-14", "15-21", "22+")
 FT_CSV_COLUMNS = (
     "rule_id", "text", "condition", "conclusion", "a", "b", "c", "d", "base", "segment_n",
     "population_n", "confidence", "support", "reference", "lift", "aad",
+    "run_id", "control_status", "stable_thresholds", "control",
 )
 CF_CSV_COLUMNS = (
     "rule_id", "text", "condition", "base", "segment_n", "population_n", "support",
     "histogram", "shares", "reference_histogram", "reference_shares", "dominant_band",
     "dominant_share", "reference_share", "difference_pp", "selected",
+    "run_id", "control_status", "stable_thresholds", "control",
 )
 
 
@@ -72,8 +74,8 @@ def load_analysis_config(path: Path) -> dict:
     return config
 
 
-def _discovery_input(root: Path, config: dict, metadata: dict, *, population: str,
-                     attributes: list[str], target: str) -> pd.DataFrame:
+def read_population(root: Path, config: dict, metadata: dict, *, population: str,
+                    attributes: list[str], target: str) -> pd.DataFrame:
     if population == "P_review" and "P_review_after_delivery" not in metadata.get("population_sizes", {}):
         raise ValueError("Připravená data nerozlišují hlavní a doplňkovou populaci. Spusťte prepare.")
     if not isclose(config["split_fraction"], metadata["fraction_requested"], rel_tol=0, abs_tol=config["epsilon"]):
@@ -95,11 +97,17 @@ def _discovery_input(root: Path, config: dict, metadata: dict, *, population: st
     expected_discovery = purchase.dt.normalize().le(pd.Timestamp(metadata["cutoff"]))
     if purchase.isna().any() or not expected_discovery.eq(frame.cohort.eq("discovery")).all():
         raise ValueError("Časová kohorta CSV neodpovídá zmrazenému datu nákupu.")
-    selected = frame.loc[frame.cohort.eq("discovery")].copy()
     for column in [*attributes, target]:
-        if selected[column].isna().any() or not set(selected[column]).issubset(metadata["categories"][column]):
+        if frame[column].isna().any() or not set(frame[column]).issubset(metadata["categories"][column]):
             raise ValueError(f"Atribut {column} obsahuje neznámé nebo nedeklarované kategorie.")
-    return selected
+    return frame
+
+
+def _control_columns(rule: dict) -> dict:
+    control = rule.get("control")
+    return {"control_status": control["status"] if control else None,
+            "stable_thresholds": control["stable_thresholds"] if control else None,
+            "control": json.dumps(control, ensure_ascii=False, sort_keys=True) if control else None}
 
 
 def write_ft_csv(path: Path, rules: list[dict]) -> None:
@@ -109,6 +117,7 @@ def write_ft_csv(path: Path, rules: list[dict]) -> None:
         for rule in rules:
             row = {key: rule[key] for key in FT_CSV_COLUMNS if key in rule}
             row.update(dict(zip(("a", "b", "c", "d"), rule["fourfold"])))
+            row.update(_control_columns(rule))
             for key in ("condition", "conclusion"):
                 row[key] = json.dumps(rule[key], ensure_ascii=False, sort_keys=True)
             writer.writerow(row)
@@ -119,7 +128,8 @@ def write_cf_csv(path: Path, rules: list[dict]) -> None:
         writer = csv.DictWriter(stream, fieldnames=CF_CSV_COLUMNS, lineterminator="\n")
         writer.writeheader()
         for rule in rules:
-            row = {key: rule[key] for key in CF_CSV_COLUMNS}
+            row = {key: rule.get(key) for key in CF_CSV_COLUMNS}
+            row.update(_control_columns(rule))
             for key in ("condition", "histogram", "shares", "reference_histogram", "reference_shares"):
                 row[key] = json.dumps(rule[key], ensure_ascii=False, sort_keys=True)
             writer.writerow(row)
@@ -138,7 +148,8 @@ def _run_task(root: Path, config_path: Path | None, kind: str) -> dict:
     if not metadata_path.is_file() or not (root / f"data/processed/{population}.csv").is_file():
         raise ValueError("Chybějí připravené populace. Nejprve spusťte olist-guha prepare.")
     metadata = read_json(metadata_path)
-    frame = _discovery_input(root, config, metadata, population=population, attributes=task["attributes"], target=target)
+    population_frame = read_population(root, config, metadata, population=population, attributes=task["attributes"], target=target)
+    frame = population_frame.loc[population_frame.cohort.eq("discovery")].copy()
     started = datetime.now(UTC).isoformat()
     outputs = root / "outputs"
     outputs.mkdir(parents=True, exist_ok=True)

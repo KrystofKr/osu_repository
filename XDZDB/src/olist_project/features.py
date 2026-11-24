@@ -212,9 +212,9 @@ def transform_categories(orders: pd.DataFrame, fitted: dict) -> pd.DataFrame:
     return result
 
 
-def prepare_features(orders: pd.DataFrame) -> CategorizedData:
+def prepare_features(orders: pd.DataFrame, fraction: float = 0.8) -> CategorizedData:
     analytical, audit = select_populations(orders)
-    fitted = fit_categories(analytical)
+    fitted = fit_categories(analytical, fraction)
     categorized = transform_categories(analytical, fitted)
     populations = {
         name: categorized.loc[categorized[flag]].copy() for name, flag in POPULATION_FLAGS.items()

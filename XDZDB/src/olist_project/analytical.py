@@ -335,10 +335,10 @@ def build_analytical(data: ImportedData) -> AnalyticalData:
     return AnalyticalData(orders, audit)
 
 
-def prepare_dataset(root: Path) -> AnalyticalData:
+def prepare_dataset(root: Path, *, split_fraction: float = 0.8) -> AnalyticalData:
     data = load_dataset(root)
     result = build_analytical(data)
-    features = prepare_features(result.orders)
+    features = prepare_features(result.orders, split_fraction)
     result.orders = features.analytical
     result.audit.update(features.audit)
     result.audit["scope"] = "orders_categorized"

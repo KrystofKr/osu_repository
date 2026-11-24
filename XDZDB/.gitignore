@@ -25,3 +25,4 @@ __pycache__/
 /.notebook-runtime/
 .ipynb_checkpoints/
 /artifacts/commit-reviews/
+/outputs/runs/

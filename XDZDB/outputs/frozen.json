@@ -1,0 +1,299 @@
+{
+  "categories": {
+    "categories": {
+      "cross_state_band": [
+        "none",
+        "some",
+        "all",
+        "Missing"
+      ],
+      "customer_state": [
+        "AC",
+        "AL",
+        "AM",
+        "AP",
+        "BA",
+        "CE",
+        "DF",
+        "ES",
+        "GO",
+        "MA",
+        "MG",
+        "MS",
+        "MT",
+        "PA",
+        "PB",
+        "PE",
+        "PI",
+        "PR",
+        "RJ",
+        "RN",
+        "RO",
+        "RR",
+        "RS",
+        "SC",
+        "SE",
+        "SP",
+        "TO",
+        "Missing"
+      ],
+      "delay_band": [
+        "before",
+        "on_time",
+        "late_1_3",
+        "late_4_7",
+        "late_8_plus",
+        "Missing"
+      ],
+      "delivery_band": [
+        "0-7",
+        "8-14",
+        "15-21",
+        "22+"
+      ],
+      "freight_ratio_band": [
+        "0-10%",
+        "10-20%",
+        "20-30%",
+        "30%+",
+        "Missing"
+      ],
+      "goods_value_band": [
+        "price_1",
+        "price_2",
+        "price_3",
+        "price_4",
+        "Missing"
+      ],
+      "installments_band": [
+        "0-1",
+        "2-3",
+        "4-6",
+        "7+",
+        "Missing"
+      ],
+      "item_count_band": [
+        "1",
+        "2",
+        "3+",
+        "Missing"
+      ],
+      "low_rating": [
+        "ne",
+        "ano"
+      ],
+      "main_category_group": [
+        "cama_mesa_banho",
+        "beleza_saude",
+        "esporte_lazer",
+        "informatica_acessorios",
+        "moveis_decoracao",
+        "Other",
+        "Missing"
+      ],
+      "review_score": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "review_timing": [
+        "before_delivery",
+        "at_or_after_delivery",
+        "Missing"
+      ],
+      "seller_count_band": [
+        "1",
+        "2+",
+        "Missing"
+      ]
+    },
+    "control_unavailable_reasons": {},
+    "counts": {
+      "P_delivery": {
+        "control": 19264,
+        "discovery": 77206
+      },
+      "P_review": {
+        "control": 19180,
+        "discovery": 76644
+      },
+      "P_review_after_delivery": {
+        "control": 18812,
+        "discovery": 72359
+      }
+    },
+    "cutoff": "2018-05-26",
+    "fit_population": "P_delivery.discovery",
+    "fit_price_rows": 77206,
+    "fit_rows": 77206,
+    "fraction_requested": 0.8,
+    "intervals": {
+      "delay_band": {
+        "cuts": [
+          -1,
+          0,
+          3,
+          7
+        ]
+      },
+      "delivery_band": {
+        "cuts": [
+          7,
+          14,
+          21
+        ],
+        "minimum": 0
+      },
+      "freight_ratio_band": {
+        "cuts": [
+          0.1,
+          0.2,
+          0.3
+        ],
+        "minimum": 0
+      },
+      "installments_band": {
+        "cuts": [
+          1,
+          3,
+          6
+        ],
+        "minimum": 0
+      },
+      "item_count_band": {
+        "cuts": [
+          1,
+          2
+        ],
+        "minimum": 1
+      },
+      "seller_count_band": {
+        "cuts": [
+          1
+        ],
+        "minimum": 1
+      }
+    },
+    "population_definitions": {
+      "P_delivery": "Delivered orders with valid purchase/delivery times and nonnegative delivery interval",
+      "P_review": "P_delivery with valid selected score 1-5 and known nonnegative promise; answer timing is not a filter",
+      "P_review_after_delivery": "P_review with answer timestamp at or after delivery; supplementary comparison"
+    },
+    "population_sizes": {
+      "P_delivery": 96470,
+      "P_review": 95824,
+      "P_review_after_delivery": 91171
+    },
+    "price_cuts": [
+      45.9,
+      86.9,
+      149.9
+    ],
+    "price_quantiles": [
+      45.9,
+      86.9,
+      149.9
+    ],
+    "primary_populations": [
+      "P_delivery",
+      "P_review"
+    ],
+    "run_id": "20261123T162131072977Z-a850bda4",
+    "stability_available": true,
+    "stability_by_population": {
+      "P_delivery": true,
+      "P_review": true,
+      "P_review_after_delivery": true
+    },
+    "top_categories": [
+      "cama_mesa_banho",
+      "beleza_saude",
+      "esporte_lazer",
+      "informatica_acessorios",
+      "moveis_decoracao"
+    ]
+  },
+  "code_sha256": {
+    "pyproject.toml": "8ca735305a1f171f88c289604eaf57a0de43ef40808f40d5dfc4c4a1f38e4636",
+    "requirements.lock": "8985a30801d2bc9496cecabf672b980532700b60c13b7d7dc6dce4d72ac2ec6c",
+    "src/olist_project/__init__.py": "4bb5b043222dfeb97bdc945220168780ed70cdf1c7f050f127fcfe032a73ae2d",
+    "src/olist_project/analytical.py": "89c0b483202a936d1d68d0a7dce6b268f422f4653627949e561af1f05224feb9",
+    "src/olist_project/cli.py": "e7762a3b7d633e0c908a0434a8d9fdbfbcee513eaf6f1a68255017427f88cd08",
+    "src/olist_project/diagnostics.py": "f67cd3014f0c0f09f3447c9c2a24c121b1a2ec60186abd604314975a77003f51",
+    "src/olist_project/evaluate.py": "3a1cd0658f488f0ff394a0af1c207a91f28e05318621e9333908b1b9830f57c6",
+    "src/olist_project/explore.py": "a789ebe75a888563485fdf25657b3c1557b8cbe52f2f4ed97571c2518f3cdd6f",
+    "src/olist_project/features.py": "1c320c548f2b750dc3ae6d056b1e5d397b30fbb4f1cd575c441d8f61a974a3d9",
+    "src/olist_project/io.py": "e0317ed47d17d8ecab816a7e87bbfbe9dd9c9072fa06f71a08c686805857d509",
+    "src/olist_project/miners/__init__.py": "d15755af89db29f261c8c1b7a0a73b65cda211fe01e0b712a95f9efb1ff960fd",
+    "src/olist_project/miners/cleverminer_tasks.py": "5509fe8de6a9eb25171ee70d55e615c7b70fa22cce3bbfb168ff61c69ae57a3a",
+    "src/olist_project/miners/common.py": "8c3379d0d4dc6fcb24d5033c98f2b66622cc60ff21c8481ae2749f83c6550266",
+    "src/olist_project/mining.py": "ae21395ccbc11d60bd46889c776ed279bcea0c35890aaca56f5b2a65a1dc9740",
+    "src/olist_project/notebook.py": "8400ec3d20111617456ba25208e6db1dc96a13bc18cc70bdfc29201526a46375",
+    "src/olist_project/pipeline.py": "c9fc48e2224b1df5c8d2dec4b88d9439bfe6dae3d274fefc700bb36503208d8e",
+    "src/olist_project/prepare.py": "cfb47af205bc1b497299a1dc85c2000cd12e196d142901a0c4ba918f3dae984c",
+    "src/olist_project/source.py": "a847f92735fc8ffbca5667991c72115dc60477752d6ce20498cea1f50547ba66"
+  },
+  "config": {
+    "cf": {
+      "attributes": [
+        "customer_state",
+        "main_category_group",
+        "goods_value_band",
+        "item_count_band",
+        "seller_count_band",
+        "cross_state_band"
+      ],
+      "max_length": 2,
+      "min_difference": 0.15,
+      "population": "P_delivery",
+      "quantifiers": {
+        "Base": 300,
+        "RelMax": 0.7
+      },
+      "target": "delivery_band",
+      "target_order": [
+        "0-7",
+        "8-14",
+        "15-21",
+        "22+"
+      ]
+    },
+    "cohort": "discovery",
+    "contract": "Olist-main-review",
+    "epsilon": 1e-12,
+    "ft": {
+      "attributes": [
+        "delay_band",
+        "goods_value_band",
+        "freight_ratio_band",
+        "item_count_band",
+        "seller_count_band",
+        "main_category_group",
+        "cross_state_band"
+      ],
+      "max_length": 3,
+      "quantifiers": {
+        "Base": 100,
+        "aad": 0.5,
+        "conf": 0.25
+      },
+      "target": {
+        "name": "low_rating",
+        "value": "ano"
+      }
+    },
+    "population": "P_review",
+    "split_fraction": 0.8
+  },
+  "prepared_sha256": {
+    "data/olist.sqlite": "85aa170c7386ce4ab880c57140e10cc9dc06f08e2d3009af07f55eedacd63fec",
+    "data/processed/P_delivery.csv": "a893d7b7c3c94c2f5f7b29c93719950a3e660020bb6ce9231ad26d10f75effc2",
+    "data/processed/P_review.csv": "0b6ec311753d31c2746f730eb16928c4adbf722342ee83a739bf3347d67520b6",
+    "data/processed/P_review_after_delivery.csv": "153c62e98cd8d0b26be0ffcb1ef678e8850bc77fb7bbc2c99d7fd0105ac1c41e",
+    "data/processed/orders.csv": "586e447367c9d1b50096bac8255c4c7f8a5114161be93dc9948ce7dec84c0b23",
+    "data/processed/orders_categorized.csv": "12fa2914a91743bc76fc5baa57c905ab20541846fadb9cbe543fda717b085189"
+  },
+  "run_id": "20261123T162131072977Z-a850bda4"
+}

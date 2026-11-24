@@ -1,5 +1,6 @@
-"""Nezávislý přepočet četností a metrik nalezeného pravidla."""
+"""Nezávislé metriky nalezených podmínek a jejich vyhodnocení na kontrole."""
 
+from copy import deepcopy
 from math import isclose, isfinite
 
 import pandas as pd
@@ -44,7 +45,8 @@ def verify_fourfold(metrics: dict, library_fourfold: list, library_quantifiers: 
 
 
 def histogram_metrics(frame: pd.DataFrame, condition: dict[str, str], target: str,
-                      target_order: list[str], min_difference: float, epsilon: float) -> dict:
+                      target_order: list[str], min_difference: float, epsilon: float,
+                      *, fixed_band: str | None = None) -> dict:
     if frame[target].isna().any() or not set(frame[target]).issubset(target_order):
         raise ValueError("Histogram vyžaduje známé hodnoty z deklarovaných cílových pásem.")
     subset = frame.loc[condition_mask(frame, condition), target].value_counts()
@@ -56,10 +58,12 @@ def histogram_metrics(frame: pd.DataFrame, condition: dict[str, str], target: st
     reference_shares = {category: count / population_n if population_n else None
                         for category, count in reference_histogram.items()}
     # Při shodě maxim vyhrává první pásmo v předem deklarovaném pořadí.
-    dominant = max(target_order, key=histogram.get) if segment_n else None
+    if fixed_band is not None and fixed_band not in target_order:
+        raise ValueError("Pevné pásmo kontroly nepatří do deklarovaného cíle.")
+    dominant = fixed_band if fixed_band is not None else (max(target_order, key=histogram.get) if segment_n else None)
     dominant_share = shares[dominant] if dominant is not None else None
     reference_share = reference_shares[dominant] if dominant is not None else None
-    difference = dominant_share - reference_share if dominant is not None else None
+    difference = dominant_share - reference_share if dominant_share is not None and reference_share is not None else None
     return {
         "population_n": population_n, "segment_n": segment_n, "base": segment_n,
         "support": segment_n / population_n if population_n else None,
@@ -83,3 +87,47 @@ def verify_histogram(metrics: dict, library_histogram: dict, library_quantifiers
             raise ValueError(f"Metrika {key} histogramu nesouhlasí: CleverMiner {actual}, přepočet {value}.")
     if metrics["base"] < thresholds["Base"] or metrics["dominant_share"] + epsilon < thresholds["RelMax"]:
         raise ValueError("Nalezený histogram nesplňuje zadané prahy.")
+
+
+def evaluate_control(result: dict, frame: pd.DataFrame, task: dict, epsilon: float, *, kind: str) -> dict:
+    """Vyhodnotí jen již nalezené podmínky; kategorie ani hypotézy se zde neučí."""
+    if kind not in {"ft", "cf"}:
+        raise ValueError("Neznámý typ kontrolní úlohy.")
+    evaluated = deepcopy(result)
+    unavailable = {"status": "unavailable", "reason": "Kontrolní populace neobsahuje žádné objednávky.",
+                   "population_n": 0, "stable_thresholds": None, "thresholds_passed": None}
+    for rule in evaluated["rules"]:
+        condition = rule["condition"]
+        if not 1 <= len(condition) <= task["max_length"] or not set(condition).issubset(task["attributes"]):
+            raise ValueError("Kontrolní podmínka neodpovídá zmrazené úloze.")
+        if kind == "ft" and rule["conclusion"] != {task["target"]["name"]: task["target"]["value"]}:
+            raise ValueError("Kontrolní následek neodpovídá průzkumnému pravidlu.")
+        if kind == "cf" and rule["dominant_band"] not in task["target_order"]:
+            raise ValueError("Kontrolní pásmo neodpovídá průzkumnému nálezu.")
+        if frame.empty:
+            rule["control"] = dict(unavailable)
+            continue
+        if kind == "ft":
+            target = task["target"]
+            metrics = fourfold_metrics(frame, condition, target["name"], target["value"])
+            thresholds = task["quantifiers"]
+            checks = {"Base": metrics["base"] >= thresholds["Base"],
+                      "conf": metrics["confidence"] is not None and metrics["confidence"] + epsilon >= thresholds["conf"],
+                      "aad": metrics["aad"] is not None and metrics["aad"] + epsilon >= thresholds["aad"]}
+        else:
+            # Pásmo je hypotéza z discovery; nové maximum na kontrole se nevybírá.
+            metrics = histogram_metrics(frame, condition, task["target"], task["target_order"],
+                                        task["min_difference"], epsilon, fixed_band=rule["dominant_band"])
+            thresholds = task["quantifiers"]
+            checks = {"Base": metrics["base"] >= thresholds["Base"],
+                      "RelMax": metrics["dominant_share"] is not None and metrics["dominant_share"] + epsilon >= thresholds["RelMax"],
+                      "min_difference": metrics["selected"]}
+        rule["control"] = {"status": "available", "reason": None, **metrics,
+                           "thresholds_passed": checks, "stable_thresholds": all(checks.values())}
+    evaluated["control"] = {
+        "status": "available" if len(frame) else "unavailable",
+        "reason": None if len(frame) else unavailable["reason"], "population_n": len(frame),
+        "evaluated_rules": len(evaluated["rules"]) if len(frame) else 0,
+        "stable_rules": sum(rule["control"]["stable_thresholds"] for rule in evaluated["rules"]) if len(frame) else None,
+    }
+    return evaluated

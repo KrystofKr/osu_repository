@@ -1,7 +1,7 @@
 {
-  "categories_sha256": "a6fbf6315b5cbc5109ced044d2a38736bd56396d473e17663805a696bf18777b",
+  "categories_sha256": "9b3f70ba19f0af0cf80f1b322de3c8cda8bf6d4a175dbefb647482e1932ff89c",
   "cohort": "discovery",
-  "completed_utc": "2026-11-23T15:49:11.876893+00:00",
+  "completed_utc": "2026-11-23T16:22:10.182888+00:00",
   "config": {
     "cf": {
       "attributes": [
@@ -56,8 +56,16 @@
   },
   "config_sha256": "c15eb5a660f6b683416f32394c09b112668236437b36d1f0d0351d37899c083a",
   "contract": "Olist-main-review",
+  "control": {
+    "evaluated_rules": 1,
+    "population_n": 19264,
+    "reason": null,
+    "stable_rules": 0,
+    "status": "available"
+  },
   "cutoff": "2018-05-26",
   "epsilon": 1e-12,
+  "frozen_sha256": "45784b32ac89bddc51f0dbfdb4d0ce98e02ae22e569915f568608b89a1448e72",
   "input_sha256": "a893d7b7c3c94c2f5f7b29c93719950a3e660020bb6ce9231ad26d10f75effc2",
   "library_target_order": [
     "0-7",
@@ -145,6 +153,49 @@
         "cross_state_band": "none",
         "customer_state": "RJ"
       },
+      "control": {
+        "base": 252,
+        "difference_pp": 29.740563861203395,
+        "dominant_band": "0-7",
+        "dominant_share": 0.8055555555555556,
+        "histogram": {
+          "0-7": 203,
+          "15-21": 5,
+          "22+": 3,
+          "8-14": 41
+        },
+        "population_n": 19264,
+        "reason": null,
+        "reference_histogram": {
+          "0-7": 9789,
+          "15-21": 1568,
+          "22+": 617,
+          "8-14": 7290
+        },
+        "reference_share": 0.5081499169435216,
+        "reference_shares": {
+          "0-7": 0.5081499169435216,
+          "15-21": 0.08139534883720931,
+          "22+": 0.03202865448504984,
+          "8-14": 0.37842607973421927
+        },
+        "segment_n": 252,
+        "selected": true,
+        "shares": {
+          "0-7": 0.8055555555555556,
+          "15-21": 0.01984126984126984,
+          "22+": 0.011904761904761904,
+          "8-14": 0.1626984126984127
+        },
+        "stable_thresholds": false,
+        "status": "available",
+        "support": 0.01308139534883721,
+        "thresholds_passed": {
+          "Base": false,
+          "RelMax": true,
+          "min_difference": true
+        }
+      },
       "difference_pp": 45.3219328097385,
       "dominant_band": "0-7",
       "dominant_share": 0.7239884393063584,
@@ -193,6 +244,7 @@
         "8-14": 0.39749501334093207
       },
       "rule_id": 1,
+      "run_id": "20261123T162131072977Z-a850bda4",
       "segment_n": 692,
       "selected": true,
       "shares": {
@@ -205,9 +257,10 @@
       "text": "customer_state(RJ) & cross_state_band(none)"
     }
   ],
+  "run_id": "20261123T162131072977Z-a850bda4",
   "selected_count": 1,
   "source_manifest_sha256": "45d79bb977fbbd4d47e63dcb69853f017540f8c8761b0300a181fce7839dfa41",
-  "started_utc": "2026-11-23T15:49:11.359077+00:00",
+  "started_utc": "2026-11-23T16:22:09.954630+00:00",
   "status": "complete",
   "target_order": [
     "0-7",
