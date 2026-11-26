@@ -1,11 +1,13 @@
+from datetime import datetime, timedelta
 from pathlib import Path
+
 
 import pandas as pd
 import pytest
 
-from olist_project.io import sha256_file, write_json
-from olist_project.prepare import SCHEMAS
-from olist_project import source
+from olist.source import sha256_file, write_json
+from olist.prepare import SCHEMAS
+from olist import source
 
 
 @pytest.fixture
