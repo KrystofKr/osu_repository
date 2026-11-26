@@ -61,7 +61,7 @@ soubory. Sazbu PDF ani stahování dat není nutné studovat před čtením výs
 
 ## Výstupy
 
-- [Závěrečné PDF](report/Olist_GUHA_zprava.pdf): 14 stran A4 v osmi kapitolách podle zadání.
+- [Závěrečné PDF](report/Olist_GUHA_zprava.pdf): 15 stran A4 v osmi kapitolách podle zadání.
 - `data/olist.sqlite`: sedm původních tabulek, analytický a kategorizovaný pohled.
 - `data/orders.csv`: jediný kategorizovaný datový pohled, 99 441 objednávek a 33 datových atributů plus technické sloupce a pásma.
 - [ft.csv](outputs/ft.csv) a [cf.csv](outputs/cf.csv): přehledné výsledky obou úloh.

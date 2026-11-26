@@ -396,62 +396,105 @@ Dodatečný filtr porovnává podíl dominantního pásma s podílem stejného p
 
 ## 7. Interpretace výsledků
 
-### 7.1 Odpovědi na analytické otázky
+### 7.1 Co zjištění znamenají
 
-#### AO1: souvislosti nízkého hodnocení
+Výsledky ukazují, kterým objednávkám věnovat větší pozornost při řízení zákaznické zkušenosti a kde prověřit možnosti rychlého doručení. Nízkým hodnocením rozumíme 1–2 hvězdičky.
 
-Referenční podíl nízkých skóre v celém P_review je {{ ft.reference|percent }} z {{ ft.population_n|number }} objednávek. Nalezené podmínky vybírají skupiny s vyšším podílem a dostatečnou společnou četností.
+#### AO1: kde se soustřeďují nízká hodnocení
 
+Nízké hodnocení má {{ ft.reference|percent }} z {{ ft.population_n|number }} hodnocených doručených objednávek. V nalezených skupinách je tento podíl výrazně vyšší.
+
+<!-- widths:265,105,141 -->
+| Skupina objednávek | Objednávky | Podíl hodnocení 1–2 |
+| --- | --- | --- |
 {% for rule in presentation.ft %}
-- Skupina „{{ rule.condition|describe }}“: nízké skóre má {{ rule.base|number }} z {{ rule.segment_n|number }} objednávek ({{ rule.confidence|percent }}). Proti referenci jde o zvýšení o {{ (100 * (rule.confidence - rule.reference))|decimal }} procentního bodu. Lift je {{ rule.lift|decimal }}.
+| {{ rule.condition|describe }} | {{ rule.segment_n|number }} | {{ rule.confidence|percent }} |
 {% else %}
-Žádné pravidlo nesplnilo zadané prahy.
+| Žádná skupina nesplnila zadané prahy. | — | — |
 {% endfor %}
 
-Vysoký podíl uvnitř skupiny je třeba číst společně s její velikostí. Lift porovnává tento podíl s celou příslušnou populací, nevyjadřuje účinek zásahu do objednávky.
+{% if ft_example and ft.population_n and ft.positive_n %}
+Skupina „{{ ft_example.condition|describe }}“ představuje pouze {{ (ft_example.segment_n / ft.population_n)|percent }} hodnocených objednávek, ale připadá na ni {{ (ft_example.base / ft.positive_n)|percent }} všech nízkých hodnocení. Jde o konkrétní podklad pro cílené prověření problémových objednávek.
+{% endif %}
 
-#### AO2: skupiny s odlišným doručováním
+Pro firmu je hlavním tématem průběh doručování a komunikace při zpoždění. Vyšší podíl nízkých hodnocení u dvoupoložkových objednávek je navíc podnětem k prověření kompletace a předání položek. Příčinu problémů samotná analýza neurčuje.
 
+#### AO2: ve kterých skupinách převažuje rychlé doručení
+
+{% if cf_example %}
+Ve všech {{ cf.population_n|number }} doručených objednávkách připadá na pásmo {{ cf_example.dominant_band }} kalendářních dnů od nákupu {{ cf_example.reference_share|percent }}. Následující skupiny mají v tomto pásmu podstatně vyšší podíl.
+{% endif %}
+
+<!-- widths:245,80,186 -->
+| Skupina objednávek | Objednávky | Doručení v převažujícím pásmu |
+| --- | --- | --- |
 {% for rule in presentation.cf %}
-- Skupina „{{ rule.condition|describe }}“: z {{ rule.segment_n|number }} objednávek je {{ rule.histogram[rule.dominant_band]|number }} ({{ rule.dominant_share|percent }}) v pásmu {{ rule.dominant_band }} dnů. Referenční podíl je {{ rule.reference_share|percent }}, rozdíl {{ rule.difference_pp|decimal }} procentního bodu.
+{% if rule.condition == {'cross_state_band': 'none', 'customer_state': 'RJ'} %}
+| Zákazník ve státě Rio de Janeiro (RJ), všichni prodejci z téhož státu | {{ rule.segment_n|number }} | {{ rule.dominant_share|percent }} v pásmu {{ rule.dominant_band }} dnů |
+{% elif rule.condition == {'cross_state_band': 'none', 'seller_count_band': '2+'} %}
+| Alespoň dva prodejci, všichni ze stejného státu jako zákazník | {{ rule.segment_n|number }} | {{ rule.dominant_share|percent }} v pásmu {{ rule.dominant_band }} dnů |
 {% else %}
-Žádná CF skupina nesplnila zadaný výběr.
+| {{ rule.condition|describe }} | {{ rule.segment_n|number }} | {{ rule.dominant_share|percent }} v pásmu {{ rule.dominant_band }} dnů |
+{% endif %}
+{% else %}
+| Žádná CF skupina nesplnila zadaný výběr. | — | — |
 {% endfor %}
 
-Histogram popisuje rozdělení skutečné doby doručení ve vymezené skupině. Samotná vazba na stát zákazníka nebo prodejce neprokazuje příčinu rychlejšího doručení.
+Lokální nabídka je proto vhodným tématem pro bližší logistickou analýzu. Druhá skupina také ukazuje, že objednávka od více prodejců může mít vysoký podíl rychlého doručení. Výsledky samy neopravňují plošně zkrátit zákazníkům slíbený termín.
 
-### 7.2 Platnost a omezení závěrů
+<!-- page -->
 
-- AO1 popisuje doručené objednávky s platným vybraným skóre a potřebnými termíny. Chybějící recenze neznamená spokojenost.
-- Skutečné zpoždění není při nákupu známé. Odpověď před doručením vytváří zpětnou souvislost s pozdějším výsledkem.
-- Pravidla i CF skupiny se mohou překrývat. Jejich počet není počet nezávislých objevů. Prahy nejsou testem statistické významnosti po hledání mnoha podmínek.
-- Výsledky popisují celý dostupný export. Jejich platnost na nových objednávkách nebyla ověřena.
-- Vztah není důkaz příčiny. Výsledky nelze bez dalších dat přenést na zrušené objednávky, všechny zákazníky nebo současný trh. AO2 neudává přesnou záruku doručení.
+### 7.2 Jak výsledky využít v provozu
+
+Navržené kroky převádějí zjištěné souvislosti do témat pro provozní pilot. Jejich přínos zatím nebyl změřen.
+
+<!-- widths:110,245,156 -->
+| Priorita | Navržený krok a možný přínos | Co měřit |
+| --- | --- | --- |
+| 1. Zpožděné objednávky | Zavést prioritní prověření objednávek s překročeným slíbeným termínem a včasné informace zákazníkovi. Pilot má ověřit, zda tím lze omezit eskalace a zlepšit hodnocení. | Podíl hodnocení 1–2, počet dotazů a eskalací na 100 objednávek. |
+| 2. Dvě položky v objednávce | Prověřit kompletaci a předání položek. Cílem je zjistit, zda zde vznikají odstranitelné chyby nebo čekání. | Podíl nízkých hodnocení, reklamace a úplnost doručené objednávky. |
+| 3. Lokální prodejci | Prověřit dostupnost nabídky a skutečné doby doručení pro konkrétní regiony. To může podpořit přesnější plánování a komunikaci termínů. | Rozdělení doby doručení a dodržení slíbeného termínu. |
+
+### 7.3 Jak posoudit obchodní přínos
+
+Analýza dává firmě podklad pro výběr priorit. Sama neprokazuje úsporu nákladů, růst tržeb ani vyšší míru opakovaných nákupů. Tyto dopady by bylo nutné změřit po zavedení konkrétní změny.
+
+Pro finanční vyhodnocení by firma potřebovala také náklady na podporu, reklamace a kompenzace. Vhodným výstupem pilotu je porovnání dosaženého zlepšení zákaznické zkušenosti s náklady na nový postup.
+
+### 7.4 Co při rozhodování nepřehlédnout
+
+- Hodnotíme historické doručené objednávky. U hodnocení pracujeme jen s dostupným platným skóre. Chybějící recenze neznamená spokojenost.
+- Recenze může vzniknout už během čekání na zásilku. Skutečné konečné zpoždění není při nákupu známé.
+- Pozorovaný vztah neprokazuje příčinu. Skupiny se mohou lišit i dalšími vlastnostmi, které vysvětlují část výsledku.
+- Nalezené skupiny se mohou překrývat. Jejich počty ani případné přínosy se nesčítají. Zvolené prahy nejsou testem statistické významnosti.
+- Platnost výsledků na nových objednávkách nebyla ověřena. Doporučení je potřeba prověřit v současném provozu před širším nasazením.
 
 <!-- page -->
 
 ## 8. Závěr
 
-### 8.1 Dosažené výsledky
+### 8.1 Hlavní zjištění a přínos
 
-Vznikl postup od sedmi tabulek přes {{ quality.view.rows|number }} objednávek a 33 atributů k interaktivní analýze a dvěma typům dobývání. AO1 používá celé P_review, AO2 celé P_delivery. 4ft-Miner nalezl pravidel: {{ ft.rule_count|number }}. CF-Miner nalezl skupin: {{ cf.rule_count|number }}, dodatečný výběr splnilo: {{ cf.selected_count|number }}.
+Projekt poskytuje podklad pro rozhodnutí, kam zaměřit pozornost zákaznické podpory a logistiky. Zjištění přinášejí dvě praktická sdělení:
 
 {% if ft_example %}
-- AO1 — {{ ft_example.condition|describe }}: {{ ft_example.base|number }} nízkých skóre z {{ ft_example.segment_n|number }} objednávek, tedy {{ ft_example.confidence|percent }} proti {{ ft_example.reference|percent }} v celé populaci. Lift {{ ft_example.lift|decimal }}.
+- Zákaznická zkušenost: ve skupině „{{ ft_example.condition|describe }}“ získalo 1–2 hvězdičky {{ ft_example.confidence|percent }} z {{ ft_example.segment_n|number }} objednávek. V celém hodnoceném souboru je to {{ ft_example.reference|percent }}. Firma tak dostává konkrétní prioritu pro prověření problémů a komunikace se zákazníkem.
 {% else %}
-- AO1 — žádné pravidlo nesplnilo zadané prahy.
+- U zákaznického hodnocení žádné pravidlo nesplnilo zadané prahy. Podle této úlohy proto nelze určit skupinu pro cílený zásah.
 {% endif %}
 {% if cf_example %}
-- AO2 — {{ cf_example.condition|describe }}: v pásmu {{ cf_example.dominant_band }} je {{ cf_example.dominant_share|percent }} z {{ cf_example.segment_n|number }} objednávek, o {{ cf_example.difference_pp|decimal }} procentního bodu nad referencí.
+{% if cf_example.condition == {'cross_state_band': 'none', 'customer_state': 'RJ'} %}
+- Logistika: u zákazníků ve státě Rio de Janeiro s prodejci z téhož státu dorazilo {{ cf_example.dominant_share|percent }} z {{ cf_example.segment_n|number }} objednávek v pásmu {{ cf_example.dominant_band }} dnů. V celém souboru je to {{ cf_example.reference_share|percent }}. Firma tak získává podnět k prověření lokální nabídky a plánování doručení.
 {% else %}
-- AO2 — žádná CF skupina nesplnila zadaný výběr.
+- Logistika: ve skupině „{{ cf_example.condition|describe }}“ připadá {{ cf_example.dominant_share|percent }} z {{ cf_example.segment_n|number }} objednávek na pásmo {{ cf_example.dominant_band }} dnů, proti {{ cf_example.reference_share|percent }} ve všech doručených objednávkách. To je podnět k bližší logistické analýze.
+{% endif %}
+{% else %}
+- U doby doručení žádná CF skupina nesplnila zadaný výběr. Z této úlohy proto neplyne doporučení pro konkrétní logistickou skupinu.
 {% endif %}
 
-{% if ft_example or cf_example %}
-Zjištění jsou popisná. Je nutné sledovat velikost skupin, čas odpovědi a příslušné referenční podíly.
-{% else %}
-Žádný nález nesplnil zadaný výběr. Nulový nález neprokazuje neexistenci jiných vztahů.
-{% endif %}
+Doporučeným dalším krokem je omezený provozní pilot s předem stanoveným měřením hodnocení, kontaktů na podporu a nákladů. Očekávaný přínos je hypotéza k ověření, nikoli již dosažená úspora nebo doložený růst tržeb.
+
+Projekt zpracoval sedm tabulek do {{ quality.view.rows|number }} objednávek a 33 atributů, provedl přípravu dat, interaktivní analýzu a dvě úlohy CleverMineru. 4ft-Miner nalezl {{ ft.rule_count|number }} pravidel, CF-Miner {{ cf.rule_count|number }} skupin. Dodatečná kritéria splnilo {{ cf.selected_count|number }} CF skupin. Výsledky popisují dostupná historická data.
 
 ### 8.2 Opakování postupu a podklady
 
