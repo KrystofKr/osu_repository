@@ -403,7 +403,7 @@ def orders(analytical_tables):
     result["goods_value"] = pd.Series(range(10, 101, 10), dtype="Float64")
     result["goods_value_cents"] = (result["goods_value"] * 100).astype("Int64")
     result["main_category"] = pd.Series([
-        "alpha", "beta", "alpha", "beta", "gamma", "alpha", "beta", "gamma", "control_only", "control_only",
+        "alpha", "beta", "alpha", "beta", "gamma", "alpha", "beta", "gamma", "delta", "delta",
     ], dtype="string")
     return result
 
@@ -445,22 +445,20 @@ def test_review_accepts_equal_delivery_time_and_same_day_promise(orders):
     assert result.loc[0, "review_after_delivery_eligible"]
 
 
-def test_fit_uses_discovery_delivery_only(orders):
-    selected, model = fitted(orders)
-    assert model["cutoff"] == "2018-01-08"
-    assert model["price_cuts"] == [27.5, 45, 62.5]
-    assert model["top_categories"] == ["alpha", "beta", "gamma"]
-    assert model["fit_rows"] == 8
-    assert model["counts"]["P_delivery"] == {"discovery": 8, "control": 2}
-    selected.loc[8:, "goods_value"] = 1e12
-    selected.loc[8:, "main_category"] = "held_out"
-    selected.loc[8:, "customer_state"] = "RJ"
-    assert fit_categories(selected) == model
-    changed = transform_categories(selected, model)
-    assert changed.loc[8:, "goods_value_band"].tolist() == ["price_4", "price_4"]
-    assert changed.loc[8:, "main_category_group"].tolist() == ["Other", "Other"]
-    assert changed.loc[8, "customer_state"] == "RJ"
-    assert "RJ" in model["categories"]["customer_state"]
+def test_categories_use_all_delivery_orders(orders):
+    selected, parameters = fitted(orders)
+    assert parameters["price_cuts"] == [32.5, 55, 77.5]
+    assert parameters["top_categories"] == ["alpha", "beta", "delta", "gamma"]
+    assert parameters["fit_population"] == "P_delivery"
+    assert parameters["fit_rows"] == 10
+    assert parameters["population_sizes"]["P_delivery"] == 10
+    changed = selected.copy()
+    changed.loc[8:, "goods_value"] = 0
+    assert fit_categories(changed)["price_cuts"] != parameters["price_cuts"]
+    result = prepare_features(orders)
+    assert result.populations["P_delivery"].order_id.tolist() == orders.order_id.tolist()
+    assert "cohort" not in result.categorized
+    assert "time_split" not in result.audit
 
 
 def test_fit_does_not_use_non_delivery_orders(orders):
@@ -476,40 +474,14 @@ def test_fit_does_not_use_non_delivery_orders(orders):
     assert fit_categories(combined) == original
 
 
-def test_date_split_never_separates_purchases_from_same_day(orders):
-    orders["order_purchase_timestamp"] = pd.to_datetime(
-        ["2018-01-01 12:00:00"] * 6 + ["2018-01-02 23:59:59"] * 3 + ["2018-01-03 01:00:00"]
-    )
-    selected, model = fitted(orders)
-    transformed = transform_categories(selected, model)
-    assert model["cutoff"] == "2018-01-02"
-    assert model["counts"]["P_delivery"] == {"discovery": 9, "control": 1}
-    assert transformed.loc[6:8, "cohort"].tolist() == ["discovery"] * 3
-
-
-def test_both_populations_share_the_delivery_cutoff(orders):
+def test_population_sizes_include_all_dates_and_known_scores(orders):
     orders.loc[1:, "review_score"] = pd.NA
     result = prepare_features(orders)
-    assert result.categories["cutoff"] == "2018-01-08"
-    assert result.categories["counts"]["P_review"] == {"discovery": 1, "control": 0}
-    assert not result.categories["stability_available"]
-    assert not result.categories["stability_by_population"]["P_review"]
-    assert "P_review" in result.categories["control_unavailable_reasons"]
-
-
-def test_empty_control_is_reported_without_invented_metrics(orders):
-    orders["order_purchase_timestamp"] = pd.Timestamp("2018-01-01 12:00:00")
-    result = prepare_features(orders)
-    assert not result.categories["stability_available"]
-    assert result.categories["counts"]["P_delivery"] == {"discovery": 10, "control": 0}
-    assert result.categorized["cohort"].eq("discovery").all()
-
-
-@pytest.mark.parametrize("fraction", [0, -0.1, 1.1, float("nan")])
-def test_invalid_discovery_fraction_is_rejected(orders, fraction):
-    selected, _ = select_populations(orders)
-    with pytest.raises(ValueError, match="Podíl"):
-        fit_categories(selected, fraction)
+    assert result.categories["population_sizes"] == {
+        "P_delivery": 10, "P_review": 1, "P_review_after_delivery": 1,
+    }
+    assert len(result.categorized) == 10
+    assert result.populations["P_review"].order_id.tolist() == [orders.loc[0, "order_id"]]
 
 
 def test_fit_requires_delivery_population(orders):
@@ -520,7 +492,7 @@ def test_fit_requires_delivery_population(orders):
 
 
 def test_constant_prices_have_one_known_band(orders):
-    orders.loc[:7, "goods_value"] = 100
+    orders["goods_value"] = 100
     selected, model = fitted(orders)
     assert model["price_cuts"] == []
     assert model["categories"]["goods_value_band"] == ["price_1", "Missing"]
@@ -528,15 +500,15 @@ def test_constant_prices_have_one_known_band(orders):
 
 
 def test_duplicate_quantiles_are_removed(orders):
-    orders.loc[:7, "goods_value"] = [1, 1, 1, 1, 1, 1, 2, 2]
+    orders["goods_value"] = pd.Series([1, 1, 1, 1, 1, 1, 1, 2, 2, 2], dtype="Float64")
     selected, model = fitted(orders)
-    assert model["price_cuts"] == [1, 1.25]
+    assert model["price_cuts"] == [1, 1.75]
     assert len(set(model["price_cuts"])) == len(model["price_cuts"])
     assert transform_categories(selected, model)["goods_value_band"].notna().all()
 
 
-def test_all_missing_training_prices_are_explicit(orders):
-    orders.loc[:7, "goods_value"] = pd.NA
+def test_all_missing_prices_are_explicit(orders):
+    orders["goods_value"] = pd.Series(pd.NA, index=orders.index, dtype="Float64")
     selected, model = fitted(orders)
     assert model["fit_price_rows"] == 0 and model["price_cuts"] == []
     assert transform_categories(selected, model).loc[:7, "goods_value_band"].eq("Missing").all()
@@ -580,11 +552,10 @@ def test_missing_targets_are_not_imputed_as_satisfaction(orders):
     row = transform_categories(selected, model).iloc[0]
     assert pd.isna(row["review_score"]) and pd.isna(row["low_rating"])
     assert pd.isna(row["delivery_band"])
-    assert pd.isna(row["cohort"])
     assert row["goods_value_band"] == row["main_category_group"] == row["customer_state"] == "Missing"
 
 
-def test_transform_preserves_frozen_model_and_input(orders, tmp_path):
+def test_transform_preserves_parameters_and_input(orders, tmp_path):
     selected, model = fitted(orders)
     before, before_model = selected.copy(deep=True), deepcopy(model)
     write_json(tmp_path / "categories.json", model)
@@ -608,23 +579,10 @@ def test_numeric_category_names_survive_csv_roundtrip(orders, tmp_path):
 
 def test_price_cut_boundaries_are_right_closed(orders):
     selected, model = fitted(orders)
-    selected.loc[:5, "goods_value"] = [0, 27.5, np.nextafter(27.5, 100), 45, 62.5, np.nextafter(62.5, 100)]
+    selected.loc[:5, "goods_value"] = [0, 32.5, np.nextafter(32.5, 100), 55, 77.5, np.nextafter(77.5, 100)]
     assert transform_categories(selected, model).loc[:5, "goods_value_band"].tolist() == [
         "price_1", "price_1", "price_2", "price_2", "price_3", "price_4",
     ]
-
-
-def test_split_fraction_avoids_float_rounding_at_integer_count(orders):
-    expanded = pd.concat([orders] * 5, ignore_index=True)
-    expanded["order_id"] = pd.Series([f"o{i}" for i in range(50)], dtype="string")
-    expanded["order_purchase_timestamp"] = pd.date_range("2018-01-01", periods=50)
-    expanded["order_delivered_customer_date"] = expanded["order_purchase_timestamp"] + pd.Timedelta(5 * DAY_NS, unit="ns")
-    expanded["order_estimated_delivery_date"] = expanded["order_purchase_timestamp"] + pd.Timedelta(7 * DAY_NS, unit="ns")
-    expanded["review_answer_timestamp"] = expanded["order_purchase_timestamp"] + pd.Timedelta(6 * DAY_NS, unit="ns")
-    selected, _ = select_populations(expanded)
-    model = fit_categories(selected, fraction=0.14)
-    assert model["cutoff"] == "2018-01-07"
-    assert model["counts"]["P_delivery"]["discovery"] == 7
 
 
 @pytest.mark.parametrize("score", [9, 1.5])
@@ -668,21 +626,19 @@ def test_low_and_high_pre_delivery_scores_are_both_retained(orders):
     assert result.categorized.loc[:1, "low_rating"].tolist() == ["ano", "ne"]
 
 
-def test_supplementary_empty_control_does_not_disable_main_control(orders):
+def test_supplementary_review_filter_keeps_main_population(orders):
     orders.loc[8:, "review_answer_timestamp"] = orders.loc[8:, "order_delivered_customer_date"] - pd.Timedelta(10**9, unit="ns")
     result = prepare_features(orders)
-    assert result.categories["counts"]["P_review"] == {"discovery": 8, "control": 2}
-    assert result.categories["counts"]["P_review_after_delivery"] == {"discovery": 8, "control": 0}
-    assert result.categories["stability_available"]
-    assert not result.categories["stability_by_population"]["P_review_after_delivery"]
-    assert "P_review_after_delivery" in result.categories["control_unavailable_reasons"]
+    assert result.categories["population_sizes"]["P_review"] == 10
+    assert result.categories["population_sizes"]["P_review_after_delivery"] == 8
+    assert len(result.populations["P_review"]) == 10
 
 
 def test_changing_review_timing_preserves_delivery_fitted_parameters(orders):
     original = prepare_features(orders)
     orders["review_answer_timestamp"] = orders["order_delivered_customer_date"] - pd.Timedelta(10**9, unit="ns")
     changed = prepare_features(orders)
-    for key in ("cutoff", "fraction_requested", "price_cuts", "price_quantiles", "top_categories", "intervals", "fit_rows"):
+    for key in ("price_cuts", "price_quantiles", "top_categories", "intervals", "fit_rows"):
         assert changed.categories[key] == original.categories[key]
     assert changed.analytical["review_eligible"].all()
     assert not changed.analytical["review_after_delivery_eligible"].any()

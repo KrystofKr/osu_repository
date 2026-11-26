@@ -56,6 +56,7 @@ def describe(condition):
         ('delay_band', 'late_8_plus'): 'zpoždění alespoň 8 dní',
         ('delay_band', 'late_4_7'): 'zpoždění 4–7 dní',
         ('item_count_band', '2'): 'dvě položky',
+        ('seller_count_band', '2+'): 'alespoň dva různí prodejci',
         ('cross_state_band', 'none'): 'všechny položky od prodejců ze stejného státu jako zákazník',
     }
     descriptions = []
@@ -79,15 +80,8 @@ def report_context(results):
     context['duplicate_count'] = sum(
         source['exact_duplicates'] for source in results['quality']['sources'].values()
     )
-    rows = results['diagnostics']['selection']['periods']['all']['rows']
+    rows = results['diagnostics']['selection']['rows']
     context['late'] = next(row for row in rows if row['delay_band'] == 'late_8_plus')
-    context['cf_failed_thresholds'] = []
-    example = context['cf_example']
-    if example and example['control']['status'] == 'available':
-        context['cf_failed_thresholds'] = [
-            name for name, passed in example['control']['thresholds_passed'].items()
-            if not passed
-        ]
     packages = ('cleverminer', 'pandas', 'numpy', 'reportlab', 'pypdf')
     context['versions'] = ', '.join(name + ' ' + version(name) for name in packages)
     context['cleverminer_version'] = version('cleverminer')
@@ -288,24 +282,20 @@ def write_report(root: Path, results: dict, *, markdown=False) -> int:
     return len(reader.pages)
 
 
-def _rule_table(rules, columns, control_columns):
+def _rule_table(rules, columns):
     records = []
     for rule in rules:
         record = {'condition': condition_text(rule['condition'])}
         for column in columns:
             record[column] = rule[column]
-        for output, column in control_columns.items():
-            record[output] = rule['control'].get(column)
         records.append(record)
-    return pd.DataFrame(records, columns=['condition', *columns, *control_columns])
+    return pd.DataFrame(records, columns=['condition', *columns])
 
 
 def save_outputs(root, raw, features, *, quality, config, ft, cf, diagnostics, presentation, run_id):
     """Uloží připravená data, obě úlohy a zprávu ze stejných vypočtených výsledků."""
     orders = features.categorized
-    reviews = features.populations['P_review']
-    discovery_review = orders.review_eligible & orders.cohort.eq('discovery')
-    sample = features.analytical.loc[discovery_review, list(SAMPLE_COLUMNS)].head(1)
+    sample = features.analytical.loc[orders.review_eligible, list(SAMPLE_COLUMNS)].head(1)
     results = {
         'status': 'complete', 'run_id': run_id, 'config': config,
         'source': raw.audit['source_metadata'], 'quality': quality,
@@ -317,13 +307,6 @@ def save_outputs(root, raw, features, *, quality, config, ft, cf, diagnostics, p
                 orders.order_purchase_timestamp.min(), orders.order_purchase_timestamp.max(),
             )
         ],
-        'review_profiles': {
-            cohort: {
-                'n': int(reviews.cohort.eq(cohort).sum()),
-                'low_n': int((reviews.cohort.eq(cohort) & reviews.low_rating.eq('ano')).sum()),
-            }
-            for cohort in ('discovery', 'control')
-        },
     }
     write_raw_database(
         raw, root / 'data/olist.sqlite', analytical=features.analytical, categorized=orders,
@@ -333,14 +316,10 @@ def save_outputs(root, raw, features, *, quality, config, ft, cf, diagnostics, p
         date_format='%Y-%m-%d %H:%M:%S', float_format='%.17g',
     )
     save_figures(root, presentation)
-    ft_table = _rule_table(
-        ft['rules'], ['base', 'segment_n', 'confidence', 'lift'],
-        {'control_n': 'segment_n', 'control_confidence': 'confidence', 'control_pass': 'stable_thresholds'},
-    )
+    ft_table = _rule_table(ft['rules'], ['base', 'segment_n', 'confidence', 'lift'])
     cf_table = _rule_table(
         cf['rules'],
         ['segment_n', 'dominant_band', 'dominant_share', 'reference_share', 'difference_pp', 'selected'],
-        {'control_n': 'segment_n', 'control_share': 'dominant_share', 'control_pass': 'stable_thresholds'},
     )
     outputs = root / 'outputs'
     outputs.mkdir(exist_ok=True)

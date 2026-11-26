@@ -13,7 +13,7 @@ Ze sedmi propojených tabulek vznikl pohled s {{ quality.view.rows|number }} uni
 | --- | --- | --- |
 | Data Preprocessing | Kontrola vstupů, čištění, agregace a vymezení populací. | SQLite a jeden objednávkový CSV pohled. |
 | Interactive Analysis | Notebook s filtrem státu, grafy a kontrolou výběru recenzí. | Průzkum rozdělení a příprava kategorií. |
-| Data Mining tasks | 4ft-Miner: asociační pravidla. CF-Miner: histogramové skupiny. | Úplné nálezy, metriky a časová kontrola. |
+| Data Mining tasks | 4ft-Miner: asociační pravidla. CF-Miner: histogramové skupiny. | Úplné nálezy a jejich interpretace. |
 
 ### Orientace ve zprávě
 
@@ -23,9 +23,9 @@ Ze sedmi propojených tabulek vznikl pohled s {{ quality.view.rows|number }} uni
 | 1–2. Úvod a doména | Motivace, hranice řešení a dvě přesné analytické otázky. |
 | 3. Databáze | ER diagram, sedm tabulek, šest vazeb a všech 45 zdrojových polí. |
 | 4. Příprava dat | Čištění, bezpečné propojení, výběr recenzí a analytické populace. |
-| 5. Analýza a příprava atributů | 33 atributů, kategorizace, časové dělení a interaktivní průzkum. |
+| 5. Analýza a příprava atributů | 33 atributů, kategorizace a interaktivní průzkum. |
 | 6. Analytické úlohy | Příprava a řešení úloh 4ft-Miner a CF-Miner. |
-| 7–8. Interpretace a závěr | Časová kontrola, omezení, odpovědi na otázky a reprodukce. |
+| 7–8. Interpretace a závěr | Odpovědi na otázky, omezení a reprodukce. |
 
 Dokument popisuje vztahy pozorované v dokončeném exportu. Výsledky slouží k pochopení souvislostí mezi objednávkami, hodnocením a logistikou. Nepředstavují predikční model ani důkaz příčiny.
 
@@ -47,7 +47,7 @@ Datový základ: {{ source.get('dataset', 'Olist') }}. Období nákupů v pohled
 | Položka | Vymezení AO1 |
 | --- | --- |
 | Typ úlohy | 4ft-Miner, v API proc='4ftMiner'. |
-| Populace a cíl | P_review.discovery. Pevný následek low_rating=ano, tedy skóre 1–2. |
+| Populace a cíl | P_review. Pevný následek low_rating=ano, tedy skóre 1–2. |
 | Minimální společná četnost | Base ≥ {{ config.ft.quantifiers.Base }} objednávek splňujících podmínku i nízké skóre. |
 | Minimální podíl a síla vztahu | Confidence ≥ {{ config.ft.quantifiers.conf|percent }}, lift ≥ {{ (1 + config.ft.quantifiers.aad)|decimal }}. |
 | Smysl výsledku | Popsat skupiny s vyšším podílem nízkých skóre oproti celé způsobilé populaci. |
@@ -60,12 +60,12 @@ Datový základ: {{ source.get('dataset', 'Olist') }}. Období nákupů v pohled
 | Položka | Vymezení AO2 |
 | --- | --- |
 | Typ úlohy | CF-Miner, v API proc='CFMiner'. |
-| Populace a cíl | P_delivery.discovery. Histogram cíle delivery_band. |
+| Populace a cíl | P_delivery. Histogram cíle delivery_band. |
 | Rozsah podmínky a četnost | Konjunkce 1–{{ config.cf.max_length }} vlastností. Base ≥ {{ config.cf.quantifiers.Base }} objednávek v celé skupině. |
 | Koncentrace a rozdíl | RelMax ≥ {{ config.cf.quantifiers.RelMax|percent }}. Převaha stejného pásma nad referencí ≥ {{ (100 * config.cf.min_difference)|decimal }} procentních bodů. |
 | Smysl výsledku | Najít dostatečně velké skupiny s odlišným rozdělením doby doručení. |
 
-Prahy a populace jsou před kontrolním vyhodnocením pevně dané. Na pozdějších objednávkách ověřujeme stejné podmínky. Podle jejich výsledků nehledáme nové skupiny ani neupravujeme zadání úloh.
+Obě úlohy používají všechny objednávky své způsobilé populace v celém dostupném období. Jejich cílem je popis vztahů v historickém exportu.
 
 <!-- page -->
 
@@ -186,11 +186,11 @@ Převod přes Decimal uchovává celé centavos, 100 centavos = 1 BRL. Rozdíly 
 
 Z odpovědí se známým časem se vybere poslední recenze. Shodu rozhoduje review_id a kanonický JSON původních polí. Teprve pak se ověří skóre 1–5. Nevyhovující poslední recenze se nenahrazuje starší.
 
-<!-- widths:220,97,97,97 -->
-| Populace | Celkem | Discovery | Control |
-| --- | --- | --- | --- |
-{% for name, counts in categories.counts.items() %}
-| {{ name }} | {{ (counts.discovery + counts.control)|number }} | {{ counts.discovery|number }} | {{ counts.control|number }} |
+<!-- widths:330,181 -->
+| Populace | Objednávky |
+| --- | --- |
+{% for name, count in categories.population_sizes.items() %}
+| {{ name }} | {{ count|number }} |
 {% endfor %}
 
 P_delivery zahrnuje delivered, známý nákup a doručení a nezáporný interval. P_review přidává platné vybrané skóre a známý nezáporný slib. P_review_after_delivery je pouze doplňkový výběr odpovědí při doručení nebo později podle přesných časů. Hlavní analýza obsahuje i dřívější recenze.
@@ -252,7 +252,7 @@ Kalendářní dny jsou rozdílem dat po normalizaci na půlnoc. Atribut approval
 
 #### Ukázka skutečné objednávky
 
-Řádek pochází z P_review.discovery. Hodnota goods_value_cents je přesný technický součet v centavos. Podle order_id lze dohledat zdrojové položky, platby a recenze.
+Řádek pochází z P_review. Hodnota goods_value_cents je přesný technický součet v centavos. Podle order_id lze dohledat zdrojové položky, platby a recenze.
 
 <!-- widths:180,331 -->
 | Pole | Hodnota |
@@ -263,15 +263,15 @@ Kalendářní dny jsou rozdílem dat po normalizaci na půlnoc. Atribut approval
 
 <!-- page -->
 
-### 5.3 Časové dělení a kategorizace
+### 5.3 Kategorizace atributů
 
-#### Oddělení hledání vztahů a kontroly
+#### Společná příprava dat
 
-Hranice nákupů {{ categories.cutoff }} je první celý den zahrnující alespoň {{ categories.fraction_requested|percent }} P_delivery. Nákupy do tohoto dne včetně tvoří discovery, pozdější tvoří control. Nákupy téhož dne se nerozdělují. Hranice je společná pro všechny populace.
+Kategorie vznikají z celé populace P_delivery, která má {{ categories.fit_rows|number }} objednávek. Stejné hranice a popisky používají průzkumné grafy i obě analytické úlohy.
 
 #### Převod atributů pro CleverMiner
 
-Cenové kvartily a pět nejčetnějších známých kategorií se určí jen z P_delivery.discovery a potom zmrazí. Kontrolní data hranice neovlivní. Cenové řezy v BRL jsou {{ categories.price_cuts|map('decimal')|join(', ') or 'žádné' }}. Intervaly zahrnují pravou hranici. Missing značí neznámou vysvětlující hodnotu. Chybějící cíl se nedoplňuje jako spokojenost.
+Cenové kvartily a pět nejčetnějších známých kategorií se určí z celé P_delivery. Cenové řezy v BRL jsou {{ categories.price_cuts|map('decimal')|join(', ') or 'žádné' }}. Intervaly zahrnují pravou hranici. Missing značí neznámou vysvětlující hodnotu. Chybějící cíl se nedoplňuje jako spokojenost.
 
 <!-- widths:145,366 -->
 | Atribut | Kategorie |
@@ -281,9 +281,9 @@ Cenové kvartily a pět nejčetnějších známých kategorií se určí jen z P
 {% endfor %}
 
 <!-- image-height:165 -->
-![Obr. 2: Rozdělení skóre a doby doručení v discovery. Každý graf uvádí vlastní populaci a počet.](../figures/overview.png)
+![Obr. 2: Rozdělení skóre a doby doručení v celých způsobilých populacích. Každý graf uvádí vlastní populaci a počet.](../figures/overview.png)
 
-Číselné hodnoty se převádějí na pásma vhodná pro hledání kategoriálních podmínek. Hranice pásem doby doručení a zpoždění jsou předem stanovené, cenová pásma vycházejí z průzkumných kvartilů.
+Číselné hodnoty se převádějí na pásma vhodná pro hledání kategoriálních podmínek. Hranice pásem doby doručení a zpoždění jsou předem stanovené, cenová pásma vycházejí z kvartilů známých cen v P_delivery.
 
 <!-- page -->
 
@@ -293,14 +293,14 @@ Fáze zadání: Interactive Analysis
 
 #### Průzkum v notebooku
 
-Notebook analysis.ipynb zobrazuje skóre, doručování, ceny, dopravné a státy zákazníků. Změna selected_state, například na SP, přepočítá průzkum v discovery. Prázdný filtr má nedostupné podíly. Globální příklady minerů a diagnostika všech období zůstávají stejné.
+Notebook analysis.ipynb zobrazuje skóre, doručování, ceny, dopravné a státy zákazníků. Změna selected_state, například na SP, přepočítá zobrazený průzkum. Prázdný filtr má nedostupné podíly. Obě úlohy nadále používají celé své způsobilé populace.
 
 <!-- image-height:175 -->
-![Obr. 3: Podíl nízkých skóre podle zpoždění. Graf používá jen discovery a uvádí četnosti.](../figures/delay_rating.png)
+![Obr. 3: Podíl nízkých skóre podle zpoždění. Graf používá celé P_review a uvádí četnosti.](../figures/delay_rating.png)
 
 #### Vliv výběru recenzí na závěry
 
-Diagnostika níže zahrnuje celé období a pouze zpoždění 8+ dní. Filtr odpovědí až po doručení mění složení skupiny, původní známky se nemění. Na rozdíl od grafu nejde jen o discovery.
+Diagnostika níže zahrnuje celé období a pouze zpoždění 8+ dní. Filtr odpovědí až po doručení mění složení skupiny, původní známky se nemění.
 
 <!-- widths:220,97,97,97 -->
 | Skupina při zpoždění 8+ dní | Objednávky | Nízká skóre | Podíl |
@@ -323,7 +323,7 @@ Fáze zadání: Data Mining tasks
 
 ### Příprava úlohy
 
-Vstupem je P_review.discovery. Podmínka spojuje 1–{{ config.ft.max_length }} jednotlivé kategorie různých atributů a následek je pevně low_rating=ano. Vysvětlující atributy: {{ config.ft.attributes|join(', ') }}.
+Vstupem je P_review. Podmínka spojuje 1–{{ config.ft.max_length }} jednotlivé kategorie různých atributů a následek je pevně low_rating=ano. Vysvětlující atributy: {{ config.ft.attributes|join(', ') }}.
 
 Prahy: Base ≥ {{ config.ft.quantifiers.Base }}, confidence ≥ {{ config.ft.quantifiers.conf|percent }}, lift ≥ {{ (1 + config.ft.quantifiers.aad)|decimal }} (aad ≥ {{ config.ft.quantifiers.aad|decimal }}).
 
@@ -338,7 +338,7 @@ Python API CleverMineru {{ cleverminer_version }} s proc='4ftMiner' nalezlo prav
 | {{ rule.condition|condition }} | {{ rule.base|number }} | {{ rule.segment_n|number }} | {{ rule.confidence|percent }} | {{ rule.lift|decimal }} |
 {% endfor %}
 
-Příklady vybírá pouze discovery: kratší podmínka, vyšší Base a lift. Jaccardova shoda nad 0,95 omezuje téměř totožné skupiny.
+Příklady upřednostňují kratší podmínku, vyšší Base a lift. Jaccardova shoda nad 0,95 omezuje téměř totožné skupiny.
 
 ### Čtení jednoho pravidla
 
@@ -353,7 +353,7 @@ Podmínka A znamená: {{ ft_example.condition|describe }}. Následek S: skóre 1
 
 Ve skupině je {{ ft_example.base|number }} nízkých skóre z {{ ft_example.segment_n|number }} objednávek ({{ ft_example.confidence|percent }}), proti {{ ft_example.reference|percent }} v celé populaci. Lift {{ ft_example.lift|decimal }} udává poměr těchto podílů.
 {% else %}
-Žádné pravidlo nesplnilo průzkumné prahy.
+Žádné pravidlo nesplnilo zadané prahy.
 {% endif %}
 
 Význam metrik: Base = a, confidence = a/(a+b), support = a/N, reference = (a+c)/N, lift = confidence/reference, aad = lift−1. Písmena a, b, c, d odpovídají buňkám tabulky po řádcích. Pravidla se překrývají, jejich četnosti se nesčítají.
@@ -364,7 +364,7 @@ Význam metrik: Base = a, confidence = a/(a+b), support = a/N, reference = (a+c)
 
 #### Příprava úlohy
 
-Vstupem je P_delivery.discovery včetně objednávek bez recenze. Podmínka kombinuje 1–{{ config.cf.max_length }} kategorie. Vysvětlující atributy: {{ config.cf.attributes|join(', ') }}.
+Vstupem je P_delivery včetně objednávek bez recenze. Podmínka kombinuje 1–{{ config.cf.max_length }} kategorie. Vysvětlující atributy: {{ config.cf.attributes|join(', ') }}.
 
 Cílem je delivery_band s pořadím {{ config.cf.target_order|join(', ') }} kalendářních dnů. Base ≥ {{ config.cf.quantifiers.Base }} zde označuje celou skupinu. RelMax ≥ {{ config.cf.quantifiers.RelMax|percent }} požaduje koncentraci v jednom pásmu. Následný rozdíl proti referenci musí být alespoň {{ (100 * config.cf.min_difference)|decimal }} procentních bodů.
 
@@ -373,7 +373,7 @@ Cílem je delivery_band s pořadím {{ config.cf.target_order|join(', ') }} kale
 Python API s proc='CFMiner' nalezlo skupin: {{ cf.rule_count|number }}. Dodatečný rozdíl splnilo skupin: {{ cf.selected_count|number }}. Četnosti se párují s názvy kategorií z API a nezávisle přepočítávají. Výstupy outputs/results.json a cf.csv obsahují i případné skupiny selected=false.
 
 <!-- image-height:185 -->
-![Obr. 4: Histogram vybrané CF skupiny proti P_delivery.discovery.](../figures/cf_histogram.png)
+![Obr. 4: Histogramy vybraných CF skupin proti P_delivery.](../figures/cf_histogram.png)
 
 {% if cf_example %}
 Podmínka skupiny: {{ cf_example.condition|condition }}. Věcně jde o: {{ cf_example.condition|describe }}.
@@ -387,7 +387,7 @@ Podmínka skupiny: {{ cf_example.condition|condition }}. Věcně jde o: {{ cf_ex
 
 Z {{ cf_example.segment_n|number }} objednávek spadá {{ cf_example.dominant_share|percent }} do pásma {{ cf_example.dominant_band }}. Reference je {{ cf_example.reference_share|percent }}, rozdíl {{ cf_example.difference_pp|decimal }} procentního bodu.
 {% else %}
-Žádná CF skupina nesplnila průzkumný výběr.
+Žádná CF skupina nesplnila zadaný výběr.
 {% endif %}
 
 Dodatečný filtr porovnává podíl dominantního pásma s podílem stejného pásma v celé referenční populaci. Hledání skupin provádí CleverMiner. Široké pásmo doby doručení nepředpovídá přesný termín jednotlivé objednávky.
@@ -396,43 +396,36 @@ Dodatečný filtr porovnává podíl dominantního pásma s podílem stejného p
 
 ## 7. Interpretace výsledků
 
-### 7.1 Porovnání s pozdějším obdobím
+### 7.1 Odpovědi na analytické otázky
 
-Na control se vyhodnocují stejné průzkumné podmínky bez nového hledání. Kategorie a prahy zůstávají zmrazené. U CF je testovaným pásmem původní discovery maximum. Reference se přepočte pro celé příslušné kontrolní období.
+#### AO1: souvislosti nízkého hodnocení
 
-<!-- widths:170,113,114,114 -->
-| P_review | Objednávky | Nízká skóre | Podíl |
-| --- | --- | --- | --- |
-{% for cohort in ('discovery', 'control') %}
-{% set profile = review_profiles[cohort] %}
-| {{ cohort }} | {{ profile.n|number }} | {{ profile.low_n|number }} | {{ (profile.low_n / profile.n if profile.n else none)|percent }} |
-{% endfor %}
+Referenční podíl nízkých skóre v celém P_review je {{ ft.reference|percent }} z {{ ft.population_n|number }} objednávek. Nalezené podmínky vybírají skupiny s vyšším podílem a dostatečnou společnou četností.
 
-Všechna původní kritéria splnilo na kontrole {{ ft.control.stable_rules|number }} z {{ ft.rule_count|number }} FT pravidel a {{ cf.control.stable_rules|number }} z {{ cf.rule_count|number }} CF skupin. Jde o splnění prahů, nikoli vyřazování objednávek.
-
-<!-- widths:190,105,105,111 -->
-| FT podmínka | Conf. discovery | Conf. control | Všechny prahy control |
-| --- | --- | --- | --- |
 {% for rule in presentation.ft %}
-| {{ rule.condition|condition }} | {{ rule.confidence|percent }} | {{ rule.control.get('confidence')|percent }} | {{ rule.control.stable_thresholds|yes_no }} |
+- Skupina „{{ rule.condition|describe }}“: nízké skóre má {{ rule.base|number }} z {{ rule.segment_n|number }} objednávek ({{ rule.confidence|percent }}). Proti referenci jde o zvýšení o {{ (100 * (rule.confidence - rule.reference))|decimal }} procentního bodu. Lift je {{ rule.lift|decimal }}.
+{% else %}
+Žádné pravidlo nesplnilo zadané prahy.
 {% endfor %}
 
-{% if cf_example %}
-{% if cf_example.control.status == 'available' %}
-Stejná CF skupina má na kontrole {{ cf_example.control.segment_n|number }} případů. Původní pásmo {{ cf_example.control.dominant_band }} tvoří {{ cf_example.control.dominant_share|percent }}, reference je {{ cf_example.control.reference_share|percent }}, rozdíl {{ cf_example.control.difference_pp|decimal }} procentního bodu. Nesplněné prahy: {{ cf_failed_thresholds|join(', ') or 'žádné' }}.
-{% else %}
-{{ cf_example.control.reason }}
-{% endif %}
-{% endif %}
+Vysoký podíl uvnitř skupiny je třeba číst společně s její velikostí. Lift porovnává tento podíl s celou příslušnou populací, nevyjadřuje účinek zásahu do objednávky.
 
-> Absolutní Base se na menším kontrolním vzorku splňuje obtížněji. Vysoký relativní podíl sám neznamená splnění všech kritérií. Nedostupná kontrola se neinterpretuje jako nulový výskyt.
+#### AO2: skupiny s odlišným doručováním
+
+{% for rule in presentation.cf %}
+- Skupina „{{ rule.condition|describe }}“: z {{ rule.segment_n|number }} objednávek je {{ rule.histogram[rule.dominant_band]|number }} ({{ rule.dominant_share|percent }}) v pásmu {{ rule.dominant_band }} dnů. Referenční podíl je {{ rule.reference_share|percent }}, rozdíl {{ rule.difference_pp|decimal }} procentního bodu.
+{% else %}
+Žádná CF skupina nesplnila zadaný výběr.
+{% endfor %}
+
+Histogram popisuje rozdělení skutečné doby doručení ve vymezené skupině. Samotná vazba na stát zákazníka nebo prodejce neprokazuje příčinu rychlejšího doručení.
 
 ### 7.2 Platnost a omezení závěrů
 
 - AO1 popisuje doručené objednávky s platným vybraným skóre a potřebnými termíny. Chybějící recenze neznamená spokojenost.
-- Skutečné zpoždění není při nákupu známé. Odpověď před doručením vytváří zpětnou souvislost s pozdějším výsledkem, nikoli predikci při nákupu.
-- Pravidla se překrývají. Jejich počet není počet nezávislých objevů. Prahy nejsou testem statistické významnosti po hledání mnoha podmínek.
-- Časová kontrola porovnává nákupní kohorty nad finálním exportem. Není to backtest údajů dostupných k datu rozdělení.
+- Skutečné zpoždění není při nákupu známé. Odpověď před doručením vytváří zpětnou souvislost s pozdějším výsledkem.
+- Pravidla i CF skupiny se mohou překrývat. Jejich počet není počet nezávislých objevů. Prahy nejsou testem statistické významnosti po hledání mnoha podmínek.
+- Výsledky popisují celý dostupný export. Jejich platnost na nových objednávkách nebyla ověřena.
 - Vztah není důkaz příčiny. Výsledky nelze bez dalších dat přenést na zrušené objednávky, všechny zákazníky nebo současný trh. AO2 neudává přesnou záruku doručení.
 
 <!-- page -->
@@ -441,28 +434,28 @@ Stejná CF skupina má na kontrole {{ cf_example.control.segment_n|number }} př
 
 ### 8.1 Dosažené výsledky
 
-Vznikl postup od sedmi tabulek přes {{ quality.view.rows|number }} objednávek a 33 atributů k interaktivní analýze a dvěma typům dobývání. 4ft-Miner nalezl pravidel: {{ ft.rule_count|number }}. CF-Miner nalezl skupin: {{ cf.rule_count|number }}, dodatečný výběr splnilo: {{ cf.selected_count|number }}.
+Vznikl postup od sedmi tabulek přes {{ quality.view.rows|number }} objednávek a 33 atributů k interaktivní analýze a dvěma typům dobývání. AO1 používá celé P_review, AO2 celé P_delivery. 4ft-Miner nalezl pravidel: {{ ft.rule_count|number }}. CF-Miner nalezl skupin: {{ cf.rule_count|number }}, dodatečný výběr splnilo: {{ cf.selected_count|number }}.
 
 {% if ft_example %}
-- AO1 — {{ ft_example.condition|describe }}: {{ ft_example.base|number }} nízkých skóre z {{ ft_example.segment_n|number }} objednávek, tedy {{ ft_example.confidence|percent }} proti {{ ft_example.reference|percent }} v celé populaci. Lift {{ ft_example.lift|decimal }}. Na kontrole {{ ft_example.control.get('confidence')|percent }}.
+- AO1 — {{ ft_example.condition|describe }}: {{ ft_example.base|number }} nízkých skóre z {{ ft_example.segment_n|number }} objednávek, tedy {{ ft_example.confidence|percent }} proti {{ ft_example.reference|percent }} v celé populaci. Lift {{ ft_example.lift|decimal }}.
 {% else %}
-- AO1 — žádné pravidlo nesplnilo průzkumné prahy.
+- AO1 — žádné pravidlo nesplnilo zadané prahy.
 {% endif %}
 {% if cf_example %}
-- AO2 — {{ cf_example.condition|describe }}: v pásmu {{ cf_example.dominant_band }} je {{ cf_example.dominant_share|percent }} z {{ cf_example.segment_n|number }} objednávek, o {{ cf_example.difference_pp|decimal }} procentního bodu nad referencí.{% if cf_example.control.status == 'available' %} V kontrolní skupině s {{ cf_example.control.segment_n|number }} případy je v původním pásmu {{ cf_example.control.dominant_share|percent }} objednávek.{% if not cf_example.control.thresholds_passed.Base %} Počet {{ cf_example.control.segment_n|number }} nesplňuje Base ≥ {{ config.cf.quantifiers.Base }}.{% elif not cf_example.control.stable_thresholds %} Původní prahy kontroly nejsou všechny splněné.{% endif %}{% else %} Kontrola není dostupná.{% endif %}
+- AO2 — {{ cf_example.condition|describe }}: v pásmu {{ cf_example.dominant_band }} je {{ cf_example.dominant_share|percent }} z {{ cf_example.segment_n|number }} objednávek, o {{ cf_example.difference_pp|decimal }} procentního bodu nad referencí.
 {% else %}
-- AO2 — žádná CF skupina nesplnila průzkumný výběr.
+- AO2 — žádná CF skupina nesplnila zadaný výběr.
 {% endif %}
 
 {% if ft_example or cf_example %}
-Zjištění jsou popisná. Je nutné sledovat velikost skupin, čas odpovědi a změnu referenčních podílů mezi obdobími.
+Zjištění jsou popisná. Je nutné sledovat velikost skupin, čas odpovědi a příslušné referenční podíly.
 {% else %}
-Žádný nález nesplnil průzkumný výběr. Nulový nález neprokazuje neexistenci jiných vztahů.
+Žádný nález nesplnil zadaný výběr. Nulový nález neprokazuje neexistenci jiných vztahů.
 {% endif %}
 
 ### 8.2 Opakování postupu a podklady
 
-Příkazy se spouštějí z kořene XDZDB s Pythonem 3.12. Hlavním postupem je analysis.ipynb. Obsahuje načtení a přípravu dat, interaktivní průzkum, spuštění obou minerů, kontrolní vyhodnocení a vytvoření této zprávy.
+Příkazy se spouštějí z kořene XDZDB s Pythonem 3.12. Hlavním postupem je analysis.ipynb. Obsahuje načtení a přípravu dat, interaktivní průzkum, spuštění obou minerů, interpretaci výsledků a vytvoření této zprávy.
 
 ```bash
 python3.12 -m venv .venv

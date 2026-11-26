@@ -49,8 +49,8 @@ XDZDB/
 |---|---|
 | [analysis.ipynb](analysis.ipynb) | Hlavní postup, vysvětlení, grafy a skutečné spuštění minerů. |
 | [olist/prepare.py](olist/prepare.py) | Načtení a kontrola tabulek, oddělené agregace, poslední recenze a 33 atributů. |
-| [olist/categories.py](olist/categories.py) | Populace, časové rozdělení a kategorizace. |
-| [olist/mining.py](olist/mining.py) | Volání Python API CleverMineru, metriky a kontrolní období. |
+| [olist/categories.py](olist/categories.py) | Analytické populace a kategorizace atributů. |
+| [olist/mining.py](olist/mining.py) | Volání Python API CleverMineru a kontrola metrik. |
 | [olist/plots.py](olist/plots.py) | Průzkumné souhrny, výběr příkladů a grafy. |
 | [olist/source.py](olist/source.py) | Získání a ověření zdrojů, čtení a zápis JSON. |
 | [olist/report.py](olist/report.py) | Uložení výstupů, doplnění šablony a vytvoření PDF. |
@@ -64,7 +64,7 @@ soubory. Sazbu PDF ani stahování dat není nutné studovat před čtením výs
 - [Závěrečné PDF](report/Olist_GUHA_zprava.pdf): 14 stran A4 v osmi kapitolách podle zadání.
 - `data/olist.sqlite`: sedm původních tabulek, analytický a kategorizovaný pohled.
 - `data/orders.csv`: jediný kategorizovaný datový pohled, 99 441 objednávek a 33 datových atributů plus technické sloupce a pásma.
-- [ft.csv](outputs/ft.csv) a [cf.csv](outputs/cf.csv): přehledné výsledky obou úloh včetně časové kontroly.
+- [ft.csv](outputs/ft.csv) a [cf.csv](outputs/cf.csv): přehledné výsledky obou úloh.
 - [results.json](outputs/results.json): úplné nálezy, parametry, audit a metriky.
 - `figures/`: šest obrázků pro notebook a zprávu.
 
@@ -82,29 +82,21 @@ Vyplněný textový soubor `report/report.md` lze přidat volitelně:
 Stav `complete` v `results.json` označuje dokončený výpočet,
 `running` nebo `failed` nedokončený výpočet.
 
-## Co vysvětlit při obhajobě
-
-1. **Zdroje a vazby.** Sedm tabulek a šest relací. Zákazník může mít více objednávek přes `customer_unique_id`, zatímco `customer_id` identifikuje záznam konkrétní objednávky.
-2. **Přípravu dat.** Dvě položky a dvě platby se nespojí přímo do čtyř řádků. Nejprve se odděleně agregují. Peníze se počítají v celých centavos.
-3. **Populace a kategorie.** Hlavní analýza zahrnuje i hodnocení před doručením. Hranice nákupů je 26. 5. 2018. Cenové kvartily vznikají jen z průzkumné části.
-4. **4ft-Miner.** Base je počet objednávek splňujících podmínku i nízké skóre. Confidence je podíl nízkých skóre ve skupině. Lift tento podíl porovnává s celou populací.
-5. **CF-Miner.** Base je velikost celé skupiny. RelMax vyjadřuje koncentraci v jednom pásmu doručení. Rozdíl proti referenci se měří v procentních bodech.
-6. **Kontrolu a omezení.** V pozdějším období se vyhodnocují stejné podmínky. Vztah není příčina ani předpověď při nákupu.
-
 ## Dosažené výsledky
 
-4ft-Miner používá hlavní `P_review.discovery`, 76 644 objednávek. Při
-Base ≥ 100, confidence ≥ 25 % a lift ≥ 1,5 nalezl **294 pravidel**.
-CF-Miner používá `P_delivery.discovery`, 77 206 objednávek. Při Base ≥ 300,
-RelMax ≥ 70 % a převaze ≥ 15 procentních bodů našel **jednu skupinu**.
+Obě úlohy používají celé své způsobilé populace. Cenové kvartily a pět
+nejčetnějších kategorií určujeme ze všech doručených objednávek v `P_delivery`.
 
-| Příklad | Discovery | Control |
-|---|---|---|
-| Zpoždění alespoň 8 dní | 2 098 nízkých skóre z 2 624 objednávek, 79,95 %. Reference 13,59 %. | 107 z 157, 68,15 %. Reference 9,67 %. Všechny prahy splněny. |
-| Zákazník RJ a všechny položky od prodejců ze stejného státu | 501 z 692 objednávek do 7 dní, 72,40 %. Reference 27,08 %. | 203 z 252, 80,56 %. Reference 50,81 %. Base 300 nesplněno. |
+4ft-Miner používá celé `P_review`, 95 824 objednávek. Při
+Base ≥ 100, confidence ≥ 25 % a lift ≥ 1,5 nalezl **316 pravidel**.
+CF-Miner používá celé `P_delivery`, 96 470 objednávek. Při
+Base ≥ 300, RelMax ≥ 70 % a převaze ≥ 15 procentních bodů našel **2 skupiny**.
 
-Všechny původní prahy na kontrole splnilo 19 FT pravidel a žádná CF skupina.
-Pravidla zůstávají v úplných výsledcích a objednávky se tím nevyřazují.
+| Úloha a příklad | Velikost skupiny | Výsledek | Reference |
+|---|---:|---|---|
+| AO1: zpoždění alespoň 8 dní | 2 781 | 2 205 nízkých skóre, 79,29 % | 12,81 % nízkých skóre v P_review |
+| AO2: všechny položky od prodejců ze stejného státu jako zákazník a stát zákazníka RJ | 944 | 704 doručení v pásmu 0-7 dnů, 74,58 % | 31,82 % ve stejném pásmu v P_delivery |
+| AO2: všechny položky od prodejců ze stejného státu jako zákazník a alespoň dva různí prodejci | 341 | 252 doručení v pásmu 0-7 dnů, 73,90 % | 31,82 % ve stejném pásmu v P_delivery |
 
 Při omezení recenzí na odpovědi až po doručení zůstane v celém exportu
 ze zpoždění 8+ dní pouze 76 z 2 781 objednávek. Podíl nízkých skóre se změní
@@ -114,12 +106,12 @@ Proto je tento přísnější výběr pouze doplňkovým srovnáním.
 ## Platnost a ověření
 
 Výsledky popisují historické doručené objednávky nad finálním exportem.
-Skutečné zpoždění není při nákupu známé. Časová kontrola porovnává nákupní
-kohorty, není backtestem informací dostupných k danému dni. Chybějící
-recenze neznamená spokojenost. Překrývající se pravidla nejsou nezávislé
+Skutečné zpoždění není při nákupu známé. Platnost výsledků na nových
+objednávkách nebyla ověřena. Chybějící recenze neznamená spokojenost.
+Překrývající se pravidla nejsou nezávislé
 objevy a prahy nejsou testem statistické významnosti po hledání podmínek.
 
-Testy ověřují data, agregace, časové dělení, metriky obou skutečných minerů,
+Testy ověřují data, agregace, celé analytické populace, metriky obou skutečných minerů,
 exporty a generování zprávy:
 
 ```bash

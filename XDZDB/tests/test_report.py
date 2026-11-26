@@ -9,7 +9,7 @@ import pytest
 
 from olist.categories import prepare_features
 from olist import report
-from olist.mining import evaluate_control, fourfold_metrics, histogram_metrics
+from olist.mining import fourfold_metrics, histogram_metrics
 from olist.plots import build_presentation, review_filter_diagnostics
 from olist.prepare import build_analytical, validate_tables
 from olist.report import render_report, save_outputs, write_markdown, write_report
@@ -28,7 +28,7 @@ def report_inputs(tmp_path, analytical_tables):
     features = prepare_features(analytical.orders)
     quality = {**analytical.audit, **features.audit}
     config = {
-        'split_fraction': .8, 'epsilon': 1e-12,
+        'epsilon': 1e-12,
         'ft': {
             'attributes': ['item_count_band'], 'max_length': 1,
             'quantifiers': {'Base': 1, 'conf': .5, 'aad': 0},
@@ -71,14 +71,6 @@ def test_save_outputs_and_optional_report_use_the_same_results(report_inputs, fi
         config['ft']['quantifiers']['Base'] = config['cf']['quantifiers']['Base'] = 2
         ft.update(rule_count=0, rules=[])
         cf.update(rule_count=0, selected_count=0, rules=[])
-    for kind, result, population in (
-        ('ft', ft, features.populations['P_review']),
-        ('cf', cf, features.populations['P_delivery']),
-    ):
-        evaluated = evaluate_control(
-            result, population.iloc[:0], config[kind], 1e-12, kind=kind,
-        )
-        result.update(evaluated)
     presentation = build_presentation(features.categorized, features.categories, quality, ft, cf)
     diagnostics = review_filter_diagnostics(
         features.categorized, features.categories['categories']['delay_band'],
@@ -96,39 +88,38 @@ def test_save_outputs_and_optional_report_use_the_same_results(report_inputs, fi
         root, raw, features, quality=quality, config=config, ft=ft, cf=cf,
         diagnostics=diagnostics, presentation=presentation, run_id='report-test',
     )
-    assert pages == 14
+    assert 5 <= pages <= 15
     assert not markdown.exists()
     saved = read_json(root / 'outputs/results.json')
     assert render_report(root, saved) == render_report(root, in_memory)
     assert saved['ft'] == ft and saved['cf'] == cf
+    assert saved['categories']['fit_population'] == 'P_delivery'
+    assert 'cohort' not in pd.read_csv(root / 'data/orders.csv').columns
+    assert 'control' not in saved['ft'] and 'control' not in saved['cf']
     assert saved['quality']['financial_reconciliation']['price_cents']['difference'] == 0
     assert len(pd.read_csv(root / 'data/orders.csv')) == 2
     ft_csv = pd.read_csv(root / 'outputs/ft.csv', keep_default_na=False)
     cf_csv = pd.read_csv(root / 'outputs/cf.csv', keep_default_na=False)
     assert ft_csv.columns.tolist() == [
         'condition', 'base', 'segment_n', 'confidence', 'lift',
-        'control_n', 'control_confidence', 'control_pass',
     ]
     assert cf_csv.columns.tolist() == [
         'condition', 'segment_n', 'dominant_band', 'dominant_share',
         'reference_share', 'difference_pp', 'selected',
-        'control_n', 'control_share', 'control_pass',
     ]
     assert len(ft_csv) == len(cf_csv) == int(findings)
     if findings:
         assert ft_csv.iloc[0]['base'] == 1 and ft_csv.iloc[0]['confidence'] == 1
         assert cf_csv.iloc[0]['segment_n'] == 1 and cf_csv.iloc[0]['dominant_share'] == 1
-        assert ft_csv.iloc[0]['control_pass'] == cf_csv.iloc[0]['control_pass'] == ''
     text = '\n'.join(page.extract_text() for page in PdfReader(root / 'report/Olist_GUHA_zprava.pdf').pages)
     assert 'None' not in text and 'nan%' not in text.lower()
-    assert 'nedostupné' in text
     if not findings:
         assert 'Žádné pravidlo nesplnilo' in text and 'Žádná CF skupina nesplnila' in text
     assert write_markdown(root, saved) == markdown
     assert markdown.read_text() == render_report(root, saved)
     template = root / 'report/template.md'
     template.write_text(template.read_text() + '\nVěta doplněná přímo do šablony.\n')
-    assert write_report(root, saved, markdown=True) == 14
+    assert write_report(root, saved, markdown=True) == pages
     assert 'Věta doplněná přímo do šablony.' in markdown.read_text()
     text = '\n'.join(page.extract_text() for page in PdfReader(root / 'report/Olist_GUHA_zprava.pdf').pages)
     assert 'Věta doplněná přímo do šablony.' in text

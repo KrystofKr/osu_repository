@@ -2,7 +2,7 @@ import json
 import pandas as pd
 import pytest
 from olist.plots import review_filter_diagnostics, valid_review_scores
-from olist.plots import delivery_summary, rating_summary, select_discovery
+from olist.plots import delivery_summary, rating_summary, select_orders
 
 
 DELAY_LEVELS = ["before", "on_time", "late_1_3", "late_4_7", "late_8_plus", "Missing"]
@@ -18,15 +18,13 @@ def orders():
         "review_timing": ["at_or_after_delivery", "before_delivery", "before_delivery", "at_or_after_delivery"] + ["Missing"] * 5,
         "review_score": pd.Series(["1", "2", "5", "4", None, "1", "9", "1.5", "1"], dtype="string"),
         "delay_band": pd.Series(["late_8_plus"] * 3 + ["before"] + ["late_8_plus"] * 4 + [None], dtype="string"),
-        "cohort": pd.Series(["discovery", "discovery", "control", "control"] + ["discovery"] * 5, dtype="string"),
         "customer_state": pd.Series(["SP", "SP", "RJ", "RJ", "SP", "SP", "SP", "SP", "RJ"], dtype="string"),
         "delivery_days": [10, 12, 20, 4, 7, None, 8, 9, 1],
     })
 
 
 def test_diagnostic_counts_and_denominators(orders):
-    result = review_filter_diagnostics(orders, DELAY_LEVELS)["selection"]["periods"]
-    all_rows = result["all"]
+    all_rows = review_filter_diagnostics(orders, DELAY_LEVELS)["selection"]
     assert all_rows["delivery_n"] == 8
     assert all_rows["without_valid_score_n"] == 3
     assert all_rows["scored_delivery_n"] == 5
@@ -52,34 +50,28 @@ def test_diagnostic_counts_and_denominators(orders):
     assert missing["low_share_retained"] is None
 
 
-def test_periods_and_bands_partition_counts(orders):
-    periods = review_filter_diagnostics(orders, DELAY_LEVELS)["selection"]["periods"]
-    assert periods["discovery"]["before_filter_n"] == 2
-    assert periods["control"]["before_filter_n"] == 2
-    assert periods["discovery"]["low_share_before"] == 1
-    assert periods["control"]["low_share_before"] == 0
+def test_bands_partition_counts_for_whole_population(orders):
+    totals = review_filter_diagnostics(orders, DELAY_LEVELS)["selection"]
     for column in ("before_filter_n", "retained_n", "excluded_n", "low_n_before", "low_n_retained", "low_n_excluded"):
-        assert periods["all"][column] == periods["discovery"][column] + periods["control"][column]
-        for period in periods.values():
-            assert period[column] == sum(row[column] for row in period["rows"])
+        assert totals[column] == sum(row[column] for row in totals["rows"])
 
 
 def test_no_unknown_score_is_counted_as_satisfaction(orders):
     orders["review_score"] = pd.NA
-    periods = review_filter_diagnostics(orders, DELAY_LEVELS)["selection"]["periods"]
-    assert periods["all"]["delivery_n"] == 8
-    assert periods["all"]["before_filter_n"] == 0
-    assert periods["all"]["low_share_before"] is None
-    assert periods["all"]["low_share_retained"] is None
+    totals = review_filter_diagnostics(orders, DELAY_LEVELS)["selection"]
+    assert totals["delivery_n"] == 8
+    assert totals["before_filter_n"] == 0
+    assert totals["low_share_before"] is None
+    assert totals["low_share_retained"] is None
 
 
-def test_empty_periods_have_null_rates_and_strict_json(orders):
+def test_empty_population_has_null_rates_and_strict_json(orders):
     diagnostic = review_filter_diagnostics(orders.iloc[:0], DELAY_LEVELS)
     json.dumps(diagnostic, allow_nan=False)
-    for period in diagnostic["selection"]["periods"].values():
-        assert period["before_filter_n"] == 0
-        assert period["retained_fraction"] is None
-        assert all(row["low_share_before"] is None for row in period["rows"])
+    totals = diagnostic["selection"]
+    assert totals["before_filter_n"] == 0
+    assert totals["retained_fraction"] is None
+    assert all(row["low_share_before"] is None for row in totals["rows"])
 
 
 def test_diagnostic_does_not_mutate_input(orders):
@@ -98,11 +90,11 @@ def test_score_validation_keeps_only_whole_scores(orders):
     assert valid_review_scores(orders).dropna().tolist() == [1, 2, 5, 4, 1, 1]
 
 
-def test_discovery_state_filter_and_empty_selection(orders):
-    selected = select_discovery(orders, " sp ")
+def test_state_filter_and_empty_selection(orders):
+    selected = select_orders(orders, " sp ")
     assert selected.order_id.tolist() == list("abefgh")
-    assert select_discovery(orders, "ZZ").empty
-    assert select_discovery(orders).order_id.tolist() == list("abefghi")
+    assert select_orders(orders, "ZZ").empty
+    assert select_orders(orders).order_id.tolist() == list("abcdefghi")
     selected.loc[0, "customer_state"] = "RJ"
     assert orders.loc[0, "customer_state"] == "SP"
 
@@ -132,7 +124,7 @@ def test_delivery_median_reports_known_count_and_missing_group(orders):
 
 def test_unknown_answer_time_is_reported_separately_from_before_delivery(orders):
     orders.loc[1, "review_timing"] = "Missing"
-    period = review_filter_diagnostics(orders, DELAY_LEVELS)["selection"]["periods"]["all"]
+    period = review_filter_diagnostics(orders, DELAY_LEVELS)["selection"]
     assert period["before_filter_n"] == 4
     assert period["retained_n"] == 2
     assert period["timing_counts"] == {"before_delivery": 1, "at_or_after_delivery": 2, "Missing": 1}

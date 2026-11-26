@@ -46,37 +46,27 @@ def review_filter_diagnostics(orders: pd.DataFrame, delay_levels: list[str]) -> 
     main["review_timing"] = main["review_timing"].fillna("Missing")
     if set(main["delay_band"]) - set(delay_levels):
         raise ValueError("Diagnostika narazila na nedeklarované pásmo zpoždění.")
-    periods = {}
-    for period in ("all", "discovery", "control"):
-        population = main if period == "all" else main.loc[main["cohort"].eq(period)]
-        delivery_period = delivered if period == "all" else delivered.loc[delivered["cohort"].eq(period)]
-        scored_period = scored if period == "all" else scored.loc[scored["cohort"].eq(period)]
-        periods[period] = {
-            **_selection_counts(population),
-            "delivery_n": len(delivery_period),
-            "scored_delivery_n": len(scored_period),
-            "without_valid_score_n": len(delivery_period) - len(scored_period),
-            "without_valid_promise_n": len(scored_period) - len(population),
-            "timing_counts": {level: int(population["review_timing"].eq(level).sum()) for level in REVIEW_TIMING_LEVELS},
-            "rows": [
-                {"delay_band": level, **_selection_counts(population.loc[population["delay_band"].eq(level)])}
-                for level in delay_levels
-            ],
-        }
     return {"selection": {
         "base": "P_review: delivered orders with a valid selected score and promise, independent of answer timing",
         "comparison_population": "P_review_after_delivery",
         "excluded_meaning": "Outside the supplementary comparison. These orders remain in the main analysis",
-        "purpose": "Post hoc descriptive selection diagnostic. No new hypotheses or threshold tuning",
-        "periods": periods,
+        "purpose": "Descriptive comparison of review timing. Mining uses the complete main population",
+        **_selection_counts(main),
+        "delivery_n": len(delivered), "scored_delivery_n": len(scored),
+        "without_valid_score_n": len(delivered) - len(scored),
+        "without_valid_promise_n": len(scored) - len(main),
+        "timing_counts": {level: int(main["review_timing"].eq(level).sum()) for level in REVIEW_TIMING_LEVELS},
+        "rows": [
+            {"delay_band": level, **_selection_counts(main.loc[main["delay_band"].eq(level)])}
+            for level in delay_levels
+        ],
     }}
 
 
-def select_discovery(orders: pd.DataFrame, selected_state: str | None = None) -> pd.DataFrame:
-    selected = orders["cohort"].eq("discovery")
-    if selected_state is not None:
-        selected &= orders["customer_state"].eq(selected_state.strip().upper())
-    return orders.loc[selected.fillna(False)].copy()
+def select_orders(orders: pd.DataFrame, selected_state: str | None = None) -> pd.DataFrame:
+    if selected_state is None:
+        return orders.copy()
+    return orders.loc[orders["customer_state"].eq(selected_state.strip().upper()).fillna(False)].copy()
 
 
 def rating_summary(orders: pd.DataFrame, column: str, levels: list[str]) -> pd.DataFrame:
@@ -112,16 +102,14 @@ def condition_text(condition: dict) -> str:
     return " & ".join(f"{name}={value}" for name, value in sorted(condition.items()))
 
 
-def select_ft_examples(rules: list[dict], discovery: pd.DataFrame) -> list[dict]:
-    if not discovery["cohort"].eq("discovery").all():
-        raise ValueError("Výběr FT příkladů smí používat pouze discovery.")
+def select_ft_examples(rules: list[dict], reviews: pd.DataFrame) -> list[dict]:
     ordered = sorted(rules, key=lambda rule: (
         len(rule["condition"]), -rule["base"], -rule["lift"],
         tuple(sorted(rule["condition"].items())), rule["rule_id"],
     ))
     selected, masks = [], []
     for rule in ordered:
-        mask = condition_mask(discovery, rule["condition"])
+        mask = condition_mask(reviews, rule["condition"])
         if not mask.any():
             raise ValueError("Nalezená FT podmínka nemá žádnou průzkumnou objednávku.")
         # Shoda se týká celých skupin antecedentu, nikoli jen nízkých skóre.
@@ -154,22 +142,18 @@ def _distribution(frame: pd.DataFrame, column: str, levels: list[str]) -> list[d
 
 
 def build_presentation(orders: pd.DataFrame, categories: dict, quality: dict, ft: dict, cf: dict) -> dict:
-    discovery = orders.loc[orders["cohort"].eq("discovery")]
-    delivery = discovery.loc[discovery["delivery_eligible"].eq(True)]
-    reviews = discovery.loc[discovery["review_eligible"].eq(True)]
+    delivery = orders.loc[orders["delivery_eligible"].eq(True)]
+    reviews = orders.loc[orders["review_eligible"].eq(True)]
     levels = categories["categories"]
     return {
-        "cutoff": categories["cutoff"],
         "price_cuts": list(categories["price_cuts"]),
-        "selection": {"cohort": "discovery", "limit_per_task": 3, "ft_jaccard_max": 0.95,
+        "selection": {"limit_per_task": 3, "ft_jaccard_max": 0.95,
                       "ft_order": ["length_asc", "base_desc", "lift_desc", "condition_asc", "rule_id_asc"],
-                      "cf_order": ["length_asc", "segment_n_desc", "condition_asc", "rule_id_asc"],
-                      "control_used_for_selection": False},
+                      "cf_order": ["length_asc", "segment_n_desc", "condition_asc", "rule_id_asc"]},
         "ft": select_ft_examples(ft["rules"], reviews), "cf": select_cf_examples(cf["rules"]),
         "totals": {"ft_rules": ft["rule_count"], "cf_rules": cf["rule_count"],
-                   "cf_selected": cf["selected_count"], "review_discovery_n": len(reviews),
-                   "delivery_discovery_n": len(delivery), "ft_control": deepcopy(ft["control"]),
-                   "cf_control": deepcopy(cf["control"])},
+                   "cf_selected": cf["selected_count"], "review_n": len(reviews),
+                   "delivery_n": len(delivery)},
         "target_order": list(cf["target_order"]),
         "tables": {
             "scores": _distribution(reviews, "review_score", levels["review_score"]),
@@ -199,7 +183,7 @@ def draw_overview(presentation: dict):
                                          ("Skóre recenzí", "Doba doručení (kalendářní dny)"), ("P_review", "P_delivery")):
         rows = presentation["tables"][name]
         ax.bar([row["category"] for row in rows], [row["n"] for row in rows], color="#286b91")
-        ax.set(title=f"{title}\n{population}.discovery; n={sum(row['n'] for row in rows):,}", ylabel="Počet objednávek")
+        ax.set(title=f"{title}\n{population}, n={sum(row['n'] for row in rows):,}", ylabel="Počet objednávek")
         ax.bar_label(ax.containers[0], padding=3, fontsize=8)
         ax.margins(y=0.15)
     return fig
@@ -207,7 +191,7 @@ def draw_overview(presentation: dict):
 
 def _rating_axes(ax, rows: list[dict], column: str, title: str, labels: dict | None = None):
     known = [row for row in rows if row["rated_n"]]
-    ax.set(title=title + "\nP_review.discovery", ylabel="Hodnocení 1–2 (%)", ylim=(0, 105))
+    ax.set(title=title + "\nP_review", ylabel="Hodnocení 1–2 (%)", ylim=(0, 105))
     if not known:
         ax.text(.5, .5, "Žádná platná hodnocení. Podíl není dostupný.", ha="center", transform=ax.transAxes)
         ax.set_xticks([])
@@ -258,20 +242,20 @@ def draw_states(presentation: dict):
         ax.invert_yaxis()
     else:
         ax.text(.5, .5, "Žádné známé doby doručení.", ha="center", transform=ax.transAxes)
-    ax.set(title="Doručení podle státu zákazníka — P_delivery.discovery", xlabel="Medián (kalendářní dny)")
+    ax.set(title="Doručení podle státu zákazníka — P_delivery", xlabel="Medián (kalendářní dny)")
     return fig
 
 
 def draw_cf_histogram(presentation: dict):
     rules = presentation["cf"]
-    fig = _figure(10, max(3, 3.7 * len(rules)))
+    fig = _figure(max(10, 5.5 * len(rules)), 4)
     if not rules:
         ax = fig.subplots()
         ax.axis("off")
         ax.text(.5, .5, "Žádná skupina nesplnila kritéria průzkumného výběru.\n"
-                "P_delivery.discovery. Úplné výsledky zůstávají v outputs/results.json.", ha="center", va="center")
+                "P_delivery. Úplné výsledky zůstávají v outputs/results.json.", ha="center", va="center")
         return fig
-    axes = fig.subplots(len(rules), 1, squeeze=False).ravel()
+    axes = fig.subplots(1, len(rules), squeeze=False).ravel()
     bands = presentation["target_order"]
     for ax, rule in zip(axes, rules):
         ax.bar([i - .2 for i in range(len(bands))], [100 * rule["shares"][band] for band in bands],
@@ -279,7 +263,7 @@ def draw_cf_histogram(presentation: dict):
         ax.bar([i + .2 for i in range(len(bands))], [100 * rule["reference_shares"][band] for band in bands],
                width=.4, label=f"Celá populace (n={rule['population_n']})", color="#a9b6bf")
         ax.set_xticks(range(len(bands)), bands)
-        ax.set(title=fill(condition_text(rule["condition"]), 85) + "\nP_delivery.discovery",
+        ax.set(title=fill(condition_text(rule["condition"]), 40 if len(rules) > 1 else 85) + "\nP_delivery",
                xlabel="Doba doručení (kalendářní dny)", ylabel="Podíl objednávek (%)", ylim=(0, 105))
         ax.legend(fontsize=8)
     return fig
