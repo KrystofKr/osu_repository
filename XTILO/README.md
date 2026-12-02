@@ -66,3 +66,27 @@ Pravidla konstrukcí, rozpočet kroků a příklady minimalizace popisuje
 `parse_expression` načte jeden funkční výraz. `parse_program` načte
 definice, požadavek na výpočet a limit. Ukázka rekurzivního sčítání v textu
 včetně vyhodnocení přes Python API je v [popisu textového zápisu](docs/MODEL.md#textový-zápis).
+
+Soubor [functions/required.txt](functions/required.txt) obsahuje definice
+základní aritmetiky, podílu, zbytku, ekvivalence a tříargumentového součtu
+i součinu. Z projektového adresáře ho lze načíst přes `parse_program`.
+
+```python
+from pathlib import Path
+
+from prf_interpreter import evaluate
+from prf_interpreter.parser import parse_program
+
+source = Path("functions/required.txt").read_text(encoding="utf-8")
+functions = parse_program(source).environment
+for name in ("QUOTIENT", "MODULO"):
+    result = evaluate(functions[name], (7, 3))
+    print(name, result.value, result.steps)
+```
+
+Výstup uvádí jméno, hodnotu a počet kroků.
+
+```text
+QUOTIENT 2 1342
+MODULO 1 1476
+```

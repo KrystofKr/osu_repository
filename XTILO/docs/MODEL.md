@@ -97,6 +97,43 @@ Konstanty vznikají z `Zero(n)` a kompozic s `Successor()`.
 
 [Testy aritmetiky](../tests/test_arithmetic.py) ověřují hodnoty a počet kroků.
 
+### Textová knihovna funkcí
+
+Soubor [functions/required.txt](../functions/required.txt) obsahuje
+strukturální zápis aritmetiky. `ONE_1` je jednička s jedním vstupem.
+`ONE_2` a `TWO_2` jsou jednička a dvojka se dvěma vstupy. `SIGMA` (`SUM3`)
+sečte první dva vstupy a přičte třetí. `PI` (`PRODUCT3`) stejným způsobem
+zřetězí dvojargumentové násobení.
+
+`DIST(x, y)` sečte `SUB(x, y)` a `SUB(y, x)`, takže vrací `|x − y|`.
+`EQUIVALENCE(x, y)` použije `SUB(1, DIST(x, y))` a vrátí `1` právě při
+rovnosti. `EQ` je alias ekvivalence a `EQ0` je alias vzdálenosti.
+
+| Vstup | `EQ` | `EQ0` |
+|---|---|---|
+| `(4, 4)` | `1` | `0` |
+| `(4, 7)` | `0` | `3` |
+
+Minimalizace hledá nulovou hodnotu těla. S `EQ` proto hledá první
+nerovnost, s `EQ0` první rovnost, pokud jsou předchozí výpočty definované.
+
+#### Podíl a zbytek
+
+`Q_INTERNAL(y, j)` pro `y > 0` označuje počet kladných násobků `y`,
+které nepřevyšují `j`. Základ je `q(y, 0) = 0`. Má-li průběžný podíl
+hodnotu `v`, další násobek je `v·y + y`. Krok porovná tento násobek
+s `j + 1` a k `v` přičte výsledek `EQ(j + 1, v·y + y)`. Počítadlo se tak
+zvýší právě při dosažení dalšího násobku a indukcí `q(y, j) = ⌊j / y⌋`.
+
+`QUOTIENT(x, y)` použije `Q_INTERNAL(y, x)`. Pro `(7, 3)` se počítadlo
+zvýší při dosažení `3` a `6`, takže podíl vyjde `2`. `MODULO(x, y)` spočítá
+`SUB(x, MULTIPLY(QUOTIENT(x, y), y))`, v tomto případě `1`.
+
+Při `y = 0` je `v·y + y` stále nula a `j + 1` je kladné. Každý krok
+tedy přičte nulu. Tato definice dává `QUOTIENT(x, 0) = 0` a následně
+`MODULO(x, 0) = x`. [Testy knihovny](../tests/test_required.py) ověřují
+hodnoty, arity a vybrané počty kroků.
+
 ## Neměnnost a validace grafu
 
 Uzly jsou neměnné datové objekty. Posloupnosti vnitřních funkcí a složek
