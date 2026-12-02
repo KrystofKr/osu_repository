@@ -35,26 +35,28 @@ def _write_trace(event: TraceEvent) -> None:
     print(f"STEP {event.step}: depth={event.depth} {event.operation}({arguments})", file=sys.stderr)
 
 
-def _write_result(result: Result) -> None:
-    print(f"STATUS: {result.status.value}")
+def format_result(result: Result) -> str:
+    """Převede výsledek na výstupní formát interpretu."""
+    lines = [f"STATUS: {result.status.value}"]
     if result.status is Status.RESULT:
         value = result.value
         if isinstance(value, tuple):
             values = ", ".join(_format_integer(item) for item in value)
-            print(f"VALUES: [{values}]")
+            lines.append(f"VALUES: [{values}]")
         else:
             assert value is not None
-            print(f"VALUE: {_format_integer(value)}")
+            lines.append(f"VALUE: {_format_integer(value)}")
     if result.status is Status.STEP_LIMIT_EXCEEDED:
-        print(f"STEP_LIMIT: {result.step_limit}")
+        lines.append(f"STEP_LIMIT: {result.step_limit}")
     if result.expected_arity is not None:
-        print(f"EXPECTED_ARITY: {result.expected_arity}")
+        lines.append(f"EXPECTED_ARITY: {result.expected_arity}")
     if result.received_arity is not None:
-        print(f"RECEIVED_ARITY: {result.received_arity}")
+        lines.append(f"RECEIVED_ARITY: {result.received_arity}")
     if result.error is not None:
-        print(f"ERROR: {result.error}")
-    print(f"STEPS: {result.steps}")
-    print(f"MAXIMUM_DEPTH: {result.maximum_depth}")
+        lines.append(f"ERROR: {result.error}")
+    lines.append(f"STEPS: {result.steps}")
+    lines.append(f"MAXIMUM_DEPTH: {result.maximum_depth}")
+    return "\n".join(lines)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -86,7 +88,7 @@ def main(argv: list[str] | None = None) -> int:
         if request is None:
             raise ParseError("Vstup neobsahuje EVALUATE.")
     except InvalidFunction as error:
-        _write_result(Result(Status.INVALID_FUNCTION, error=str(error)))
+        print(format_result(Result(Status.INVALID_FUNCTION, error=str(error))))
         return 2
     except (OSError, UnicodeError) as error:
         print(f"ERROR: {error}", file=sys.stderr)
@@ -96,7 +98,7 @@ def main(argv: list[str] | None = None) -> int:
     trace = _write_trace if options.trace else None
     context = EvaluationContext(trace=trace) if limit is None else EvaluationContext(limit, trace=trace)
     result = evaluate(program.environment[request.name], request.arguments, context)
-    _write_result(result)
+    print(format_result(result))
     if result.status is Status.RESULT:
         return 0
     if result.status is Status.INVALID_FUNCTION:

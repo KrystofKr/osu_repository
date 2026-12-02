@@ -1,12 +1,23 @@
 """Hodnoty a cena základních aritmetických předpisů."""
 
 import unittest
+from pathlib import Path
 
 from prf_interpreter import EvaluationContext, Result, Status, evaluate
 from prf_interpreter.arithmetic import ADD, MUL, MULTIPLY, POWER, PRED, SUB
+from prf_interpreter.parser import parse_program
 
 
 class ArithmeticTests(unittest.TestCase):
+    def test_python_nodes_match_text_library(self):
+        path = Path(__file__).resolve().parents[1] / "functions" / "required.txt"
+        functions = parse_program(path.read_text(encoding="utf-8")).environment
+        for name, node in (
+            ("ADD", ADD), ("PRED", PRED), ("SUB", SUB), ("MULTIPLY", MULTIPLY), ("POWER", POWER),
+        ):
+            with self.subTest(name=name):
+                self.assertEqual(functions[name], node)
+
     def test_addition_values_and_step_formula(self):
         for x in (0, 4, 10**80):
             for y in range(5):

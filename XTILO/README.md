@@ -8,43 +8,11 @@ a validaci grafu. Python API vyhodnocuje nulu, následníka, projekci,
 kompozici, kombinaci, primitivní rekurzi a minimalizaci s nastavitelným
 limitem kroků. Modul `prf_interpreter.parser` převádí textový zápis na
 AST a spravuje pojmenované definice.
-Osobní varianta vychází z číslic `(a, b, c) = (1, 2, 7)` s konvencí EQ.
 
-## Práce bez instalace
+## Spuštění a testy
 
-Následující příkazy spouštěj z adresáře `XTILO/`.
-Virtuální prostředí ani instalace balíčku nejsou potřeba.
-
-Ověření importu lokálního balíčku v shellu Bash:
-
-```bash
-PYTHONPATH=src python3 -c 'import prf_interpreter; print(prf_interpreter.__file__)'
-```
-
-Standardní příkaz pro testy:
-
-```bash
-python3 -m unittest discover -s tests -t . -v
-```
-
-Soubor `tests/__init__.py` přidává lokální `src/` do vyhledávací cesty Pythonu.
-Test importu spouští nový proces s vypnutými `site-packages` a ignorováním
-proměnných prostředí Pythonu (`-E -S`). Kontroluje načtení místních zdrojů
-bez instalace. Testy evaluátoru ověřují hodnoty, limit, hloubku a trasování.
-
-## Struktura a instalace
-
-- `src/prf_interpreter/`: zdrojový balíček s veřejným názvem `prf_interpreter`.
-- `tests/`: automatizované testy, které budou přibývat s implementací.
-- `pyproject.toml`: metadata a nastavení volitelné instalace balíčku.
-
-Volitelně lze balíček instalovat do vlastního prostředí příkazem
-`python3 -m pip install .`. Sestavení používá setuptools. Instalace zpřístupní
-příkaz `prf` a běh vyžaduje jen standardní knihovnu.
-
-## Příkazové rozhraní
-
-Individuální příklad `F(3, 1)` spustíš přímo ze složky `XTILO/`.
+Příkazy spouštěj z adresáře, ve kterém leží tento README. Přiložený
+příklad spustíš přímo bez instalace balíčku.
 
 ```bash
 python3 src/run.py --load functions/required.txt --load functions/individual.txt examples/input.txt
@@ -53,8 +21,18 @@ python3 src/run.py --load functions/required.txt --load functions/individual.txt
 Výstup odpovídá [examples/output.txt](examples/output.txt). Každý `--load`
 načte soubor s příkazy `DEFINE`. Přepínače se zpracují v uvedeném pořadí,
 aby individuální definice mohly odkazovat na knihovnu. Stejné rozhraní
-poskytují `PYTHONPATH=src python3 -m prf_interpreter` a instalovaný příkaz
-`prf`.
+poskytuje `PYTHONPATH=src python3 -m prf_interpreter`.
+
+Automatizované testy spustíš ze stejného adresáře.
+
+```bash
+python3 -m unittest discover -s tests -t . -v
+```
+
+Testy pokrývají konstrukci a validaci AST, výpočet a trasování, parser,
+povinnou knihovnu a shodu výstupu přiloženého příkladu.
+
+## Příkazové rozhraní
 
 Znak `-` čte program ze standardního vstupu. Přepínač `--trace` vypisuje
 jednotlivé kroky na standardní chybový výstup. Standardní výstup obsahuje
@@ -65,20 +43,43 @@ printf '%s\n' 'DEFINE F = SUCCESSOR EVALUATE F(4)' | python3 src/run.py - --trac
 ```
 
 `--max-steps N` má přednost před `STEP_LIMIT` ze vstupu, včetně `N = 0`.
-Výchozí rozpočet je 100 000 kroků. Návratový kód `0` znamená výsledek,
-`1` vyčerpaný limit nebo chybné argumenty a `2` chybu programu, souboru
-nebo přepínačů. Chyby při čtení souboru se vypisují na chybový výstup.
+Výchozí rozpočet je 100 000 kroků.
 
-Pro další příklady použij `examples/add.txt` nebo `examples/combine.txt`
-s `--load functions/required.txt`. `examples/limit-input.txt` používá obě
-knihovny s limitem 269. `examples/nonterminating.txt` lze spustit přímo.
-Dlouhý desetinný výstup se interně skládá z krátkých bloků. Vstupní
-literály podléhají limitu převodu Pythonu.
+| Stav | Význam | Návratový kód |
+|---|---|---|
+| `RESULT` | Dokončený výpočet, hodnota je ve `VALUE` nebo `VALUES`. | `0` |
+| `STEP_LIMIT_EXCEEDED` | Rozpočet se vyčerpal před dokončením. | `1` |
+| `INVALID_ARGUMENTS` | Chybný počet argumentů nebo hodnota mimo přirozená čísla. | `1` |
+| `INVALID_FUNCTION` | Chybný program, například neplatná projekce nebo chyba arity konstrukce. | `2` |
+
+Chyby čtení souboru a přepínačů používají chybový výstup a kód `2`.
 
 ## AST a evaluátor
 
-AST popisuje stavbu funkce. Následující příklad sestaví `S(S(x))` a vyhodnotí
-ji pro vstup `3`. Spusť ho v Pythonu z projektového adresáře s `PYTHONPATH=src`.
+Neměnné uzly AST uchovávají konstrukci, aritu a odkazy na podfunkce.
+Více jmen může odkazovat na stejný uzel. Evaluátor před výpočtem ověří
+celý graf včetně arit a případných cyklů. Funkce pracují s přirozenými
+čísly včetně nuly. V tabulce značí `x` n-tici pevných argumentů.
+
+| Konstruktor v textu | Matematické pravidlo a evaluace | Příklad a testované případy |
+|---|---|---|
+| `ZERO(n)` | Vrací `0` pro libovolných `n` vstupů. | `ZERO(0)` vrací `0` bez argumentů. Testy ověřují i nulový limit. |
+| `SUCCESSOR` | Z jednoho vstupu vrací `x + 1`. | Z `4` vrátí `5`. Testuje se i výpočet s velmi velkým celým číslem. |
+| `PROJECTION(n,i)` | Z `n` vstupů vybere `i`-tý, kde `1 ≤ i ≤ n`. | `PROJECTION(3,2)` vrátí z `(7,8,9)` hodnotu `8`. Testy odmítají index mimo aritu. |
+| `COMPOSITION(g,h1,...)` | Spočítá `h1(x), …, hk(x)` zleva doprava a předá je `g`. Vnitřní funkce mají společnou aritu a `g` přijímá `k` výsledků. | `COMPOSITION(SUCCESSOR,SUCCESSOR)` vrátí z `3` hodnotu `5` za 3 kroky. Testuje se i pořadí a nekompatibilní arity. |
+| `COMBINE(f1,...)` | Na stejných vstupech vyhodnotí zleva doprava neprázdnou posloupnost skalárních funkcí a vrátí uspořádanou n-tici. | Při složkách `PROJECTION(2,2)`, `ZERO(2)` a `PROJECTION(2,1)` vrátí z `(7,8)` vektor `(8,0,7)`. Testy ověřují i jednosložkový vektor a rozvinutí v kompozici. |
+| `RECURSION(g,h)` | `f(x,0) = g(x)` a `f(x,j+1) = h(x,j,f(x,j))`. Pro základ arity `k` má `h` aritu `k+2` a `f` aritu `k+1`. | Níže uvedené `SUM(3,2)` vyjde `5`. Testy kontrolují předání pevných parametrů, indexu i předchozí hodnoty. |
+| `MINIMIZATION(g)` | Zkouší `g(x,z)` pro `z = 0,1,…`. Vrací první `z`, u něhož vyjde nula po dokončení všech předchozích pokusů. Tělo má o jeden argument víc než vytvořená funkce. | `MINIMIZATION(ZERO(1))` vrátí `0` za 3 kroky. Testy ověřují i vyčerpání limitu a čekání na nedokončeného kandidáta. |
+
+`COMBINE` je vektorové rozšíření skalárního modelu PRF. Uvnitř seznamu
+vnitřních funkcí kompozice se rozvine na jednotlivé složky. Vnější funkce
+kompozice, základ a krok rekurze a tělo minimalizace vyžadují skaláry.
+Konstanty vznikají skládáním následníka s nulou. Například
+`COMPOSITION(SUCCESSOR,ZERO(2))` je dvojargumentová jednička. Sčítání,
+násobení a další aritmetika jsou předpisy složené z těchto uzlů.
+
+Příklad `S(S(x))` lze sestavit i přes Python API. Python spusť
+z kořene projektu příkazem `PYTHONPATH=src python3`.
 
 ```python
 from prf_interpreter import Composition, EvaluationContext, Successor, evaluate
@@ -89,20 +90,66 @@ print(result.status.value, result.value, result.steps, result.maximum_depth)
 ```
 
 Výstup je `RESULT 5 3 2`. Při limitu `2` běh vrátí `STEP_LIMIT_EXCEEDED`.
-Modul `prf_interpreter.arithmetic` obsahuje předpisy `ADD`, `PRED`, `SUB`,
-`MULTIPLY` (`MUL`) a `POWER`. Lze je předat stejnému `evaluate`.
-Pravidla konstrukcí, rozpočet kroků a příklady minimalizace popisuje
-[model funkcí PRF](docs/MODEL.md).
+
+### Účtování kroků
+
+Každý vstup do uzlu AST stojí jeden krok. Kompozice přičítá kroky všech
+vnitřních funkcí a vnější funkce. Samostatná kombinace přičítá kroky všech
+složek, při jejím rozvinutí uvnitř kompozice se vlastní krok kombinace
+neúčtuje. Rekurze účtuje základ a u každé iterace jeden krok
+`RECURSION_STEP` plus výpočet krokové funkce. Minimalizace účtuje u každého
+kandidáta včetně nuly jeden krok `MIN_CANDIDATE` plus výpočet jeho těla.
+Parser, validace a tisk výsledku mají nulovou cenu.
+
+Všechny podvýpočty sdílejí jeden kontext. Kořen má hloubku 1 a podvýpočet
+o jednu větší. Události `RECURSION_STEP` a `MIN_CANDIDATE` mají hloubku
+příslušného uzlu.
+Rozpočet se ověřuje před dalším krokem, takže dokončení přesně na hranici
+limitu uspěje.
+
+Vyčerpání rozpočtu popisuje průběh konkrétního běhu. Například u `S(S(3))`
+stačí zvýšit limit ze 2 na 3. Naproti tomu `MINIMIZATION(SUCCESSOR)` je
+matematicky nedefinovaná, protože `z + 1` je kladné pro každé přirozené `z`.
+Při nedostatečném limitu mají oba výpočty stejný stav
+`STEP_LIMIT_EXCEEDED`.
 
 ## Textový vstup
 
-`parse_expression` načte jeden funkční výraz. `parse_program` načte
-definice, požadavek na výpočet a limit. Ukázka rekurzivního sčítání v textu
-včetně vyhodnocení přes Python API je v [popisu textového zápisu](docs/MODEL.md#textový-zápis).
+Textový program zapisuje AST pomocí konstruktorů z tabulky. Zápis
+`COMBINATION` je alias pro `COMBINE`. Příkaz `DEFINE jméno = výraz`
+pojmenuje uzel. Na dříve definovaný uzel odkazuje samotné jméno nebo
+`REFERENCE(jméno)`. Jména rozlišují velikost písmen a mají tvar
+`[A-Za-z_][A-Za-z_0-9]*`. Prázdné místo a komentáře od `#` do konce řádku
+parser ignoruje.
+
+Program smí obsahovat jeden příkaz `EVALUATE jméno(argumenty)` a jeden
+`STEP_LIMIT n`. Příkazová řádka vyžaduje `EVALUATE` v hlavním vstupu.
+Například zápis `x + y` vyjadřuje následující strukturální program.
+Vypíše hodnotu `5` za `10` kroků. Krok zde zvětšuje předchozí výsledek,
+který je třetím argumentem funkce kroku.
+
+```bash
+python3 src/run.py - <<'PRF'
+DEFINE SUM = RECURSION(PROJECTION(1,1), COMPOSITION(SUCCESSOR, PROJECTION(3,3)))
+EVALUATE SUM(3,2)
+STEP_LIMIT 10
+PRF
+```
+
+V Python API načte `parse_expression` jeden funkční výraz.
+`parse_program` načte definice, požadavek na výpočet a limit.
+
+## Povinné funkce
 
 Soubor [functions/required.txt](functions/required.txt) obsahuje definice
 základní aritmetiky, podílu, zbytku, ekvivalence a tříargumentového součtu
-i součinu. Z projektového adresáře ho lze načíst přes `parse_program`.
+i součinu. `SIGMA(x,y,z)` vrací součet tří členů a `PI(x,y,z)` jejich
+součin. `QUOTIENT(x,y)` a `MODULO(x,y)` dávají pro kladný dělitel
+celočíselný podíl a zbytek. Pro `y = 0` vracejí podle zvolené definice
+`0` a `x`. `EQUIVALENCE` (`EQ`) vrací při rovnosti 1 a jinak 0.
+`EQ0` označuje absolutní rozdíl.
+
+Knihovnu lze načíst z projektového adresáře přes `parse_program`.
 
 ```python
 from pathlib import Path
@@ -124,7 +171,7 @@ QUOTIENT 2 1342
 MODULO 1 1476
 ```
 
-## Individuální funkce P26127
+## Individuální funkce
 
 Poslední tři číslice studentského čísla určují `(a, b, c) = (1, 2, 7)`.
 [functions/individual.txt](functions/individual.txt) obsahuje definice
@@ -157,29 +204,48 @@ Pro `(3, 1)` dávají `R`, `M` a `H` hodnoty `2`, `0` a `4`. Vnější
 kompozice tedy vypočítá `(2·2 + 0)·4 = 16`. Běh vyžaduje 270 kroků
 a dosahuje hloubky 11. Hranici rozpočtu lze ověřit z projektového adresáře.
 
-```python
-from pathlib import Path
-
-from prf_interpreter import EvaluationContext, evaluate
-from prf_interpreter.parser import parse_program
-
-directory = Path("functions")
-required = parse_program((directory / "required.txt").read_text(encoding="utf-8"))
-individual = (directory / "individual.txt").read_text(encoding="utf-8")
-function = parse_program(individual, required.environment).environment["F"]
-for limit in (270, 269):
-    result = evaluate(function, (3, 1), EvaluationContext(limit))
-    print(limit, result.status.value, result.value, result.steps, result.maximum_depth)
+```bash
+python3 src/run.py --max-steps 270 --load functions/required.txt --load functions/individual.txt examples/input.txt
+python3 src/run.py --max-steps 269 --load functions/required.txt --load functions/individual.txt examples/input.txt
 ```
 
-```text
-270 RESULT 16 270 11
-269 STEP_LIMIT_EXCEEDED None 269 11
-```
+| Limit | Stav | Hodnota | Kroky | Maximální hloubka |
+|---|---|---|---|---|
+| 270 | `RESULT` | 16 | 270 | 11 |
+| 269 | `STEP_LIMIT_EXCEEDED` | | 269 | 11 |
+
+Druhý příkaz vrátí návratový kód `1`.
+
+## Omezení
+
+- Parser přijímá nejvýše 128 úrovní zanoření v textovém zápisu. Hloubku
+  AST vytvořeného přes Python API tímto limitem evaluátor neomezuje.
+- Desetinné vstupní literály podléhají limitu běžícího Pythonu. Vypočtené
+  hodnoty nad touto hranicí se na výstupu i v trase tisknou po blocích.
+- Kompozice vyžaduje alespoň jednu vnitřní funkci. Složky kombinace jsou
+  skalární, takže vnořený vektor nelze zapsat.
 
 ## Generování individuálních variant
 
-`prf_interpreter.individual.make_individual` sestaví textovou definici
-pro zadané studentské číslo a připojí matematické odvození i popis
-definičního oboru. [Přehled variant](docs/VARIANTS.md) uvádí volby `EQ`
-a `EQ0`, řešení rozporných řádků `b = 8/9` a příklad vyhodnocení.
+`prf_interpreter.individual.make_individual` sestaví definici pro zadané
+studentské číslo a připojí odvození s popisem definičního oboru. Výchozí
+`EQ` hledá první nerovnost, volba `equality="EQ0"` hledá první rovnost.
+Pro rozporné řádky `b = 8/9` vyžaduje generátor výslovný argument
+`r89="formula"` pro uvedený vzorec nebo `r89="recurrence"` pro uvedenou
+rekurenci.
+
+## Vytvoření odevzdání
+
+Z adresáře `XTILO/` sestavíš osobní archiv následujícím příkazem.
+
+```bash
+python3 prepare.py P26127 --name 'Kryštof Kristuf'
+```
+
+Archiv se uloží jako `dist/PRF_P26127.zip`. Přepínač `--output` změní
+umístění při zachování názvu podle studentského čísla. Existující archiv
+skript odmítne přepsat.
+
+Volby `--equality` a `--r89` se předávají generátoru variant. Přepínače
+`--input X Y` a `--max-steps N` určují vstup a rozpočet ukázkového
+výpočtu. ZIP vznikne, pokud ukázkový výpočet skončí s výsledkem.

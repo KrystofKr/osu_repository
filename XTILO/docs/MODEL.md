@@ -131,7 +131,7 @@ zvýší při dosažení `3` a `6`, takže podíl vyjde `2`. `MODULO(x, y)` spo�
 
 Při `y = 0` je `v·y + y` stále nula a `j + 1` je kladné. Každý krok
 tedy přičte nulu. Tato definice dává `QUOTIENT(x, 0) = 0` a následně
-`MODULO(x, 0) = x`. [Testy knihovny](../tests/test_required.py) ověřují
+`MODULO(x, 0) = x`. [Testy knihovny](../tests/test_interpreter.py) ověřují
 hodnoty, arity a vybrané počty kroků.
 
 ## Neměnnost a validace grafu
@@ -192,7 +192,7 @@ argumenty. Pro `S(S(3))` má trasa tuto podobu.
 | 2 | 2 | `SUCCESSOR` | `(3,)` |
 | 3 | 2 | `SUCCESSOR` | `(4,)` |
 
-Testy hodnot, statistiky a trasování jsou v [test_evaluator.py](../tests/test_evaluator.py).
+Testy hodnot, statistiky a trasování jsou v [test_interpreter.py](../tests/test_interpreter.py).
 
 ## Minimalizace a nedefinovanost
 
