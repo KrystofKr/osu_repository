@@ -176,3 +176,10 @@ for limit in (270, 269):
 270 RESULT 16 270 11
 269 STEP_LIMIT_EXCEEDED None 269 11
 ```
+
+## Generování individuálních variant
+
+`prf_interpreter.individual.make_individual` sestaví textovou definici
+pro zadané studentské číslo a připojí matematické odvození i popis
+definičního oboru. [Přehled variant](docs/VARIANTS.md) uvádí volby `EQ`
+a `EQ0`, řešení rozporných řádků `b = 8/9` a příklad vyhodnocení.
