@@ -99,12 +99,21 @@ class _Collect:
     outer: Function | None = None
 
 
+@dataclass(frozen=True, slots=True)
+class _RecursionStep:
+    function: Function
+    parameters: tuple[int, ...]
+    index: int
+    iterations: int
+    depth: int
+
+
 def _run(
     function: Function,
     arguments: tuple[int, ...],
     context: EvaluationContext,
 ) -> int | tuple[int, ...]:
-    tasks: list[_Call | _Collect] = [_Call(function, arguments, 1)]
+    tasks: list[_Call | _Collect | _RecursionStep] = [_Call(function, arguments, 1)]
     values: list[int] = []
     while tasks:
         task = tasks.pop()
@@ -118,8 +127,20 @@ def _run(
             tasks.append(_Call(task.outer, collected, task.child_depth))
             continue
 
+        if isinstance(task, _RecursionStep):
+            previous = values.pop()
+            step_arguments = (*task.parameters, task.index, previous)
+            context._tick(task.depth, "RECURSION_STEP", step_arguments)
+            next_index = task.index + 1
+            if next_index < task.iterations:
+                tasks.append(_RecursionStep(
+                    task.function, task.parameters, next_index, task.iterations, task.depth,
+                ))
+            tasks.append(_Call(task.function, step_arguments, task.depth + 1))
+            continue
+
         node, args, depth = task.function, task.arguments, task.depth
-        if isinstance(node, (Recursion, Minimization)):
+        if isinstance(node, Minimization):
             raise _UnsupportedOperation(f"Evaluátor nepodporuje uzel {type(node).__name__}.")
         context._tick(depth, type(node).__name__.upper(), args)
         if isinstance(node, Zero):
@@ -128,6 +149,11 @@ def _run(
             values.append(args[0] + 1)
         elif isinstance(node, Projection):
             values.append(args[node.index - 1])
+        elif isinstance(node, Recursion):
+            parameters, iterations = args[:-1], args[-1]
+            if iterations:
+                tasks.append(_RecursionStep(node.step, parameters, 0, iterations, depth))
+            tasks.append(_Call(node.base, parameters, depth + 1))
         else:
             child_depth = depth + 1
             if isinstance(node, Composition):

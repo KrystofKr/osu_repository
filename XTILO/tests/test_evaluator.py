@@ -116,6 +116,50 @@ class EvaluationTests(unittest.TestCase):
         result = evaluate(node, (0,), EvaluationContext(3001))
         self.assertEqual(result, Result(Status.RESULT, 1500, 3001, 1501, 3001))
 
+    def test_recursion_with_zero_iterations_only_evaluates_base(self):
+        node = Recursion(Projection(2, 2), Projection(4, 3))
+        events = []
+        result = evaluate(node, (7, 8, 0), EvaluationContext(2, trace=events.append))
+        self.assertEqual(result, Result(Status.RESULT, 8, 2, 2, 2))
+        self.assertEqual(events, [
+            TraceEvent(1, 1, "RECURSION", (7, 8, 0)),
+            TraceEvent(2, 2, "PROJECTION", (7, 8)),
+        ])
+
+    def test_recursion_passes_fixed_parameters_index_and_previous_value(self):
+        node = Recursion(Projection(2, 2), Projection(4, 3))
+        events = []
+        result = evaluate(node, (7, 8, 2), EvaluationContext(6, trace=events.append))
+        self.assertEqual(result, Result(Status.RESULT, 1, 6, 2, 6))
+        self.assertEqual(events, [
+            TraceEvent(1, 1, "RECURSION", (7, 8, 2)),
+            TraceEvent(2, 2, "PROJECTION", (7, 8)),
+            TraceEvent(3, 1, "RECURSION_STEP", (7, 8, 0, 8)),
+            TraceEvent(4, 2, "PROJECTION", (7, 8, 0, 8)),
+            TraceEvent(5, 1, "RECURSION_STEP", (7, 8, 1, 0)),
+            TraceEvent(6, 2, "PROJECTION", (7, 8, 1, 0)),
+        ])
+
+    def test_recursion_spends_budget_before_each_step_body(self):
+        node = Recursion(Zero(0), Projection(2, 2))
+        arguments = (10**80,)
+        events = []
+        context = EvaluationContext(2, trace=events.append)
+        stopped_before_iteration = evaluate(node, arguments, context)
+        self.assertEqual(stopped_before_iteration, Result(
+            Status.STEP_LIMIT_EXCEEDED, steps=2, maximum_depth=2, step_limit=2,
+        ))
+        initial_events = [TraceEvent(1, 1, "RECURSION", arguments), TraceEvent(2, 2, "ZERO", ())]
+        self.assertEqual(events, initial_events)
+
+        events.clear()
+        context.step_limit = 3
+        stopped_before_body = evaluate(node, arguments, context)
+        self.assertEqual(stopped_before_body, Result(
+            Status.STEP_LIMIT_EXCEEDED, steps=3, maximum_depth=2, step_limit=3,
+        ))
+        self.assertEqual(events, [*initial_events, TraceEvent(3, 1, "RECURSION_STEP", (0, 0))])
+
 
 class EvaluationValidationTests(unittest.TestCase):
     def test_bad_arguments_are_rejected_before_first_step(self):
@@ -152,15 +196,12 @@ class EvaluationValidationTests(unittest.TestCase):
         )
         self.assertEqual(events, [])
 
-    def test_unsupported_operators_have_an_explicit_diagnostic(self):
-        nodes = (Recursion(Zero(0), Projection(2, 2)), Minimization(Zero(2)))
-        for node in nodes:
-            with self.subTest(node=node):
-                result = evaluate(node, (0,))
-                self.assertEqual(result.status, Status.INVALID_FUNCTION)
-                self.assertIn(type(node).__name__, result.error)
-                self.assertIsNone(result.value)
-                self.assertEqual((result.steps, result.maximum_depth), (0, 0))
+    def test_unsupported_minimization_has_an_explicit_diagnostic(self):
+        result = evaluate(Minimization(Zero(2)), (0,))
+        self.assertEqual(result.status, Status.INVALID_FUNCTION)
+        self.assertIn("Minimization", result.error)
+        self.assertIsNone(result.value)
+        self.assertEqual((result.steps, result.maximum_depth), (0, 0))
 
     def test_context_reuse_resets_statistics_and_keeps_previous_results(self):
         events = []

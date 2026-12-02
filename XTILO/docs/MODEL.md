@@ -42,32 +42,60 @@ rozvine na její skalární složky ve stejném pořadí. Například
 
 ## Rekurzivní předpis sčítání
 
-Pro `ADD(x, 0) = x` a `ADD(x, y+1) = S(ADD(x, y))` potřebujeme základ,
-který přijímá `x`, a krok, který přijímá `(x, y, předchozí výsledek)`.
-Krok použije následníka na třetí argument:
+Pro `ADD(x, 0) = x` a `ADD(x, j+1) = S(ADD(x, j))` má základ jediný
+parametr `x`. Krok přijímá trojici `(x, j, v)`, kde `v` je předchozí
+výsledek. Použije následníka na třetí argument.
 
 ```python
 from prf_interpreter import (
-    Composition, Projection, Recursion, Successor, validate_function,
+    Composition, Projection, Recursion, Successor, evaluate,
 )
 
 base = Projection(1, 1)
 step = Composition(Successor(), (Projection(3, 3),))
 addition = Recursion(base, step)
-validate_function(addition)
 print(base.arity, step.arity, addition.arity)
+result = evaluate(addition, (3, 2))
+print(result.status.value, result.value, result.steps, result.maximum_depth)
 ```
 
-Výstup:
+První řádek vypíše arity. Druhý uvádí stav, hodnotu, počet kroků a hloubku.
 
 ```text
 1 3 2
+RESULT 5 10 3
 ```
 
-Strom popisuje funkci dvou argumentů. Třída `Recursion` přitom nezná
-sčítání: stejný konstruktor lze použít s jiným základem a krokem.
-Konstanty se obdobně skládají z `Zero(n)` a opakovaných kompozic
-s `Successor()`. Pro aritmetiku ani konstanty neexistují zvláštní uzly.
+V bázi platí `ADD(x, 0) = x = x + 0`. Předpokládejme `ADD(x, j) = x + j`.
+Krok vybere předchozí výsledek a použije na něj následníka, proto
+`ADD(x, j+1) = S(x + j) = x + (j+1)`. Indukcí tedy platí `ADD(x, y) = x + y`
+pro každé přirozené `y`.
+
+Pro `ADD(3, 2)` je výsledek základu `3`. Oba kroky dostanou stejný pevný
+parametr `x = 3`.
+
+| Index `j` | Vstup kroku `(x, j, v)` | Výsledek kroku |
+|---|---|---|
+| `0` | `(3, 0, 3)` | `4` |
+| `1` | `(3, 1, 4)` | `5` |
+
+Vstup do rekurze a vyhodnocení základu stojí dohromady dva kroky. Každá
+iterace stojí čtyři kroky za `RECURSION_STEP`, kompozici, projekci
+a následníka. Celková cena je `2 + 4y` kroků.
+
+## Odvozená aritmetika
+
+Předpisy v `prf_interpreter.arithmetic` jsou složené z obecných uzlů AST.
+Konstanty vznikají z `Zero(n)` a kompozic s `Successor()`.
+
+| Předpis | Základ | Krok s předchozí hodnotou `v` |
+|---|---|---|
+| `PRED(y)` | `0` | Vrátí aktuální index `j`, tedy `PRED(j+1) = j`. |
+| `SUB(x, y)` | `x` | `PRED(v)`. Výsledek je `max(x - y, 0)`. |
+| `MULTIPLY(x, y)` | `0` | `ADD(x, v)`. Jméno `MUL` odkazuje na tentýž AST. |
+| `POWER(x, y)` | `S(0) = 1` | `MULTIPLY(v, x)`. Volba základu dává i `POWER(0, 0) = 1`. |
+
+[Testy aritmetiky](../tests/test_arithmetic.py) ověřují hodnoty a počet kroků.
 
 ## Neměnnost a validace grafu
 
@@ -94,9 +122,9 @@ nezáporné Python `int`. Neplatný AST vrací `INVALID_FUNCTION`, chyba vstupu
 vrací `INVALID_ARGUMENTS`. Při chybném počtu argumentů výsledek obsahuje
 očekávanou i přijatou aritu. Validace nespotřebovává kroky.
 
-Evaluátor podporuje `Zero`, `Successor`, `Projection`, `Composition`
-a `Combination`. Pokud během vyhodnocování narazí na `Recursion` nebo
-`Minimization`, vrátí `INVALID_FUNCTION` s informací o nepodporovaném uzlu.
+Evaluátor podporuje `Zero`, `Successor`, `Projection`, `Composition`,
+`Combination` a `Recursion`. Při pokusu vyhodnotit `Minimization` vrátí
+`INVALID_FUNCTION` s informací o nepodporovaném uzlu.
 
 Každý vstup do uzlu stojí jeden krok. Kompozice vyhodnotí nejprve všechny
 vnitřní funkce zleva doprava a z jejich výsledků sestaví vstup pro vnější
@@ -105,6 +133,12 @@ Kombinace rozvinutá uvnitř kompozice nemá vlastní krok. Sdílený uzel se
 vyhodnotí při každém použití. Kořen má hloubku `1` a jeho podfunkce mají
 hloubku o jedna větší. Výpočet používá vlastní zásobník úloh a zásobník
 výsledků podvýpočtů.
+
+Rekurze nejprve vyhodnotí základ na pevných parametrech. Poslední vstup
+určuje počet iterací. Každá iterace přidá jeden krok `RECURSION_STEP`
+na hloubce uzlu rekurze a vyhodnotí krokovou funkci o jednu úroveň hlouběji.
+Iterace používají stejnou hloubku. Vyhodnocení kroku předá hodnotu další
+iteraci nebo vrátí výsledek celé rekurze.
 
 `EvaluationContext` má výchozí limit `100_000` kroků. Počítadlo kroků
 a maximální hloubka se při každém volání `evaluate` vynulují. Rozpočet

@@ -5,7 +5,7 @@ Kryštof Kristuf - P26127
 Projekt interpretu PRF v Pythonu 3.10+. Pro běh a testy používá pouze
 standardní knihovnu. Balíček obsahuje neměnné uzly AST, odvozování arit
 a validaci grafu. Python API vyhodnocuje nulu, následníka, projekci,
-kompozici a kombinaci s nastavitelným limitem kroků.
+kompozici, kombinaci a primitivní rekurzi s nastavitelným limitem kroků.
 Osobní varianta vychází z číslic `(a, b, c) = (1, 2, 7)` s konvencí EQ.
 
 ## Práce bez instalace
@@ -54,5 +54,6 @@ print(result.status.value, result.value, result.steps, result.maximum_depth)
 ```
 
 Výstup je `RESULT 5 3 2`. Při limitu `2` běh vrátí `STEP_LIMIT_EXCEEDED`.
-Evaluace je dostupná přes Python API. Pravidla konstrukcí, rozpočet kroků
-a podporované operace popisuje [model funkcí PRF](docs/MODEL.md).
+Modul `prf_interpreter.arithmetic` obsahuje předpisy `ADD`, `PRED`, `SUB`,
+`MULTIPLY` (`MUL`) a `POWER`. Lze je předat stejnému `evaluate`.
+Pravidla konstrukcí a rozpočet kroků popisuje [model funkcí PRF](docs/MODEL.md).
