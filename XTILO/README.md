@@ -90,3 +90,56 @@ Výstup uvádí jméno, hodnotu a počet kroků.
 QUOTIENT 2 1342
 MODULO 1 1476
 ```
+
+## Individuální funkce P26127
+
+Poslední tři číslice studentského čísla určují `(a, b, c) = (1, 2, 7)`.
+[functions/individual.txt](functions/individual.txt) obsahuje definice
+`R`, `G`, `M`, `H` a `F` pro konvenci `EQ`.
+
+| Číslice | Předpis |
+|---|---|
+| `a = 1` | `F(x, y) = (2·R(x, y) + M(x, y))·H(x, y)` |
+| `b = 2` | `R(x, 0) = x`, `R(x, j+1) = PRED(R(x, j))` a `H(x, y) = x + y` |
+| `c = 7` | `G(x, y, z) = EQ(2z + 1, x)` a `M(x, y) = μz[G(x, y, z) = 0]` |
+
+`R(x, y) = max(x − y, 0)` plyne indukcí podle `y`. V základu je
+`R(x, 0) = x = max(x − 0, 0)`. Je-li předchozí hodnota `max(x − j, 0)`,
+aplikace `PRED(v) = max(v − 1, 0)` dá `max(x − (j + 1), 0)`.
+V AST krok vybírá předchozí výsledek třetí projekcí.
+
+`G` používá první a třetí vstup z trojice `(x, y, z)`. Protože `EQ` vrací
+jedničku při rovnosti, minimalizace hledá nejmenší `z` splňující `2z + 1 ≠ x`.
+Pro `x ≠ 1` je už `G(x, y, 0) = EQ(1, x) = 0`, tedy `M(x, y) = 0`.
+Pro `x = 1` vrátí první pokus `1` a druhý `G(1, y, 1) = EQ(3, 1) = 0`,
+takže `M(1, y) = 1`. Každé hledání tak skončí nejvýše po dvou kandidátech.
+
+`R` a `H` jsou definované pro všechny dvojice přirozených čísel a `M`
+vždy skončí. Sčítání a násobení v `F` jsou také totální, takže definiční
+obor `F` je `ℕ²` včetně nul. Uzavřený předpis je
+`F(x, y) = (2·max(x − y, 0) + [x = 1])·(x + y)`, kde `[x = 1]` je
+jednička pro `x = 1` a nula pro ostatní `x`.
+
+Pro `(3, 1)` dávají `R`, `M` a `H` hodnoty `2`, `0` a `4`. Vnější
+kompozice tedy vypočítá `(2·2 + 0)·4 = 16`. Běh vyžaduje 270 kroků
+a dosahuje hloubky 11. Hranici rozpočtu lze ověřit z projektového adresáře.
+
+```python
+from pathlib import Path
+
+from prf_interpreter import EvaluationContext, evaluate
+from prf_interpreter.parser import parse_program
+
+directory = Path("functions")
+required = parse_program((directory / "required.txt").read_text(encoding="utf-8"))
+individual = (directory / "individual.txt").read_text(encoding="utf-8")
+function = parse_program(individual, required.environment).environment["F"]
+for limit in (270, 269):
+    result = evaluate(function, (3, 1), EvaluationContext(limit))
+    print(limit, result.status.value, result.value, result.steps, result.maximum_depth)
+```
+
+```text
+270 RESULT 16 270 11
+269 STEP_LIMIT_EXCEEDED None 269 11
+```

@@ -1,0 +1,40 @@
+# Student ID: P26127
+# Parameters: a=1, b=2, c=7
+# Načíst po functions/required.txt.
+
+DEFINE R = RECURSION(
+    PROJECTION(1, 1),
+    COMPOSITION(PRED, PROJECTION(3, 3))
+)
+
+# Tělo G přijímá (x, y, z) a porovnává následníka dvojnásobku z s x.
+DEFINE G = COMPOSITION(
+    EQ,
+    COMPOSITION(
+        SUCCESSOR,
+        COMPOSITION(
+            MULTIPLY,
+            PROJECTION(3, 3),
+            COMPOSITION(SUCCESSOR, COMPOSITION(SUCCESSOR, ZERO(3)))
+        )
+    ),
+    PROJECTION(3, 1)
+)
+
+# EQ dává nulu při nerovnosti, takže M najde nejmenší z splňující 2z + 1 ≠ x.
+DEFINE M = MINIMIZATION(G)
+DEFINE H = COMPOSITION(ADD, PROJECTION(2, 1), PROJECTION(2, 2))
+
+DEFINE F = COMPOSITION(
+    MULTIPLY,
+    COMPOSITION(
+        ADD,
+        COMPOSITION(
+            MULTIPLY,
+            R,
+            COMPOSITION(SUCCESSOR, COMPOSITION(SUCCESSOR, ZERO(2)))
+        ),
+        M
+    ),
+    H
+)
