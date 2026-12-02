@@ -85,5 +85,44 @@ k druhému dovolené sdílení. Časová složitost je `O(V + E)` pro počet uzl
 a hran. Hloubka stromu není omezena zásobníkem volání Pythonu.
 
 Testy konstrukcí a grafu jsou v [test_ast.py](../tests/test_ast.py).
-Evaluátor zatím není implementován; pravidla výpočtu v tomto dokumentu
-vymezují význam konstrukcí, nikoli výsledky provedených evaluací.
+
+## Evaluace a rozpočet kroků
+
+`evaluate(function, arguments, context=None)` ověří AST, počet a hodnoty
+argumentů. Argumenty jsou iterovatelné a jejich hodnoty musejí být přesné
+nezáporné Python `int`. Neplatný AST vrací `INVALID_FUNCTION`, chyba vstupu
+vrací `INVALID_ARGUMENTS`. Při chybném počtu argumentů výsledek obsahuje
+očekávanou i přijatou aritu. Validace nespotřebovává kroky.
+
+Evaluátor podporuje `Zero`, `Successor`, `Projection`, `Composition`
+a `Combination`. Pokud během vyhodnocování narazí na `Recursion` nebo
+`Minimization`, vrátí `INVALID_FUNCTION` s informací o nepodporovaném uzlu.
+
+Každý vstup do uzlu stojí jeden krok. Kompozice vyhodnotí nejprve všechny
+vnitřní funkce zleva doprava a z jejich výsledků sestaví vstup pro vnější
+funkci. Samostatná kombinace vrací n-tici výsledků ve stejném pořadí.
+Kombinace rozvinutá uvnitř kompozice nemá vlastní krok. Sdílený uzel se
+vyhodnotí při každém použití. Kořen má hloubku `1` a jeho podfunkce mají
+hloubku o jedna větší. Výpočet používá vlastní zásobník úloh a zásobník
+výsledků podvýpočtů.
+
+`EvaluationContext` má výchozí limit `100_000` kroků. Počítadlo kroků
+a maximální hloubka se při každém volání `evaluate` vynulují. Rozpočet
+se kontroluje před započtením kroku, takže přesně dosažený limit stačí
+k dokončení posledního kroku. Pokud rozpočet nestačí na další potřebný
+krok, evaluátor vrací `STEP_LIMIT_EXCEEDED` s `value=None`. Maximální
+hloubka zahrnuje jen uzly, do kterých běh vstoupil. Vyčerpaný limit
+vypovídá o tomto běhu s daným rozpočtem. Například u `S(S(3))` je limit
+`2` vyčerpán, s limitem `3` má funkce výsledek `5`.
+
+Volitelný callback `trace` dostane jeden `TraceEvent` za každý započtený
+krok. Událost nese pořadí kroku, hloubku, název operace a aktuální
+argumenty. Pro `S(S(3))` má trasa tuto podobu.
+
+| Krok | Hloubka | Operace | Argumenty |
+|---|---|---|---|
+| 1 | 1 | `COMPOSITION` | `(3,)` |
+| 2 | 2 | `SUCCESSOR` | `(3,)` |
+| 3 | 2 | `SUCCESSOR` | `(4,)` |
+
+Testy hodnot, statistiky a trasování jsou v [test_evaluator.py](../tests/test_evaluator.py).

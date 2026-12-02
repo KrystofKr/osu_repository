@@ -4,7 +4,8 @@ Kryštof Kristuf - P26127
 
 Projekt interpretu PRF v Pythonu 3.10+. Pro běh a testy používá pouze
 standardní knihovnu. Balíček obsahuje neměnné uzly AST, odvozování arit
-a validaci grafu. Evaluátor, parser a CLI dosud nejsou implementovány.
+a validaci grafu. Python API vyhodnocuje nulu, následníka, projekci,
+kompozici a kombinaci s nastavitelným limitem kroků.
 Osobní varianta vychází z číslic `(a, b, c) = (1, 2, 7)` s konvencí EQ.
 
 ## Práce bez instalace
@@ -27,7 +28,7 @@ python3 -m unittest discover -s tests -t . -v
 Soubor `tests/__init__.py` přidává lokální `src/` do vyhledávací cesty Pythonu.
 Test importu spouští nový proces s vypnutými `site-packages` a ignorováním
 proměnných prostředí Pythonu (`-E -S`). Kontroluje načtení místních zdrojů
-bez instalace; vyhodnocování funkcí ještě netestuje.
+bez instalace. Testy evaluátoru ověřují hodnoty, limit, hloubku a trasování.
 
 ## Struktura a instalace
 
@@ -41,10 +42,17 @@ běhové závislosti.
 
 ## AST a evaluátor
 
-AST je datový popis stavby funkce. Například zápis
-`COMPOSITION(SUCCESSOR, SUCCESSOR)` popisuje složení následníka se sebou samým,
-tedy matematicky `S(S(x))`. Samotný strom neprovádí výpočet.
+AST popisuje stavbu funkce. Následující příklad sestaví `S(S(x))` a vyhodnotí
+ji pro vstup `3`. Spusť ho v Pythonu z projektového adresáře s `PYTHONPATH=src`.
 
-Evaluátor bude strom procházet a aplikovat pravidla jeho uzlů na konkrétní
-argumenty. Pro vstup `3` by nejprve vnitřní následník vytvořil `4` a vnější
-následník potom `5`.
+```python
+from prf_interpreter import Composition, EvaluationContext, Successor, evaluate
+
+function = Composition(Successor(), (Successor(),))
+result = evaluate(function, (3,), EvaluationContext(step_limit=3))
+print(result.status.value, result.value, result.steps, result.maximum_depth)
+```
+
+Výstup je `RESULT 5 3 2`. Při limitu `2` běh vrátí `STEP_LIMIT_EXCEEDED`.
+Evaluace je dostupná přes Python API. Pravidla konstrukcí, rozpočet kroků
+a podporované operace popisuje [model funkcí PRF](docs/MODEL.md).
