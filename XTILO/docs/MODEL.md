@@ -193,3 +193,62 @@ pozdějšího kandidáta vrátí nulu. Například `g(z) = μt[SUB(1, z) = 0]`
 je pro `z = 0` nedefinované a pro `z = 1` vrátí `0`. Vnější `μz[g(z) = 0]`
 začne výpočtem `g(0)` a k výpočtu `g(1)` se nedostane. Stejná striktnost
 platí u kompozice. Vyhodnocení násobení nulou čeká i na druhou podfunkci.
+
+## Textový zápis
+
+Funkční výraz používá stejné konstrukce jako Python API.
+
+```text
+ZERO(n)
+SUCCESSOR
+PROJECTION(n,i)
+COMPOSITION(g,h1,...)
+RECURSION(base,step)
+MINIMIZATION(body)
+COMBINE(f1,...)
+REFERENCE(name)
+```
+
+Pro `COMBINE` je dostupný také zápis `COMBINATION`. Samotné jméno známé
+funkce a `REFERENCE(name)` označují stejný uzel. `parse_expression` načte
+právě jeden celý funkční výraz, případně s dodanou tabulkou jmen.
+
+Program může obsahovat příkazy `DEFINE name = expression` a nejvýše po
+jednom příkazu `EVALUATE name(arguments)` a `STEP_LIMIT n`. Jméno musí být
+známé při použití. Identifikátory odpovídají `[A-Za-z_][A-Za-z_0-9]*`,
+rozlišují velikost písmen a názvy příkazů a konstrukcí jsou rezervované.
+Mezery a komentáře od `#` do konce řádku se ignorují. Příkazy i výrazy
+mohou být na jednom řádku nebo rozdělené do více řádků.
+
+Matematický předpis `x + y` lze zapsat pomocí primitivní rekurze.
+
+```python
+from prf_interpreter import EvaluationContext, evaluate
+from prf_interpreter.parser import parse_program
+
+program = parse_program("""
+    DEFINE ADD = RECURSION(PROJECTION(1,1), COMPOSITION(SUCCESSOR, PROJECTION(3,3)))
+    DEFINE F = REFERENCE(ADD)
+    EVALUATE F(3, 2)
+    STEP_LIMIT 10
+""")
+request = program.evaluation
+assert request is not None and program.step_limit is not None
+result = evaluate(
+    program.environment[request.name], request.arguments, EvaluationContext(program.step_limit),
+)
+print(result.status.value, result.value, result.steps)
+```
+
+Výstup je `RESULT 5 10`. `parse_program` vrací vlastní tabulku definic
+`environment`, volitelný požadavek `evaluation` a volitelný limit
+`step_limit`. Volání `evaluate` použije argumenty a limit až po načtení.
+Argumenty v `EVALUATE` mohou mít znaménko. Záporný argument se načte a při
+volání `evaluate` způsobí stav `INVALID_ARGUMENTS`. Arity, indexy a
+`STEP_LIMIT` mají neznaménkovaný zápis.
+
+Chyby zápisu mají typ `ParseError` a uvádějí řádek a sloupec od jedné.
+Validaci arit zajišťují konstruktory uzlů. Do limitu vnoření 128 se počítá
+i nejhlouběji zapsaný uzel. Desetinné literály podléhají limitu převodu
+Pythonu. Existující tabulka předaná parseru se při načtení zkopíruje.
+[Testy parseru](../tests/test_parser.py) pokrývají také chybné vstupy.

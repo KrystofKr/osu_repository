@@ -6,7 +6,8 @@ Projekt interpretu PRF v Pythonu 3.10+. Pro běh a testy používá pouze
 standardní knihovnu. Balíček obsahuje neměnné uzly AST, odvozování arit
 a validaci grafu. Python API vyhodnocuje nulu, následníka, projekci,
 kompozici, kombinaci, primitivní rekurzi a minimalizaci s nastavitelným
-limitem kroků.
+limitem kroků. Modul `prf_interpreter.parser` převádí textový zápis na
+AST a spravuje pojmenované definice.
 Osobní varianta vychází z číslic `(a, b, c) = (1, 2, 7)` s konvencí EQ.
 
 ## Práce bez instalace
@@ -59,3 +60,9 @@ Modul `prf_interpreter.arithmetic` obsahuje předpisy `ADD`, `PRED`, `SUB`,
 `MULTIPLY` (`MUL`) a `POWER`. Lze je předat stejnému `evaluate`.
 Pravidla konstrukcí, rozpočet kroků a příklady minimalizace popisuje
 [model funkcí PRF](docs/MODEL.md).
+
+## Textový vstup
+
+`parse_expression` načte jeden funkční výraz. `parse_program` načte
+definice, požadavek na výpočet a limit. Ukázka rekurzivního sčítání v textu
+včetně vyhodnocení přes Python API je v [popisu textového zápisu](docs/MODEL.md#textový-zápis).
