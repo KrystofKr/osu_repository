@@ -39,8 +39,41 @@ bez instalace. Testy evaluátoru ověřují hodnoty, limit, hloubku a trasován�
 - `pyproject.toml`: metadata a nastavení volitelné instalace balíčku.
 
 Volitelně lze balíček instalovat do vlastního prostředí příkazem
-`python3 -m pip install .`. Sestavení používá setuptools; balíček nemá
-běhové závislosti.
+`python3 -m pip install .`. Sestavení používá setuptools. Instalace zpřístupní
+příkaz `prf` a běh vyžaduje jen standardní knihovnu.
+
+## Příkazové rozhraní
+
+Individuální příklad `F(3, 1)` spustíš přímo ze složky `XTILO/`.
+
+```bash
+python3 src/run.py --load functions/required.txt --load functions/individual.txt examples/input.txt
+```
+
+Výstup odpovídá [examples/output.txt](examples/output.txt). Každý `--load`
+načte soubor s příkazy `DEFINE`. Přepínače se zpracují v uvedeném pořadí,
+aby individuální definice mohly odkazovat na knihovnu. Stejné rozhraní
+poskytují `PYTHONPATH=src python3 -m prf_interpreter` a instalovaný příkaz
+`prf`.
+
+Znak `-` čte program ze standardního vstupu. Přepínač `--trace` vypisuje
+jednotlivé kroky na standardní chybový výstup. Standardní výstup obsahuje
+stav, hodnotu nebo diagnostiku a statistiky výpočtu.
+
+```bash
+printf '%s\n' 'DEFINE F = SUCCESSOR EVALUATE F(4)' | python3 src/run.py - --trace
+```
+
+`--max-steps N` má přednost před `STEP_LIMIT` ze vstupu, včetně `N = 0`.
+Výchozí rozpočet je 100 000 kroků. Návratový kód `0` znamená výsledek,
+`1` vyčerpaný limit nebo chybné argumenty a `2` chybu programu, souboru
+nebo přepínačů. Chyby při čtení souboru se vypisují na chybový výstup.
+
+Pro další příklady použij `examples/add.txt` nebo `examples/combine.txt`
+s `--load functions/required.txt`. `examples/limit-input.txt` používá obě
+knihovny s limitem 269. `examples/nonterminating.txt` lze spustit přímo.
+Dlouhý desetinný výstup se interně skládá z krátkých bloků. Vstupní
+literály podléhají limitu převodu Pythonu.
 
 ## AST a evaluátor
 
