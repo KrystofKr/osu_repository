@@ -15,6 +15,7 @@ from prf_interpreter import (
     Zero,
     evaluate,
 )
+from prf_interpreter.arithmetic import MULTIPLY, SUB
 from prf_interpreter.evaluator import TraceEvent
 
 
@@ -161,6 +162,79 @@ class EvaluationTests(unittest.TestCase):
         self.assertEqual(events, [*initial_events, TraceEvent(3, 1, "RECURSION_STEP", (0, 0))])
 
 
+class MinimizationTests(unittest.TestCase):
+    def test_zero_candidate_at_exact_step_limit(self):
+        node = Minimization(Zero(1))
+        events = []
+        context = EvaluationContext(3, trace=events.append)
+        expected = [
+            TraceEvent(1, 1, "MINIMIZATION", ()),
+            TraceEvent(2, 1, "MIN_CANDIDATE", (0,)),
+            TraceEvent(3, 2, "ZERO", (0,)),
+        ]
+        self.assertEqual(evaluate(node, (), context), Result(Status.RESULT, 0, 3, 2, 3))
+        self.assertEqual(events, expected)
+
+        events.clear()
+        context.step_limit = 2
+        self.assertEqual(evaluate(node, (), context), Result(
+            Status.STEP_LIMIT_EXCEEDED, steps=2, maximum_depth=1, step_limit=2,
+        ))
+        self.assertEqual(events, expected[:2])
+
+    def test_minimization_returns_first_candidate_with_zero_value(self):
+        node = Minimization(SUB)
+        events = []
+        result = evaluate(node, (2,), EvaluationContext(35, trace=events.append))
+        self.assertEqual(result, Result(Status.RESULT, 2, 35, 5, 35))
+        candidates = [event.arguments for event in events if event.operation == "MIN_CANDIDATE"]
+        self.assertEqual(candidates, [(2, 0), (2, 1), (2, 2)])
+
+    def test_search_without_zero_runs_until_limit(self):
+        events = []
+        result = evaluate(Minimization(Successor()), (), EvaluationContext(9, trace=events.append))
+        self.assertEqual(result, Result(
+            Status.STEP_LIMIT_EXCEEDED, steps=9, maximum_depth=2, step_limit=9,
+        ))
+        self.assertEqual(events[0], TraceEvent(1, 1, "MINIMIZATION", ()))
+        for candidate in range(4):
+            with self.subTest(candidate=candidate):
+                offset = 1 + 2 * candidate
+                self.assertEqual(events[offset:offset + 2], [
+                    TraceEvent(offset + 1, 1, "MIN_CANDIDATE", (candidate,)),
+                    TraceEvent(offset + 2, 2, "SUCCESSOR", (candidate,)),
+                ])
+
+    def test_unfinished_candidate_prevents_later_zero(self):
+        one = Composition(Successor(), (Zero(2),))
+        body = Minimization(Composition(SUB, (one, Projection(2, 1))))
+        # Tělo na vstupu 1 vrací 0, na vstupu 0 jeho vlastní hledání pokračuje.
+        later = evaluate(body, (1,), EvaluationContext(60))
+        self.assertEqual((later.status, later.value), (Status.RESULT, 0))
+
+        events = []
+        result = evaluate(Minimization(body), (), EvaluationContext(60, trace=events.append))
+        self.assertEqual(
+            (result.status, result.value, result.steps), (Status.STEP_LIMIT_EXCEEDED, None, 60),
+        )
+        candidates = [event for event in events if event.operation == "MIN_CANDIDATE"]
+        self.assertEqual([event.arguments for event in candidates if event.depth == 1], [(0,)])
+        inner_candidates = [event.arguments for event in candidates if event.depth == 2]
+        self.assertGreater(len(inner_candidates), 1)
+        self.assertEqual({args[0] for args in inner_candidates}, {0})
+
+    def test_composition_evaluates_both_factors_when_first_is_zero(self):
+        node = Composition(MULTIPLY, (Zero(0), Minimization(Successor())))
+        events = []
+        result = evaluate(node, (), EvaluationContext(9, trace=events.append))
+        self.assertEqual(result, Result(
+            Status.STEP_LIMIT_EXCEEDED, steps=9, maximum_depth=3, step_limit=9,
+        ))
+        operations = [event.operation for event in events]
+        self.assertEqual(operations[:3], ["COMPOSITION", "ZERO", "MINIMIZATION"])
+        self.assertNotIn("RECURSION", operations)
+
+
 class EvaluationValidationTests(unittest.TestCase):
     def test_bad_arguments_are_rejected_before_first_step(self):
         class IntegerSubclass(int):
@@ -195,13 +269,6 @@ class EvaluationValidationTests(unittest.TestCase):
             result, Result(Status.INVALID_FUNCTION, step_limit=0, error="Neplatná projekce P_2^1."),
         )
         self.assertEqual(events, [])
-
-    def test_unsupported_minimization_has_an_explicit_diagnostic(self):
-        result = evaluate(Minimization(Zero(2)), (0,))
-        self.assertEqual(result.status, Status.INVALID_FUNCTION)
-        self.assertIn("Minimization", result.error)
-        self.assertIsNone(result.value)
-        self.assertEqual((result.steps, result.maximum_depth), (0, 0))
 
     def test_context_reuse_resets_statistics_and_keeps_previous_results(self):
         events = []

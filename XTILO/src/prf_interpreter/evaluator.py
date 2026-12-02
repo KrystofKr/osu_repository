@@ -51,10 +51,6 @@ class _StepLimitExceeded(Exception):
     pass
 
 
-class _UnsupportedOperation(Exception):
-    pass
-
-
 @dataclass(slots=True)
 class EvaluationContext:
     """Rozpočet a statistiky sdílené podvýpočty jednoho běhu."""
@@ -108,12 +104,21 @@ class _RecursionStep:
     depth: int
 
 
+@dataclass(frozen=True, slots=True)
+class _Minimize:
+    function: Function
+    parameters: tuple[int, ...]
+    depth: int
+    candidate: int = 0
+    awaiting_result: bool = False
+
+
 def _run(
     function: Function,
     arguments: tuple[int, ...],
     context: EvaluationContext,
 ) -> int | tuple[int, ...]:
-    tasks: list[_Call | _Collect | _RecursionStep] = [_Call(function, arguments, 1)]
+    tasks: list[_Call | _Collect | _RecursionStep | _Minimize] = [_Call(function, arguments, 1)]
     values: list[int] = []
     while tasks:
         task = tasks.pop()
@@ -139,9 +144,23 @@ def _run(
             tasks.append(_Call(task.function, step_arguments, task.depth + 1))
             continue
 
+        if isinstance(task, _Minimize):
+            candidate = task.candidate
+            if task.awaiting_result:
+                if values.pop() == 0:
+                    values.append(candidate)
+                    continue
+                candidate += 1
+
+            body_arguments = (*task.parameters, candidate)
+            context._tick(task.depth, "MIN_CANDIDATE", body_arguments)
+            tasks.append(_Minimize(
+                task.function, task.parameters, task.depth, candidate, awaiting_result=True,
+            ))
+            tasks.append(_Call(task.function, body_arguments, task.depth + 1))
+            continue
+
         node, args, depth = task.function, task.arguments, task.depth
-        if isinstance(node, Minimization):
-            raise _UnsupportedOperation(f"Evaluátor nepodporuje uzel {type(node).__name__}.")
         context._tick(depth, type(node).__name__.upper(), args)
         if isinstance(node, Zero):
             values.append(0)
@@ -154,6 +173,8 @@ def _run(
             if iterations:
                 tasks.append(_RecursionStep(node.step, parameters, 0, iterations, depth))
             tasks.append(_Call(node.base, parameters, depth + 1))
+        elif isinstance(node, Minimization):
+            tasks.append(_Minimize(node.function, args, depth))
         else:
             child_depth = depth + 1
             if isinstance(node, Composition):
@@ -226,6 +247,4 @@ def evaluate(
         value = _run(function, args, context)
     except _StepLimitExceeded:
         return _result(context, Status.STEP_LIMIT_EXCEEDED)
-    except _UnsupportedOperation as error:
-        return _result(context, Status.INVALID_FUNCTION, error=str(error))
     return _result(context, Status.RESULT, value=value)

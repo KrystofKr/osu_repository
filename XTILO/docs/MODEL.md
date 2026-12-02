@@ -122,10 +122,6 @@ nezáporné Python `int`. Neplatný AST vrací `INVALID_FUNCTION`, chyba vstupu
 vrací `INVALID_ARGUMENTS`. Při chybném počtu argumentů výsledek obsahuje
 očekávanou i přijatou aritu. Validace nespotřebovává kroky.
 
-Evaluátor podporuje `Zero`, `Successor`, `Projection`, `Composition`,
-`Combination` a `Recursion`. Při pokusu vyhodnotit `Minimization` vrátí
-`INVALID_FUNCTION` s informací o nepodporovaném uzlu.
-
 Každý vstup do uzlu stojí jeden krok. Kompozice vyhodnotí nejprve všechny
 vnitřní funkce zleva doprava a z jejich výsledků sestaví vstup pro vnější
 funkci. Samostatná kombinace vrací n-tici výsledků ve stejném pořadí.
@@ -160,3 +156,40 @@ argumenty. Pro `S(S(3))` má trasa tuto podobu.
 | 3 | 2 | `SUCCESSOR` | `(4,)` |
 
 Testy hodnot, statistiky a trasování jsou v [test_evaluator.py](../tests/test_evaluator.py).
+
+## Minimalizace a nedefinovanost
+
+`Minimization(g)` postupně vyhodnocuje `g(x, 0)`, `g(x, 1)` a další kandidáty.
+Po dokončení nenulového těla přejde k dalšímu kandidátovi. Při nulovém těle
+vrátí zkoušený index. Například pro `g(x, z) = SUB(x, z)` na vstupu `x = 2`
+dají kandidáti `0`, `1`, `2` postupně hodnoty `2`, `1`, `0`. Výsledkem
+minimalizace je index `2`.
+
+Vstup do uzlu `MINIMIZATION` stojí jeden krok. Každý pokus přidá
+`MIN_CANDIDATE` v hloubce uzlu minimalizace a vyhodnotí tělo o jednu úroveň
+hlouběji. Všechny pokusy čerpají ze společného rozpočtu. Čeká-li tělo na
+vlastní výsledek, vnější hledání zůstává u stejného kandidáta.
+
+```python
+from prf_interpreter import EvaluationContext, Minimization, Successor, Zero, evaluate
+
+for body, limit in ((Zero(1), 3), (Successor(), 9)):
+    result = evaluate(Minimization(body), (), EvaluationContext(limit))
+    print(result.status.value, result.value, result.steps, result.maximum_depth)
+```
+
+```text
+RESULT 0 3 2
+STEP_LIMIT_EXCEEDED None 9 2
+```
+
+Při limitu `2` by i minimalizace konstantní nuly vyčerpala rozpočet před
+vyhodnocením těla. Stav `STEP_LIMIT_EXCEEDED` říká, že zvolený rozpočet
+na dokončení běhu nestačil. Nedefinovanost hledání `z + 1 = 0` plyne
+z matematického pravidla `z + 1 ≥ 1` pro všechna přirozená `z`.
+
+Vnořené hledání může uváznout u prvního kandidáta i v případě, kdy tělo
+pozdějšího kandidáta vrátí nulu. Například `g(z) = μt[SUB(1, z) = 0]`
+je pro `z = 0` nedefinované a pro `z = 1` vrátí `0`. Vnější `μz[g(z) = 0]`
+začne výpočtem `g(0)` a k výpočtu `g(1)` se nedostane. Stejná striktnost
+platí u kompozice. Vyhodnocení násobení nulou čeká i na druhou podfunkci.
