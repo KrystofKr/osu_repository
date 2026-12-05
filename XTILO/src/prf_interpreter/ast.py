@@ -1,4 +1,9 @@
-"""Uzly PRF, odvozování arit a validace sdílených syntaktických stromů."""
+"""Datový model funkcí PRF a pravidla jejich skládání.
+
+`parser` zde vytváří neměnné uzly ze zápisu funkcí. Stejné konstruktory
+jsou dostupné v Python API. `evaluator` si před výpočtem nechá ověřit celý
+graf uzlů a pak podle jejich typu provádí jednotlivé operace.
+"""
 
 from __future__ import annotations
 
@@ -18,6 +23,8 @@ class Function:
 
 @dataclass(frozen=True, slots=True)
 class Zero(Function):
+    """Konstantní nula se zadaným počtem vstupů, včetně nuly."""
+
     arity: int
 
     def __post_init__(self):
@@ -26,11 +33,15 @@ class Zero(Function):
 
 @dataclass(frozen=True, slots=True)
 class Successor(Function):
+    """Následník s pevnou aritou jedna."""
+
     arity: int = field(default=1, init=False)
 
 
 @dataclass(frozen=True, slots=True)
 class Projection(Function):
+    """Výběr jednoho argumentu s matematickým indexem od jedné."""
+
     arity: int
     index: int
 
@@ -40,6 +51,8 @@ class Projection(Function):
 
 @dataclass(frozen=True, slots=True)
 class Composition(Function):
+    """Vnější funkce nad uspořádanými výsledky vnitřních funkcí."""
+
     outer: Function
     inner: tuple[Function, ...]
     arity: int = field(init=False)
@@ -47,6 +60,7 @@ class Composition(Function):
     def __post_init__(self):
         inner = _as_tuple(self.inner)
         flattened = []
+        # Každá složka vektoru dodá vnější funkci jeden skalární argument.
         for node in inner:
             if type(node) is Combination:
                 flattened.extend(node.parts)
@@ -58,6 +72,8 @@ class Composition(Function):
 
 @dataclass(frozen=True, slots=True)
 class Recursion(Function):
+    """Základ a krok primitivní rekurze, kde krok přijímá i index a výsledek."""
+
     base: Function
     step: Function
     arity: int = field(init=False)
@@ -68,6 +84,8 @@ class Recursion(Function):
 
 @dataclass(frozen=True, slots=True)
 class Minimization(Function):
+    """Hledání první nuly těla v jeho posledním argumentu."""
+
     function: Function
     arity: int = field(init=False)
 
@@ -77,6 +95,8 @@ class Minimization(Function):
 
 @dataclass(frozen=True, slots=True)
 class Combination(Function):
+    """Neprázdná n-tice skalárních funkcí se společnými vstupy."""
+
     parts: tuple[Function, ...]
     arity: int = field(init=False)
 
@@ -89,6 +109,7 @@ _NODE_TYPES = (Zero, Successor, Projection, Composition, Recursion, Minimization
 
 
 def _natural(value: int, label: str) -> int:
+    # Přesný typ int vyloučí i bool, který je v Pythonu podtřídou int.
     if type(value) is not int or value < 0:
         raise InvalidFunction(f"{label} musí být nezáporné celé číslo.")
     return value
@@ -134,6 +155,7 @@ def _structure(node: Function) -> tuple[int, tuple[Function, ...]]:
     if kind is Composition:
         outer_arity = _scalar_arity(node.outer)
         arity = _common_arity(node.inner)
+        # Společná arita vnitřních funkcí určuje vstup celé kompozice.
         if len(node.inner) != outer_arity:
             raise InvalidFunction("Počet vnitřních funkcí neodpovídá aritě vnější funkce.")
         return arity, (node.outer, *node.inner)
@@ -153,7 +175,9 @@ def _structure(node: Function) -> tuple[int, tuple[Function, ...]]:
 
 
 def validate_function(function: Function) -> None:
-    """Ověří celý graf; sdílení podstromů je dovoleno, cykly nikoli."""
+    """Ověří celý graf uzlů a odhalí případné cykly."""
+    # Množina active drží identity uzlů na aktuální cestě. Množina finished
+    # drží uzly s ověřenými potomky, na které smí vést další odkaz.
     active: set[int] = set()
     finished: set[int] = set()
     pending = [(function, False)]
@@ -175,5 +199,6 @@ def validate_function(function: Function) -> None:
         except AttributeError as error:
             raise InvalidFunction("Uzel PRF nemá všechny povinné atributy.") from error
         active.add(identity)
+        # Záznam o opuštění se ze zásobníku vyzvedne až po všech potomcích.
         pending.append((node, True))
         pending.extend((child, False) for child in reversed(children))

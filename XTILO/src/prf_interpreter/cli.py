@@ -1,4 +1,9 @@
-"""Příkazové rozhraní pro načítání a vyhodnocení programů PRF."""
+"""Příkazové rozhraní interpretu sdílené vstupními body balíčku.
+
+`main` čte text ze souborů nebo ze standardního vstupu. `parser` dodá AST,
+argumenty a volitelný limit pro `evaluator`. `format_result` převádí výsledek
+na text pro terminál i generátor odevzdání.
+"""
 
 from __future__ import annotations
 
@@ -15,6 +20,7 @@ _DECIMAL_BASE = 10**9
 
 
 def _format_integer(value: int) -> str:
+    """Převede výsledek na desetinný zápis i nad limitem Pythonu."""
     try:
         return str(value)
     except ValueError:
@@ -29,6 +35,7 @@ def _format_integer(value: int) -> str:
 
 
 def _write_trace(event: TraceEvent) -> None:
+    """Zapíše jednu událost na stderr a zachová zápis n-tice argumentů."""
     arguments = ", ".join(_format_integer(value) for value in event.arguments)
     if len(event.arguments) == 1:
         arguments += ","
@@ -60,6 +67,7 @@ def format_result(result: Result) -> str:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Načte program, provede jeden omezený běh a vrátí návratový kód."""
     parser = argparse.ArgumentParser(description="Interpret parciálně rekurzivních funkcí nad AST")
     parser.add_argument("input", help="Vstupní soubor s EVALUATE. Znak - čte standardní vstup.")
     parser.add_argument(
@@ -75,6 +83,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         environment = {}
         for path in options.load:
+            # Každá další knihovna dostane jména z dosud načtených souborů.
             definitions = parse_program(Path(path).read_text(encoding="utf-8"), environment)
             if definitions.evaluation is not None or definitions.step_limit is not None:
                 raise ParseError(f"Soubor --load {path} smí obsahovat pouze DEFINE.")
@@ -94,6 +103,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"ERROR: {error}", file=sys.stderr)
         return 2
 
+    # Nula je výslovný rozpočet, proto rozlišujeme nulu a chybějící hodnotu.
     limit = options.max_steps if options.max_steps is not None else program.step_limit
     trace = _write_trace if options.trace else None
     context = EvaluationContext(trace=trace) if limit is None else EvaluationContext(limit, trace=trace)

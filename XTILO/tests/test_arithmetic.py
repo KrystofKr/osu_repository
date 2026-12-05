@@ -1,4 +1,8 @@
-"""Hodnoty a cena základních aritmetických předpisů."""
+"""Testy aritmetických uzlů z modulu `prf_interpreter.arithmetic`.
+
+Porovnávají jejich strukturu s definicemi přeloženými z povinné knihovny
+a pak přes `evaluate` ověřují hodnoty, počet kroků a krajní případy.
+"""
 
 import unittest
 from pathlib import Path
@@ -23,6 +27,7 @@ class ArithmeticTests(unittest.TestCase):
             for y in range(5):
                 with self.subTest(x=x, y=y):
                     result = evaluate(ADD, (x, y))
+                    # Kořen a základ stojí dva kroky, každá iterace přidá čtyři.
                     expected_steps = 2 + 4 * y
                     expected_depth = 3 if y else 2
                     expected = Result(Status.RESULT, x + y, expected_steps, expected_depth)

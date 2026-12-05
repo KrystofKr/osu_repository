@@ -1,4 +1,8 @@
-"""Přímé spuštění, výstupní formát a návratové kódy CLI."""
+"""Testy veřejného příkazového rozhraní v samostatných procesech.
+
+Spouštějí `src/run.py` a `prf_interpreter.__main__`. Sledují návratový
+kód, stdout, stderr a shodu běhu vlastního příkladu s `examples/output.txt`.
+"""
 
 import os
 import subprocess
@@ -15,6 +19,7 @@ DECIMAL_LIMIT = ("-X", "int_max_str_digits=4300")
 
 class CommandLineTests(unittest.TestCase):
     def run_cli(self, *arguments, source=None, cwd=PROJECT, python_options=()):
+        """Předá text na stdin a zachytí oba výstupy pro samostatné kontroly."""
         return subprocess.run(
             [sys.executable, "-B", *python_options, str(RUN), *arguments],
             input=source, cwd=cwd, encoding="utf-8", capture_output=True, timeout=10,
@@ -156,6 +161,7 @@ class CommandLineTests(unittest.TestCase):
                 self.assertIn(diagnostic, result.stderr)
 
     def test_result_and_trace_can_print_4301_digits(self):
+        # Vstup projde limitem 4300 číslic, výsledek po přičtení jedné ho přesáhne.
         argument = "9" * 4300
         value = "1" + "0" * 4300
         source = f"DEFINE F = COMPOSITION(PROJECTION(1,1), SUCCESSOR) EVALUATE F({argument})"

@@ -1,4 +1,8 @@
-"""Konstrukce AST, odvozování arit a kontrola grafu funkcí."""
+"""Testy konstruktorů a validace grafu z modulu `prf_interpreter.ast`.
+
+První skupina ověřuje místní pravidla uzlů a odvozenou aritu. Druhá používá
+`validate_function`, kterou volá evaluátor před prvním krokem výpočtu.
+"""
 
 from dataclasses import FrozenInstanceError
 import unittest
@@ -18,6 +22,8 @@ from prf_interpreter import (
 
 
 class ConstructionTests(unittest.TestCase):
+    """Kontroluje arity, skalární pozice a neměnnost po vytvoření uzlu."""
+
     def test_basic_arities_and_projection_index(self):
         for arity in (0, 1, 3, 10**30):
             with self.subTest(arity=arity):
@@ -179,6 +185,8 @@ class ConstructionTests(unittest.TestCase):
 
 
 class GraphValidationTests(unittest.TestCase):
+    """Rozlišuje sdílené podstromy, cykly a poškozené uzly."""
+
     def test_shared_subtree_is_allowed_and_keeps_identity(self):
         shared = Composition(Successor(), (Projection(1, 1),))
         branch = Composition(Projection(2, 1), (shared, shared))
@@ -189,6 +197,7 @@ class GraphValidationTests(unittest.TestCase):
 
     def test_self_reference_is_a_cycle(self):
         node = Composition(Successor(), (Projection(1, 1),))
+        # Test obejde neměnnost datové třídy, aby ověřil obranu validátoru.
         object.__setattr__(node, "inner", (node,))
         with self.assertRaisesRegex(InvalidFunction, "cyklus"):
             validate_function(node)

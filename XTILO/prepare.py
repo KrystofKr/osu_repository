@@ -1,4 +1,9 @@
-"""Sestavení samostatného ZIPu s individuální funkcí."""
+"""Sestavení samostatného ZIPu s individuální funkcí.
+
+Z modulu `individual` získá definice a rozbor zvolené varianty. Běžným
+parserem a evaluátorem ověří příklad. Potom spojí příslušnou dokumentaci,
+zdroje, testy a vstup s naměřeným výstupem do jednoho archivu.
+"""
 
 from __future__ import annotations
 
@@ -10,6 +15,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 
 ROOT = Path(__file__).resolve().parent
+# Absolutní cesta od skriptu zpřístupní zdroje i při spuštění odjinud.
 sys.path.insert(0, str(ROOT / "src"))
 
 from prf_interpreter import EvaluationContext, Result, Status, evaluate
@@ -18,6 +24,7 @@ from prf_interpreter.individual import Individual, make_individual
 from prf_interpreter.parser import parse_program
 
 
+# Statické položky doplní README, knihovny a příklad dané varianty.
 SUBMISSION_FILES = (
     "src/run.py",
     "src/prf_interpreter/__init__.py",
@@ -43,6 +50,7 @@ def _build_readme(
     result: Result,
     shorter: Result,
 ) -> str:
+    # Společný výklad se přebírá z README, osobní odvození a pokus se sestaví znovu.
     title, _, template = (ROOT / "README.md").read_text(encoding="utf-8").split("\n\n", 2)
     shared, personal_heading, rest = template.partition("\n## Individuální funkce\n")
     _, limits_heading, rest = rest.partition("\n## Omezení\n")
@@ -83,6 +91,7 @@ def _write_archive(output: Path, prefix: str, generated: dict[str, str]) -> None
                 archive.writestr(f"{prefix}/{path}", content)
         output.parent.mkdir(parents=True, exist_ok=True)
         try:
+            # Exkluzivní otevření odmítne existující cíl i při souběžném balení.
             stream = output.open("xb")
         except FileExistsError as error:
             raise ValueError(f"Archiv {output} již existuje.") from error
@@ -95,6 +104,7 @@ def _write_archive(output: Path, prefix: str, generated: dict[str, str]) -> None
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Ověří vstupy, změří příklad a zapíše samostatné odevzdání."""
     parser = argparse.ArgumentParser(description="Sestavit ZIP s individuální funkcí XTILO")
     parser.add_argument("student_id", help="Studentské číslo")
     parser.add_argument("--name", required=True, help="Jméno studenta v README")
@@ -117,6 +127,7 @@ def main(argv: list[str] | None = None) -> int:
         example = f"EVALUATE F({x},{y})\nSTEP_LIMIT {options.max_steps}\n"
         context = EvaluationContext(options.max_steps)
         required_source = (ROOT / "functions/required.txt").read_text(encoding="utf-8")
+        # Individuální předpis používá jména z povinné textové knihovny.
         library = parse_program(required_source)
         program = parse_program(individual.source, library.environment)
         function = program.environment["F"]
@@ -124,6 +135,7 @@ def main(argv: list[str] | None = None) -> int:
         if result.status is not Status.RESULT:
             raise ValueError(f"Ukázkový vstup ({x}, {y}) nebyl dopočítán.\n{format_result(result)}")
 
+        # Druhý pokus ukáže hranici na stejném vstupu s rozpočtem o krok nižším.
         shorter = evaluate(function, (x, y), EvaluationContext(result.steps - 1))
         readme = _build_readme(options.name, individual, options.equality, (x, y), result, shorter)
         _write_archive(output, prefix, {

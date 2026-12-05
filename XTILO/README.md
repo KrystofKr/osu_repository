@@ -29,8 +29,66 @@ Automatizované testy spustíš ze stejného adresáře.
 python3 -m unittest discover -s tests -t . -v
 ```
 
-Testy pokrývají konstrukci a validaci AST, výpočet a trasování, parser,
-povinnou knihovnu a shodu výstupu přiloženého příkladu.
+| Co ověřuje | Kde to najít |
+|---|---|
+| Stejný výstup příkladu, oddělené proudy pro výsledek a trasu a pořadí načítání definic. | [test_cli.py](tests/test_cli.py), například `test_example_matches_saved_output` |
+| Přesný limit a trasa, předávání argumentů rekurze, pořadí kandidátů minimalizace a aritmetika povinné knihovny. | [test_interpreter.py](tests/test_interpreter.py), například `test_twice_successor_exact_limit_and_trace` |
+| Výběr předpisu podle číslic a spustitelný alternativní příklad. | [test_individual.py](tests/test_individual.py), například `test_alternative_reference_source_and_exact_limit` |
+
+## Od vstupu k výsledku
+
+1. [run.py](src/run.py) a modul [__main__.py](src/prf_interpreter/__main__.py)
+   předají řízení funkci `main` z [cli.py](src/prf_interpreter/cli.py).
+   Ta načte text a předá jej parseru.
+2. [parser.py](src/prf_interpreter/parser.py) rozdělí text na tokeny a z
+   `DEFINE` sestaví objekty z [ast.py](src/prf_interpreter/ast.py).
+   Vrátí `Program` obsahující slovník `environment` s pojmenovanými uzly,
+   požadavek `EvaluationRequest` s argumenty a případný limit.
+3. CLI vybere z `environment` požadovaný kořen a předá jej spolu
+   s argumenty a `EvaluationContext` do [evaluator.py](src/prf_interpreter/evaluator.py).
+   Evaluátor ověří graf i argumenty a spustí výpočet.
+4. `evaluate` vrátí `Result` s hodnotou nebo chybovým stavem, počtem kroků
+   a hloubkou. CLI jej převede na text a zvolí návratový kód procesu.
+   [__init__.py](src/prf_interpreter/__init__.py) zpřístupňuje stejné uzly
+   a `evaluate` také při přímém použití z Pythonu.
+
+U přiloženého příkladu nejprve vzniknou uzly povinné knihovny, například
+`ADD` a `MULTIPLY`. Jejich jména má parser k dispozici při načítání
+individuální funkce. `EVALUATE F(...)` pak označí už sestavený kořen
+funkce `F` a dodá vstupy z [examples/input.txt](examples/input.txt).
+
+### Kompozice na zásobnících
+
+`DRUHY_PLUS(x, y)` vrací následníka druhého argumentu. Lze ji spustit
+bez knihovny, protože obě podfunkce patří mezi základní konstrukce.
+
+```bash
+python3 src/run.py - --trace <<'PRF'
+DEFINE DRUHY_PLUS = COMPOSITION(SUCCESSOR, PROJECTION(2,2))
+EVALUATE DRUHY_PLUS(8,4)
+STEP_LIMIT 3
+PRF
+```
+
+Parser uloží pod jménem `DRUHY_PLUS` objekt
+`Composition(Successor(), (Projection(2, 2),))`. Celá funkce má dva
+vstupy podle arity projekce. Její jediný výsledek je vstupem následníka.
+Argumenty `(8, 4)` jsou v požadavku `EvaluationRequest`.
+
+Smyčka evaluátoru vybírá poslední úlohu z `tasks`. Do `values` ukládá hotové
+skalární mezivýsledky. V tabulce je stav `values` vždy po popsané operaci.
+
+| Úloha | Započtený krok | Stav `values` a čekající práce |
+|---|---:|---|
+| `_Call` pro kompozici | 1 | `[]`. Vloží `_Collect` a za něj volání projekce nad `(8, 4)`. |
+| `_Call` pro projekci | 2 | `[4]`. Projekce vybere `args[index - 1]`. Na zásobníku čeká `_Collect`. |
+| `_Collect` | žádný | `[]`. Odebere `4` a připraví volání následníka s argumenty `(4,)`. |
+| `_Call` pro následníka | 3 | `[5]`. Zásobník úloh je prázdný a smyčka vrátí výslednou hodnotu. |
+
+Výstup hlásí `RESULT`, hodnotu `5`, tři kroky a maximální hloubku `2`.
+Při přepsání limitu přepínačem `--max-steps 2` kontrola zastaví běh před
+vyhodnocením následníka. Mezivýsledek projekce `4` tak zůstane uvnitř výpočtu
+a CLI vypíše `STEP_LIMIT_EXCEEDED`.
 
 ## Příkazové rozhraní
 
@@ -58,8 +116,12 @@ Chyby čtení souboru a přepínačů používají chybový výstup a kód `2`.
 
 Neměnné uzly AST uchovávají konstrukci, aritu a odkazy na podfunkce.
 Více jmen může odkazovat na stejný uzel. Evaluátor před výpočtem ověří
-celý graf včetně arit a případných cyklů. Funkce pracují s přirozenými
-čísly včetně nuly. V tabulce značí `x` n-tici pevných argumentů.
+celý graf včetně arit. Validátor si při průchodu pamatuje uzly na aktuální
+cestě a zvlášť ty dokončené. Návrat k uzlu na aktuální cestě odhalí cyklus.
+Odkaz na dokončený uzel dovoluje sdílet stejný podstrom. Test
+`test_invalid_graph_is_rejected_before_first_step` ověřuje, že chyba v
+potomkovi zastaví běh před prvním započteným krokem. Funkce pracují
+s přirozenými čísly včetně nuly. V tabulce značí `x` n-tici pevných argumentů.
 
 | Konstruktor v textu | Matematické pravidlo a evaluace | Příklad a testované případy |
 |---|---|---|
@@ -112,6 +174,29 @@ stačí zvýšit limit ze 2 na 3. Naproti tomu `MINIMIZATION(SUCCESSOR)` je
 matematicky nedefinovaná, protože `z + 1` je kladné pro každé přirozené `z`.
 Při nedostatečném limitu mají oba výpočty stejný stav
 `STEP_LIMIT_EXCEEDED`.
+
+### Rekurze a minimalizace na zásobnících
+
+U `ADD(3, 2)` vloží evaluátor nejdřív pokračování `_RecursionStep`
+a za něj volání základu `PROJECTION(1,1)`. Základ uloží `3` do `values`.
+Každé pokračování odebere předchozí hodnotu a připraví argumenty kroku.
+
+| Iterace | Argumenty kroku | Výsledek kroku |
+|---:|---|---:|
+| 0 | `(3, 0, 3)` | 4 |
+| 1 | `(3, 1, 4)` | 5 |
+
+Z každé trojice krok vybere třetí složku a zvýší ji o jedna. Kořen a
+základ spotřebují dva kroky a každá iterace čtyři. Běh tedy stojí deset
+kroků a oba krokové výpočty začínají ve stejné hloubce.
+
+U `M = MINIMIZATION(SUB)` se pro `M(2)` zkouší `SUB(2, 0) = 2`,
+`SUB(2, 1) = 1` a `SUB(2, 2) = 0`. Úloha `_Minimize` se vloží
+zpět s příznakem `awaiting_result=True` a za ni se uloží volání těla.
+Po dokončení těla vyzvedne jeho hodnotu z `values`. U kladné hodnoty
+zvýší kandidáta a u nuly vloží do `values` samotného kandidáta. Tento
+běh vrátí `2` za 35 kroků. Stejnou posloupnost kandidátů ověřuje
+`test_minimization_returns_first_candidate_with_zero_value`.
 
 ## Textový vstup
 

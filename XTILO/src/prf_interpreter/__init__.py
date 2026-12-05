@@ -1,4 +1,9 @@
-"""Strukturální interpret parciálně rekurzivních funkcí."""
+"""Veřejné Python API interpretu parciálně rekurzivních funkcí.
+
+Zpřístupňuje konstruktory a validaci z modulu `ast` spolu s funkcí
+`evaluate` a typy vstupu a výstupu z modulu `evaluator`. Textové programy
+načítá samostatný modul `parser`.
+"""
 
 from .ast import (
     Combination,

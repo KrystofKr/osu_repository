@@ -1,4 +1,8 @@
-"""Individuální funkce P26127 v dodaných textových definicích."""
+"""Testy konkrétního předpisu P26127 z `functions/individual.txt`.
+
+Načítají knihovnu a osobní funkci ve stejném pořadí jako CLI. Evaluaci
+porovnávají s matematickým vzorcem a s výsledkem na přesném limitu.
+"""
 
 import unittest
 from pathlib import Path
@@ -62,6 +66,7 @@ class PersonalFunctionTests(unittest.TestCase):
                 self.assertEqual(attempted, [(*arguments, candidate) for candidate in candidates])
 
     def test_function_matches_closed_formula_on_small_inputs(self):
+        # Uzavřený vzorec slouží jako nezávislý výpočet očekávané hodnoty.
         for x in range(6):
             for y in range(6):
                 with self.subTest(x=x, y=y):

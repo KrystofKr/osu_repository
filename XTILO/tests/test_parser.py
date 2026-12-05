@@ -1,4 +1,9 @@
-"""Strukturální zápis, symbolická tabulka a diagnostika parseru."""
+"""Testy textového rozhraní modulu `parser`.
+
+Ověřují AST jednotlivých výrazů, pozice chyb a správu pojmenovaných uzlů
+v programech. Vybrané výrazy spouštějí přes `evaluate` jako kontrolu
+předání z parseru do evaluátoru.
+"""
 
 import sys
 import unittest
@@ -18,6 +23,8 @@ from prf_interpreter.parser import EvaluationRequest, ParseError, parse_expressi
 
 
 class ExpressionTests(unittest.TestCase):
+    """Ověřuje konstruktory, diagnostiku a hranice textové syntaxe."""
+
     def test_expression_parses_primitives_and_nested_constructors(self):
         self.assertEqual(parse_expression("# nula\nZERO(0)"), Zero(0))
         self.assertEqual(parse_expression("PROJECTION(3, 2)"), Projection(3, 2))
@@ -104,6 +111,8 @@ class ExpressionTests(unittest.TestCase):
 
 
 class ProgramTests(unittest.TestCase):
+    """Ověřuje definice, požadavek na výpočet a sdílení pojmenovaných uzlů."""
+
     def test_structural_program_evaluates_sum_and_reuses_nodes(self):
         program = parse_program("""
             # Rekurzivní sčítání v zápisu PRF
@@ -186,6 +195,7 @@ class ProgramTests(unittest.TestCase):
                     parse_program(text)
 
     def test_environment_is_copied_on_success_and_failure(self):
+        # Chyba po platném DEFINE nesmí propsat rozpracovanou definici do vstupu.
         original = {"A": Successor()}
         environment = MappingProxyType(original)
         parsed = parse_program("DEFINE B = A", environment)

@@ -1,4 +1,9 @@
-"""Evaluace základních konstrukcí a knihovny funkcí."""
+"""Testy evaluátoru a povinné textové knihovny.
+
+Přímé případy sestavují uzly z `ast` a sledují výsledek, limit i pořadí
+událostí. Knihovní případy překládají `functions/required.txt` stejným
+parserem jako CLI a ověřují výsledné arity, hodnoty a vybrané ceny.
+"""
 
 import unittest
 from pathlib import Path
@@ -24,6 +29,8 @@ REQUIRED = Path(__file__).resolve().parents[1] / "functions" / "required.txt"
 
 
 class EvaluationTests(unittest.TestCase):
+    """Ověřuje výsledek, hloubku a pořadí výpočtu základních konstrukcí."""
+
     def test_basic_nodes_and_unbounded_integers(self):
         large = 10**80
         cases = (
@@ -47,6 +54,7 @@ class EvaluationTests(unittest.TestCase):
         self.assertEqual(result, Result(Status.RESULT, 5, 3, 2, 3))
         self.assertEqual(events, expected)
 
+        # Bez třetího kroku se poslední následník neprovede ani neobjeví v trase.
         events.clear()
         stopped = evaluate(node, (3,), EvaluationContext(2, trace=events.append))
         self.assertEqual(
@@ -167,6 +175,8 @@ class EvaluationTests(unittest.TestCase):
 
 
 class MinimizationTests(unittest.TestCase):
+    """Sleduje pořadí kandidátů, výpočet těla a sdílení rozpočtu."""
+
     @classmethod
     def setUpClass(cls):
         cls.functions = parse_program(REQUIRED.read_text(encoding="utf-8")).environment
@@ -244,6 +254,8 @@ class MinimizationTests(unittest.TestCase):
 
 
 class EvaluationValidationTests(unittest.TestCase):
+    """Ověřuje chyby před výpočtem a použitelnost kontextu pro další běh."""
+
     def test_bad_arguments_are_rejected_before_first_step(self):
         class IntegerSubclass(int):
             pass
@@ -302,6 +314,8 @@ class EvaluationValidationTests(unittest.TestCase):
 
 
 class RequiredLibraryTests(unittest.TestCase):
+    """Porovnává textové předpisy s očekávanými aritami a hodnotami."""
+
     @classmethod
     def setUpClass(cls):
         cls.program = parse_program(REQUIRED.read_text(encoding="utf-8"))

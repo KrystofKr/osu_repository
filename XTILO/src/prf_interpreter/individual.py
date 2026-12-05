@@ -1,4 +1,10 @@
-"""Textové předpisy a matematické odvození individuálních funkcí PRF."""
+"""Generátor individuálních funkcí podle posledních tří číslic ID.
+
+`make_individual` vrací text definic a jejich matematické odvození. Při
+balení odevzdání se text uloží jako `functions/individual.txt`. Jeho AST
+vznikne v parseru po načtení povinné knihovny a vyhodnotí ho společný
+evaluátor.
+"""
 
 from __future__ import annotations
 
@@ -13,6 +19,8 @@ _ALL_INPUTS = "Všechna x,y z N."
 
 @dataclass(frozen=True)
 class Individual:
+    """Výstup generátoru se zdrojovým textem, parametry a rozborem pro README."""
+
     student_id: str
     parameters: tuple[int, int, int]
     source: str
@@ -28,10 +36,12 @@ class Individual:
 
 
 def projection(n: int, i: int) -> str:
+    """Zapíše projekci ve stejném pořadí arity a indexu jako parser."""
     return f"PROJECTION({n},{i})"
 
 
 def composition(outer: str, *inner: str) -> str:
+    """Zapíše vnější funkci před vnitřní funkce v pořadí předávání hodnot."""
     return f"COMPOSITION({outer}, {', '.join(inner)})"
 
 
@@ -45,6 +55,8 @@ def constant(n: int, value: int) -> str:
 
 @dataclass(frozen=True)
 class _Recurrence:
+    """Textové předpisy základu a kroku i jejich matematický rozbor."""
+
     base: str
     step: str
     initial: str
@@ -56,6 +68,7 @@ class _Recurrence:
 def _additive_recurrence(
     base: str, initial: str, increment: str, increment_value: str, formula: str,
 ) -> _Recurrence:
+    """Sestaví krok, který k dosavadní hodnotě přičte zadaný přírůstek."""
     return _Recurrence(
         base,
         composition("ADD", projection(3, 3), increment),
@@ -68,12 +81,14 @@ def _additive_recurrence(
 
 
 def _recurrence(b: int, r89: str | None) -> _Recurrence:
+    # Základ dostane pouze x, krok dostane trojici (x, j, předchozí R).
     base_x = projection(1, 1)
     previous = projection(3, 3)
     x = projection(3, 1)
     next_x = composition("SUCCESSOR", x)
     two = constant(3, 2)
 
+    # Doslovná rekurze v obou rozporných řádcích přičítá index j.
     if b in (8, 9) and r89 == "recurrence":
         return _Recurrence(
             "ZERO(1)", composition("ADD", previous, projection(3, 2)),
@@ -107,6 +122,7 @@ def _recurrence(b: int, r89: str | None) -> _Recurrence:
 
 
 def _auxiliary(b: int) -> tuple[str, str]:
+    """Vrátí zápis H a odpovídající vzorec pro řádek b."""
     x, y = projection(2, 1), projection(2, 2)
     next_x = composition("SUCCESSOR", x)
     next_y = composition("SUCCESSOR", y)
@@ -127,6 +143,8 @@ def _auxiliary(b: int) -> tuple[str, str]:
 
 
 def _search_body(c: int, equality: str) -> tuple[str, str, str]:
+    """Sestaví G a rovnici stran, z níž se odvozuje ukončení hledání."""
+    # Obě porovnávané strany sdílejí vstupy (x, y, z).
     x, y, z = (projection(3, index) for index in (1, 2, 3))
     sum_xy = composition("ADD", x, y)
     twice_z = composition("MULTIPLY", z, constant(3, 2))
@@ -150,6 +168,7 @@ def _search_body(c: int, equality: str) -> tuple[str, str, str]:
     )
 
 
+# Rozbor existence a hodnoty nejmenšího řešení pro jednotlivá těla G.
 _EQ0_MINIMA = (
     ("x+y", _ALL_INPUTS),
     ("x/2", "Právě když je x sudé."),
@@ -165,6 +184,7 @@ _EQ0_MINIMA = (
 
 
 def _minimum(c: int, equality: str, equation: str) -> tuple[str, str, str]:
+    """Vrátí matematický popis M pro dokumentaci generované varianty."""
     if equality == "EQ0":
         value, domain = _EQ0_MINIMA[c]
         return (
@@ -195,6 +215,7 @@ def _minimum(c: int, equality: str, equation: str) -> tuple[str, str, str]:
 
 
 def _final_function(a: int) -> tuple[str, str]:
+    """Složí pojmenované funkce R, M a H podle topologie určené číslicí a."""
     r_plus_m = composition("ADD", "R", "M")
     one = constant(2, 1)
     m_plus_one = composition("ADD", "M", one)
@@ -242,6 +263,7 @@ def make_individual(student_id: str, *, equality: str = "EQ", r89: str | None = 
     else:
         notes += ("EQ0 vrací absolutní rozdíl. Minimalizace hledá první rovnost.",)
 
+    # Parser vyhledává jména při čtení, proto musí být G před M a R, M, H před F.
     source = "\n".join((
         f"# Student ID: {student_id}",
         f"# Parameters: a={a}, b={b}, c={c}",
@@ -261,6 +283,7 @@ def make_individual(student_id: str, *, equality: str = "EQ", r89: str | None = 
     final_equations = f"F(x,y) = {f_formula}"
     personal_formula = (a, b, c) == (1, 2, 7) and equality == "EQ"
     if personal_formula:
+        # Uzavřený vzorec patří do odvození. Evaluace používá definice ze source.
         final_equations += "\nF(x,y) = (2*max(x-y,0)+[x=1])*(x+y)"
     derivation = f"""Poslední tři číslice určují `(a,b,c)=({a},{b},{c})`.
 

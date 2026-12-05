@@ -1,4 +1,8 @@
-"""Zpřístupnění lokálních zdrojů pro unittest bez instalace balíčku."""
+"""Zpřístupnění lokálních zdrojů testovacímu balíčku.
+
+`unittest discover -s tests -t .` načte tento modul před testy. Ty pak
+importují `prf_interpreter` přímo z adresáře `src` vlastního projektu.
+"""
 
 import sys
 from pathlib import Path

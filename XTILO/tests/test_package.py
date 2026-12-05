@@ -1,4 +1,8 @@
-"""Ověření importu lokálního balíčku bez jeho instalace."""
+"""Test importu balíčku přímo ze zdrojového adresáře projektu.
+
+Samostatný proces nejdřív načte `tests/__init__.py` a následně ověří,
+odkud se při standardním testovacím spuštění importuje `prf_interpreter`.
+"""
 
 import subprocess
 import sys
@@ -9,6 +13,7 @@ from pathlib import Path
 class PackageImportTests(unittest.TestCase):
     def test_import_from_local_sources_without_site_packages(self):
         project_root = Path(__file__).resolve().parents[1]
+        # -E ignoruje nastavení Pythonu z prostředí a -S vypne načtení site.
         process = subprocess.run(
             [
                 sys.executable,

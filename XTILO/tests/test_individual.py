@@ -1,4 +1,8 @@
-"""Generování individuálních předpisů pro všechny číslice a konvence."""
+"""Testy variant generovaných modulem `individual`.
+
+Výstup načítají přes `parser` nad povinnou textovou knihovnou. `evaluate`
+pak ověřuje vybrané hodnoty, náklady a případy mimo definiční obor.
+"""
 
 import unittest
 from pathlib import Path
@@ -15,6 +19,7 @@ class IndividualVariantsTests(unittest.TestCase):
         cls.library = parse_program(path.read_text(encoding="utf-8")).environment
 
     def functions(self, variant):
+        """Načte čerstvý individuální předpis do prostředí povinných funkcí."""
         return parse_program(variant.source, self.library).environment
 
     def test_building_helpers_emit_structural_expressions(self):
@@ -135,6 +140,7 @@ class IndividualVariantsTests(unittest.TestCase):
                 self.assertEqual(evaluate(recurrence_functions["F"], (3, 1)).value, recurrence_f)
 
     def test_alternative_reference_source_and_exact_limit(self):
+        # Alternativní příklad má vlastní předpis, nezávislý na ID odevzdání.
         variant = make_individual("P26016", equality="EQ0")
         functions = self.functions(variant)
         reference = Path(__file__).with_name("fixtures") / "individual-example.txt"

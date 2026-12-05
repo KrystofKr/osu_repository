@@ -1,4 +1,9 @@
-"""Převod strukturálního zápisu na AST a požadavek vyhodnocení."""
+"""Převod zdrojového textu PRF na objekty Pythonu.
+
+Lexer dodá tokeny s pozicí ve vstupu. Parser z nich sestaví uzly z `ast`
+a uloží je pod jmény do `Program.environment`. `cli` použije tuto tabulku
+spolu s argumenty z `EvaluationRequest` a volitelným limitem.
+"""
 
 from __future__ import annotations
 
@@ -26,12 +31,16 @@ class ParseError(InvalidFunction):
 
 @dataclass(frozen=True, slots=True)
 class EvaluationRequest:
+    """Jméno uložené funkce a konkrétní vstupy z příkazu EVALUATE."""
+
     name: str
     arguments: tuple[int, ...]
 
 
 @dataclass(frozen=True, slots=True)
 class Program:
+    """Výsledek parsování definic, požadavku na výpočet a rozpočtu."""
+
     environment: dict[str, Function]
     evaluation: EvaluationRequest | None = None
     step_limit: int | None = None
@@ -64,6 +73,7 @@ def _positioned_error(message: str, line: int, column: int) -> ParseError:
 
 
 def _tokenize(text: str) -> list[_Token]:
+    """Čte tokeny zleva doprava a zaznamenává jejich pozice pro diagnostiku."""
     tokens = []
     offset = line_start = 0
     line = 1
@@ -75,6 +85,7 @@ def _tokenize(text: str) -> list[_Token]:
         value = match.group()
         kind = match.lastgroup
         if kind == "skip":
+            # Mezery a komentáře přeskočíme, ale nové řádky mění pozici chyby.
             newline_count = value.count("\n")
             if newline_count:
                 line += newline_count
@@ -88,9 +99,12 @@ def _tokenize(text: str) -> list[_Token]:
 
 
 class _Parser:
+    """Čte tokeny od aktuální pozice a sestavuje jednu tabulku definic."""
+
     def __init__(self, text: str, environment: Mapping[str, Function] | None) -> None:
         self.tokens = _tokenize(text)
         self.index = 0
+        # Kopie izoluje rozpracované definice a zachovává identitu známých uzlů.
         self.environment = dict(environment) if environment is not None else {}
 
     @property
@@ -153,6 +167,7 @@ class _Parser:
         return tuple(items)
 
     def _expression(self, depth: int = 0) -> Function:
+        # Vnořené konstruktory sestavujeme rekurzivně, proto omezujeme hloubku zápisu.
         if depth >= _MAX_DEPTH:
             raise self._error(f"Překročena maximální hloubka zápisu {_MAX_DEPTH} konstrukcí.")
         token = self._take()
@@ -203,6 +218,7 @@ class _Parser:
                 raise self._error("COMPOSITION vyžaduje alespoň jednu vnitřní funkci.")
             inner = self._separated(lambda: self._expression(child_depth))
             self._expect(")")
+            # Konstruktor AST ověří společnou aritu i počet vnitřních funkcí.
             return Composition(outer, inner)
         if name in ("COMBINE", "COMBINATION"):
             parts = self._separated(lambda: self._expression(child_depth))
@@ -235,6 +251,7 @@ class _Parser:
                 self._expect("(")
                 arguments = ()
                 if self.current.text != ")":
+                    # Znaménko je součást syntaxe vstupu. Obor ověří evaluate.
                     arguments = self._separated(lambda: self._integer(signed=True))
                 self._expect(")")
                 evaluation = EvaluationRequest(name, arguments)

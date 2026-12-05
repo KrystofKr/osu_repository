@@ -1,4 +1,8 @@
-"""Kontroly sestavení a spustitelnosti samostatných odevzdání."""
+"""Testy přenositelnosti výstupu skriptu `prepare.py`.
+
+Spouštějí generátor z dočasného adresáře a kontrolují přesný obsah ZIPu.
+V rozbaleném archivu pak spouštějí CLI a testy podle pokynů v README.
+"""
 
 import re
 import subprocess
@@ -53,6 +57,7 @@ class SubmissionTests(unittest.TestCase):
         return self.run_python(PROJECT / "prepare.py", student_id, "--name", name, *arguments)
 
     def test_personal_and_alternative_archives_run_without_repository(self):
+        # Druhé ID a jiná konvence ověří, že archiv používá vlastní předpis.
         cases = (
             ("P26127", "Kryštof Kristuf", (), "EQ", (3, 1), 100_000, 16, 270, 11),
             ("P26016", "Testovací Student", ("--equality", "EQ0", "--max-steps", "548"),

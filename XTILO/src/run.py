@@ -1,4 +1,8 @@
-"""Spuštění interpretu PRF přímo ze zdrojového adresáře."""
+"""Vstupní bod pro příkaz `python3 src/run.py`.
+
+Předává argumenty příkazové řádky modulu `prf_interpreter.cli`.
+Návratový kód jeho funkce `main` se stane návratovým kódem procesu.
+"""
 
 from prf_interpreter.cli import main
 
