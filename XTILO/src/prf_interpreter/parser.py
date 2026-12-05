@@ -158,7 +158,7 @@ class _Parser:
         try:
             return self.environment[name]
         except KeyError:
-            raise self._error(f"Neznámá funkce '{name}'; definujte ji před použitím.") from None
+            raise self._error(f"Neznámá funkce '{name}'. Definujte ji před použitím.") from None
 
     def _separated(self, read_item: Callable[[], _Item]) -> tuple[_Item, ...]:
         items = [read_item()]

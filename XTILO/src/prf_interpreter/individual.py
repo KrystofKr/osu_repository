@@ -14,7 +14,7 @@ from dataclasses import dataclass
 
 _STUDENT_ID = re.compile(r"[A-Za-z][A-Za-z0-9]*[0-9]{3}")
 _EXAMPLE_ARGUMENTS = ((4, 1), (4, 1), (6, 1), (4, 1), (4, 1), (4, 1), (6, 2), (3, 1), (3, 1), (4, 1))
-_ALL_INPUTS = "Všechna x,y z N."
+_ALL_INPUTS = "Funkce je definovaná pro všechny dvojice přirozených čísel."
 
 
 @dataclass(frozen=True)

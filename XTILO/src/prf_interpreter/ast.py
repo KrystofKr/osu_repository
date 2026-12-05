@@ -15,7 +15,7 @@ class InvalidFunction(ValueError):
 
 
 class Function:
-    """Společný typ uzlů; arita udává počet vstupních argumentů."""
+    """Společný typ uzlů. Arita udává počet vstupních argumentů."""
 
     __slots__ = ()
     arity: int
@@ -140,7 +140,7 @@ def _common_arity(nodes: tuple[Function, ...]) -> int:
 
 
 def _structure(node: Function) -> tuple[int, tuple[Function, ...]]:
-    """Ověří jeden uzel; arity potomků čte bez sestupu do podstromů."""
+    """Ověří jeden uzel a přečte arity potomků bez průchodu podstromy."""
     kind = type(node)
     if kind is Zero:
         return _natural(node.arity, "Arita"), ()

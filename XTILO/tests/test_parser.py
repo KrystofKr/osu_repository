@@ -163,7 +163,7 @@ class ProgramTests(unittest.TestCase):
             parse_program("DEFINE A = MISSING")
         self.assertEqual(
             str(invalid.exception),
-            "Řádek 1, sloupec 19: Neznámá funkce 'MISSING'; definujte ji před použitím.",
+            "Řádek 1, sloupec 19: Neznámá funkce 'MISSING'. Definujte ji před použitím.",
         )
         for text in (
             "DEFINE X = Y DEFINE Y = SUCCESSOR", "DEFINE X = X", "EVALUATE X() DEFINE X = ZERO(0)",

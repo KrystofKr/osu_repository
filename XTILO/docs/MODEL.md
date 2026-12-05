@@ -14,7 +14,7 @@ označuje celou n-tici pevných parametrů.
 | `Zero(n)` | `Z(x) = 0` | `n >= 0` |
 | `Successor()` | `S(x) = x + 1` | `1` |
 | `Projection(n, i)` | `πⁿᵢ(x₁, …, xₙ) = xᵢ` | `n`, kde `1 <= i <= n` |
-| `Composition(g, (h₁, …, hₘ))` | `f(x) = g(h₁(x), …, hₘ(x))` | Společná arita `n` všech `hᵢ`; `g` má aritu `m` |
+| `Composition(g, (h₁, …, hₘ))` | `f(x) = g(h₁(x), …, hₘ(x))` | Společná arita `n` všech `hᵢ`. Vnější funkce `g` má aritu `m`. |
 | `Recursion(g, h)` | `f(x, 0) = g(x)`, `f(x, y+1) = h(x, y, f(x, y))` | `k+1`, pokud `g` má aritu `k` a `h` aritu `k+2` |
 | `Minimization(g)` | Nejmenší `z` s `g(x, z) = 0`, přičemž všechny předchozí výpočty těla jsou definované | `k`, pokud `g` má aritu `k+1 >= 1` |
 | `Combination((f₁, …, fₘ))` | `(f₁(x), …, fₘ(x))` | Společná vstupní arita složek |
@@ -24,16 +24,16 @@ oddíl 5.2, s. 12. Horní index `n` udává aritu, dolní index `k` vybíranou
 složku a odpovídá parametru `i` v API. Například `π³₂(7, 8, 9) = 8`
 je projekce reprezentovaná uzlem `Projection(3, 2)`.
 
-Arity a indexy přijímají přesný Python `int`; `bool`, desetinné hodnoty
-a podtřídy `int` se nepřijímají. `Zero(0)` je platná funkce bez argumentů.
-Projekce s nulovou aritou neexistuje. Kompozice i kombinace musí mít alespoň
-jednu vnitřní funkci.
+Arity a indexy přijímají přesný Python `int`. Kontrola typu vylučuje
+`bool`, desetinné hodnoty a podtřídy `int`. `Zero(0)` je platná funkce bez
+argumentů. Projekce s nulovou aritou neexistuje. Kompozice i kombinace
+musí mít alespoň jednu vnitřní funkci.
 
 Nula, následník, projekce, kompozice, rekurze a minimalizace jsou skalární.
-`Combination` je rozšíření pro souběžné použití více funkcí na stejných
-vstupech; výstupem má být uspořádaná n-tice. Jedna složka stále znamená
-vektor. Vektory nelze vnořovat ani použít jako vnější funkci kompozice,
-základ či krok rekurze nebo tělo minimalizace.
+`Combination` je rozšíření pro použití více funkcí na stejných vstupech.
+Vrací uspořádanou n-tici i při jedné složce. Vektory nelze vnořovat ani
+použít jako vnější funkci kompozice, základ či krok rekurze nebo tělo
+minimalizace.
 
 Pokud je `Combination` mezi vnitřními funkcemi kompozice, konstruktor ji
 rozvine na její skalární složky ve stejném pořadí. Například
@@ -138,7 +138,7 @@ hodnoty, arity a vybrané počty kroků.
 
 Uzly jsou neměnné datové objekty. Posloupnosti vnitřních funkcí a složek
 se při konstrukci převádějí na n-tice, takže pozdější změna vstupního seznamu
-nemění AST. Stejný uzel může mít více rodičů; sdílení zachovává jeho identitu.
+nemění AST. Více rodičů může odkazovat na tentýž uzel se stejnou identitou.
 
 Konstruktory kontrolují místní pravidla a odvozují aritu. Funkce
 `validate_function(root)` ověřuje celý graf včetně potomků, jejich typů
