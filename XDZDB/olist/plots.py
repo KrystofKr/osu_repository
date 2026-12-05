@@ -1,4 +1,9 @@
-"""Průzkumné tabulky, výběr příkladů a šest grafů pro notebook i zprávu."""
+"""Připraví průzkumné tabulky, příklady nálezů a grafy pro notebook a zprávu.
+
+Čte objednávky a kategorie z categories.py, audit z prepare.py a nálezy
+z mining.py. Notebook ukazuje průzkum a předá společné podklady do report.py,
+který volá save_figures pro uložení obrázků.
+"""
 
 from copy import deepcopy
 from pathlib import Path
@@ -19,6 +24,7 @@ def valid_review_scores(orders: pd.DataFrame) -> pd.Series:
 
 
 def _selection_counts(orders: pd.DataFrame) -> dict:
+    """Spočítá četnosti a podíly před filtrem, po něm a mezi vyřazenými."""
     retained = orders["review_after_delivery_eligible"].fillna(False).astype(bool)
     low = valid_review_scores(orders).le(2).fillna(False)
     before_n = len(orders)
@@ -64,12 +70,14 @@ def review_filter_diagnostics(orders: pd.DataFrame, delay_levels: list[str]) -> 
 
 
 def select_orders(orders: pd.DataFrame, selected_state: str | None = None) -> pd.DataFrame:
+    """Vybere stát zákazníka pro interaktivní průzkum v notebooku."""
     if selected_state is None:
         return orders.copy()
     return orders.loc[orders["customer_state"].eq(selected_state.strip().upper()).fillna(False)].copy()
 
 
 def rating_summary(orders: pd.DataFrame, column: str, levels: list[str]) -> pd.DataFrame:
+    """Spočítá nízká skóre v každé kategorii ze všech platných skóre skupiny."""
     groups = orders[column].fillna("Missing")
     scores = valid_review_scores(orders)
     rows = []
@@ -85,6 +93,7 @@ def rating_summary(orders: pd.DataFrame, column: str, levels: list[str]) -> pd.D
 
 
 def delivery_summary(orders: pd.DataFrame, column: str, levels: list[str]) -> pd.DataFrame:
+    """Vrátí medián známé doby doručení a počet případů, z nichž vychází."""
     groups = orders[column].fillna("Missing")
     days = pd.to_numeric(orders["delivery_days"], errors="coerce")
     rows = []
@@ -103,6 +112,7 @@ def condition_text(condition: dict) -> str:
 
 
 def select_ft_examples(rules: list[dict], reviews: pd.DataFrame) -> list[dict]:
+    """Vybere nejvýše tři krátké podmínky s velkým Base a omezeným překryvem."""
     ordered = sorted(rules, key=lambda rule: (
         len(rule["condition"]), -rule["base"], -rule["lift"],
         tuple(sorted(rule["condition"].items())), rule["rule_id"],
@@ -112,7 +122,7 @@ def select_ft_examples(rules: list[dict], reviews: pd.DataFrame) -> list[dict]:
         mask = condition_mask(reviews, rule["condition"])
         if not mask.any():
             raise ValueError("Nalezená FT podmínka nemá žádnou průzkumnou objednávku.")
-        # Shoda se týká celých skupin antecedentu, nikoli jen nízkých skóre.
+        # Jaccardova shoda je průnik dělený sjednocením celých skupin antecedentů.
         if any(int((mask & previous).sum()) / int((mask | previous).sum()) > 0.95 for previous in masks):
             continue
         selected.append(deepcopy(rule))
@@ -123,6 +133,7 @@ def select_ft_examples(rules: list[dict], reviews: pd.DataFrame) -> list[dict]:
 
 
 def select_cf_examples(rules: list[dict]) -> list[dict]:
+    """Vybere k zobrazení krátké a početné skupiny splňující dodatečný filtr."""
     eligible = [rule for rule in rules if rule["selected"]]
     ordered = sorted(eligible, key=lambda rule: (
         len(rule["condition"]), -rule["segment_n"], tuple(sorted(rule["condition"].items())), rule["rule_id"],
@@ -131,10 +142,12 @@ def select_cf_examples(rules: list[dict]) -> list[dict]:
 
 
 def _records(frame: pd.DataFrame) -> list[dict]:
+    """Připraví řádky tabulky pro JSON, včetně null pro nedostupné hodnoty."""
     return frame.astype(object).where(frame.notna(), None).to_dict(orient="records")
 
 
 def _distribution(frame: pd.DataFrame, column: str, levels: list[str]) -> list[dict]:
+    """Zachová deklarované pořadí kategorií a uvede i nulové četnosti."""
     counts = frame[column].value_counts().reindex(levels, fill_value=0)
     total = int(counts.sum())
     return [{"category": level, "n": int(counts[level]), "share": int(counts[level]) / total if total else None}
@@ -142,6 +155,7 @@ def _distribution(frame: pd.DataFrame, column: str, levels: list[str]) -> list[d
 
 
 def build_presentation(orders: pd.DataFrame, categories: dict, quality: dict, ft: dict, cf: dict) -> dict:
+    """Odvodí z původních výsledků společné podklady pro obrázky a zprávu."""
     delivery = orders.loc[orders["delivery_eligible"].eq(True)]
     reviews = orders.loc[orders["review_eligible"].eq(True)]
     levels = categories["categories"]
@@ -155,6 +169,7 @@ def build_presentation(orders: pd.DataFrame, categories: dict, quality: dict, ft
                    "cf_selected": cf["selected_count"], "review_n": len(reviews),
                    "delivery_n": len(delivery)},
         "target_order": list(cf["target_order"]),
+        # Hodnocení vychází z P_review a doba doručení z P_delivery.
         "tables": {
             "scores": _distribution(reviews, "review_score", levels["review_score"]),
             "delivery": _distribution(delivery, "delivery_band", levels["delivery_band"]),
@@ -211,6 +226,7 @@ def draw_delay_rating(presentation: dict):
 
 
 def draw_price_freight(presentation: dict):
+    """Porovná nízká hodnocení podle cenových pásem a podílu dopravného."""
     fig = _figure(12, 4)
     cuts = presentation["price_cuts"]
     price_labels = {"Missing": "neznámé"}
@@ -247,6 +263,7 @@ def draw_states(presentation: dict):
 
 
 def draw_cf_histogram(presentation: dict):
+    """Vykreslí podíly každého pásma ve vybrané skupině i v celé populaci."""
     rules = presentation["cf"]
     fig = _figure(max(10, 5.5 * len(rules)), 4)
     if not rules:
@@ -270,6 +287,7 @@ def draw_cf_histogram(presentation: dict):
 
 
 def draw_er_diagram(presentation: dict):
+    """Zobrazí ověřené vazby a pozorovaná maxima počtu potomků z auditu."""
     from matplotlib.patches import FancyBboxPatch
     from textwrap import fill
     fig = _figure(10, 7.5)
@@ -320,6 +338,7 @@ def draw_er_diagram(presentation: dict):
 
 
 def save_figures(root: Path, presentation: dict) -> None:
+    """Uloží šest obrázků ze stejných podkladů, jaké zobrazuje notebook."""
     builders = (draw_overview, draw_delay_rating, draw_price_freight, draw_states, draw_cf_histogram, draw_er_diagram)
     (root / "figures").mkdir(exist_ok=True)
     for name, builder in zip(FIGURE_NAMES, builders):

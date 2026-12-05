@@ -1,4 +1,9 @@
-"""Provede celý projekt podle buněk analysis.ipynb ve stejném Python prostředí."""
+"""Provede celý projekt podle buněk analysis.ipynb ve stejném Python prostředí.
+
+Volitelný místní archiv připraví olist.source. Notebook pak načte zdrojové
+tabulky, zavolá jednotlivé moduly v olist a sestaví databázi, výsledky a PDF.
+Tento skript nastaví kernel a uloží provedený notebook i s výstupy.
+"""
 
 import argparse
 import os
@@ -14,6 +19,7 @@ from olist.source import download_dataset, read_json, write_json
 
 
 def main():
+    """Spustí notebook z kořene projektu a zkontroluje jeho uložené výstupy."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--archive', type=Path, help='místní Olist ZIP místo stažení dat')
     parser.add_argument('--markdown', action='store_true', help='přidá vyplněný report/report.md')
@@ -22,6 +28,7 @@ def main():
     runtime = root / '.cache/notebook'
     kernel = runtime / 'kernels/olist'
     kernel.mkdir(parents=True, exist_ok=True)
+    # Kernel používá stejný Python a závislosti jako proces, který notebook spouští.
     write_json(kernel / 'kernel.json', {
         'argv': [sys.executable, '-m', 'ipykernel_launcher', '-f', '{connection_file}'],
         'display_name': 'Olist', 'language': 'python',
@@ -40,6 +47,7 @@ def main():
         assert not any(output.output_type == 'error' for cell in code for output in cell.outputs)
         assert any('image/png' in output.get('data', {}) for cell in code for output in cell.outputs), 'V notebooku chybí vykreslené grafy.'
     except Exception:
+        # Nedokončený notebook poslouží k diagnostice a výsledky dostanou stav failed.
         nbformat.write(notebook, runtime / 'failed-analysis.ipynb')
         write_json(root / 'outputs/results.json', {'status': 'failed'})
         raise

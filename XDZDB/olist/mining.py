@@ -1,4 +1,10 @@
-"""Dobývání pomocí 4ft-Mineru a CF-Mineru s nezávislou kontrolou metrik."""
+"""Spustí 4ft-Miner a CF-Miner přes Python API CleverMineru.
+
+Notebook předá kategorizované P_review nebo P_delivery z categories.py.
+CleverMiner hledá podmínky. Tento modul u nalezených podmínek přepočítá
+četnosti a metriky z objednávek a porovná je s API. Modul plots.py vybírá ukázky,
+report.py ukládá úplné nálezy a chystá výstupy pro zprávu.
+"""
 
 from contextlib import redirect_stderr, redirect_stdout
 from decimal import Decimal, InvalidOperation
@@ -32,6 +38,7 @@ def category_label(value, available: set[str]) -> str:
 
 
 def condition_mask(frame: pd.DataFrame, condition: dict[str, str]) -> pd.Series:
+    """Vybere řádky splňující všechny rovnosti, třeba customer_state=RJ a seller_count_band=1."""
     mask = pd.Series(True, index=frame.index)
     for column, category in condition.items():
         mask &= frame[column].eq(category).fillna(False)
@@ -39,6 +46,7 @@ def condition_mask(frame: pd.DataFrame, condition: dict[str, str]) -> pd.Series:
 
 
 def align_histogram(counts: list[int], library_order: list, target_order: list[str]) -> dict[str, int]:
+    """Spáruje četnosti s názvy pásem a doplní nuly u nepozorovaných pásem."""
     if len(counts) != len(library_order):
         raise ValueError("Histogram knihovny nemá stejný počet četností a názvů kategorií.")
     labels = [category_label(value, set(target_order)) for value in library_order]
@@ -49,16 +57,19 @@ def align_histogram(counts: list[int], library_order: list, target_order: list[s
 
 
 def fourfold_metrics(frame: pd.DataFrame, condition: dict[str, str], target: str, positive: str) -> dict:
+    """Přepočítá čtyřpolní tabulku a kvantifikátory jedné nalezené podmínky."""
     if frame[target].isna().any():
         raise ValueError("Čtyřpolní tabulka vyžaduje známé cílové hodnoty.")
     antecedent = condition_mask(frame, condition)
     consequent = frame[target].eq(positive)
+    # Uvnitř skupiny počítáme a, b. Mimo skupinu c, d. Kladný cíl mají a, c.
     a = int((antecedent & consequent).sum())
     b = int((antecedent & ~consequent).sum())
     c = int((~antecedent & consequent).sum())
     d = int((~antecedent & ~consequent).sum())
     population_n = len(frame)
     segment_n = a + b
+    # FT Base je a. Confidence používá skupinu, support a reference celou populaci.
     confidence = a / segment_n if segment_n else None
     reference = (a + c) / population_n if population_n else None
     lift = confidence / reference if confidence is not None and reference else None
@@ -71,6 +82,7 @@ def fourfold_metrics(frame: pd.DataFrame, condition: dict[str, str], target: str
 
 def verify_fourfold(metrics: dict, library_fourfold: list, library_quantifiers: dict,
                     thresholds: dict, epsilon: float) -> None:
+    """Ověří shodu s API a prahy. CleverMiner zapisuje lift minus jedna jako aad."""
     if list(library_fourfold) != metrics["fourfold"]:
         raise ValueError(f"Čtyřpolní tabulka nesouhlasí: CleverMiner {library_fourfold}, přepočet {metrics['fourfold']}.")
     expected = {"base": metrics["base"], "rel_base": metrics["support"],
@@ -86,12 +98,14 @@ def verify_fourfold(metrics: dict, library_fourfold: list, library_quantifiers: 
 
 def histogram_metrics(frame: pd.DataFrame, condition: dict[str, str], target: str,
                       target_order: list[str], min_difference: float, epsilon: float) -> dict:
+    """Porovná histogram skupiny s celým P_delivery ve stejných pásmech."""
     if frame[target].isna().any() or not set(frame[target]).issubset(target_order):
         raise ValueError("Histogram vyžaduje známé hodnoty z deklarovaných cílových pásem.")
     subset = frame.loc[condition_mask(frame, condition), target].value_counts()
     global_counts = frame[target].value_counts()
     histogram = {category: int(subset.get(category, 0)) for category in target_order}
     reference_histogram = {category: int(global_counts.get(category, 0)) for category in target_order}
+    # CF Base je počet všech objednávek ve skupině. RelMax je podíl nejčetnějšího pásma.
     segment_n, population_n = sum(histogram.values()), len(frame)
     shares = {category: count / segment_n if segment_n else None for category, count in histogram.items()}
     reference_shares = {category: count / population_n if population_n else None
@@ -99,6 +113,7 @@ def histogram_metrics(frame: pd.DataFrame, condition: dict[str, str], target: st
     # Při shodě maxim vyhrává první pásmo v předem deklarovaném pořadí.
     dominant = max(target_order, key=histogram.get) if segment_n else None
     dominant_share = shares[dominant] if dominant is not None else None
+    # Stejné pásmo měříme v obou populacích. Rozdíl 0,15 se vykazuje jako 15 p. b.
     reference_share = reference_shares[dominant] if dominant is not None else None
     difference = dominant_share - reference_share if dominant_share is not None and reference_share is not None else None
     return {
@@ -114,6 +129,7 @@ def histogram_metrics(frame: pd.DataFrame, condition: dict[str, str], target: st
 
 def verify_histogram(metrics: dict, library_histogram: dict, library_quantifiers: dict,
                      thresholds: dict, epsilon: float) -> None:
+    """Zkontroluje histogram, velikost skupiny a RelMax proti API a prahům."""
     if library_histogram != metrics["histogram"]:
         raise ValueError("Histogram CleverMineru nesouhlasí s nezávislým přepočtem.")
     expected = {"base": metrics["base"], "rel_base": metrics["support"],
@@ -167,6 +183,7 @@ def validate_cf_parameters(attributes: list[str], quantifiers: dict, max_length:
 
 
 def _native(value):
+    """Převede výstupy knihovny na běžné typy Pythonu pro zápis do JSON."""
     if isinstance(value, dict):
         return {str(key): _native(item) for key, item in value.items()}
     if isinstance(value, (list, tuple)):
@@ -176,6 +193,7 @@ def _native(value):
 
 def mine_4ft(frame: pd.DataFrame, *, attributes: list[str], quantifiers: dict, max_length: int,
              log_path: Path, target: str = "low_rating", positive: str = "ano", epsilon: float = 1e-12) -> dict:
+    """Najde konjunkce s pevným následkem a vrátí pravidla s ověřenými metrikami."""
     validate_ft_parameters(attributes, quantifiers, max_length, epsilon)
     if target in attributes:
         raise ValueError("Cílový atribut nesmí být v podmínce pravidla.")
@@ -188,6 +206,7 @@ def mine_4ft(frame: pd.DataFrame, *, attributes: list[str], quantifiers: dict, m
     if not matrix[target].eq(positive).any():
         raise ValueError("Vstup neobsahuje požadovanou cílovou kategorii pro CleverMiner.")
     available = {column: set(matrix[column]) for column in columns}
+    # Antecedent spojuje jednotlivé kategorie pomocí AND. Následek určuje target a positive.
     parameters = {
         "proc": "4ftMiner", "quantifiers": dict(quantifiers),
         # Progressbar si pamatuje první stdout i po zavření logu. Další běhy používají textový log.
@@ -213,6 +232,7 @@ def mine_4ft(frame: pd.DataFrame, *, attributes: list[str], quantifiers: dict, m
             raise ValueError("CleverMiner nevrátil platný počet pravidel.")
         rules = []
         for rule_id in range(1, rule_count + 1):
+            # Podmínku obnovujeme ze strukturovaných kategorií API pro přepočet četností.
             condition = {}
             for variable in miner.get_rule_variables(rule_id, "ante"):
                 if variable not in attributes:
@@ -241,6 +261,7 @@ def mine_4ft(frame: pd.DataFrame, *, attributes: list[str], quantifiers: dict, m
 def mine_cf(frame: pd.DataFrame, *, attributes: list[str], quantifiers: dict, max_length: int,
             log_path: Path, target_order: list[str], min_difference: float = 0.15,
             target: str = "delivery_band", epsilon: float = 1e-12) -> dict:
+    """Najde histogramové skupiny a označí ty s dostatečnou převahou nad referencí."""
     validate_cf_parameters(attributes, quantifiers, max_length, min_difference, target_order, epsilon)
     columns = [*attributes, target]
     if target in attributes:
@@ -269,6 +290,7 @@ def mine_cf(frame: pd.DataFrame, *, attributes: list[str], quantifiers: dict, ma
             miner = cleverminer(df=matrix.copy(deep=True), **parameters)
         except SystemExit as error:
             raise ValueError(f"CleverMiner ukončil CF úlohu s kódem {error.code}.") from error
+        # API vrací vlastní pořadí pozorovaných pásem. Použijeme jejich názvy.
         library_order = _native(miner.get_dataset_category_list(target))
         labels = [category_label(value, set(target_order)) for value in library_order]
         if len(labels) != len(set(labels)) or set(labels) != available[target]:
@@ -288,6 +310,7 @@ def mine_cf(frame: pd.DataFrame, *, attributes: list[str], quantifiers: dict, ma
                 condition[str(variable)] = category_label(categories[0], available[variable])
             if not 1 <= len(condition) <= max_length:
                 raise ValueError("CleverMiner vrátil neočekávanou délku podmínky histogramu.")
+            # Převaha nad referencí se posuzuje až nad skupinami nalezenými CleverMinerem.
             metrics = histogram_metrics(matrix, condition, target, target_order, min_difference, epsilon)
             library = _native(miner.get_quantifiers(rule_id))
             raw_histogram = _native(miner.get_hist(rule_id))

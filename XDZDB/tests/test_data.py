@@ -1,3 +1,9 @@
+"""Ověří import, agregace a kategorizaci nad malými relačními tabulkami.
+
+Scénáře z conftest.py procházejí funkcemi v prepare.py a categories.py.
+Očekávané hodnoty popisují objednávkový pohled pro mining a export do SQLite.
+"""
+
 import sqlite3
 import pandas as pd
 import pytest
@@ -126,7 +132,9 @@ def build(tables):
 
 
 def test_order_attributes_and_separate_aggregation(analytical_tables):
+    """Dvě položky za 1 BRL a dvě platby dávají jeden řádek s cenou 1 BRL."""
     source = analytical_tables
+    # Přímý join zopakuje každou položku pro obě platby a dá cenu 2 BRL.
     multiplied = source["order_items"].merge(source["order_payments"], on="order_id")
     assert len(multiplied) == 4
     assert pd.to_numeric(multiplied["price"]).sum() == pytest.approx(2)

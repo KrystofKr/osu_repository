@@ -1,3 +1,9 @@
+"""Ověří, že source.py poskytne modulu prepare.py konzistentní vstupní soubory.
+
+Testy sestaví malý ZIP z conftest.py. Kontrolují jeho členy a hashe,
+chování při neúplném stažení a zápis JSON při chybě serializace.
+"""
+
 from io import BytesIO
 from urllib.error import URLError
 from zipfile import ZipFile

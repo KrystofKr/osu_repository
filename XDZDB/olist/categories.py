@@ -1,4 +1,10 @@
-"""Analytické populace a kategorizace atributů pro CleverMiner."""
+"""Vymezí způsobilé objednávky a připraví kategorie pro CleverMiner.
+
+Vstupem je objednávkový pohled z prepare.py. Funkce prepare_features vrátí
+analytický i kategorizovaný pohled, parametry kategorií, audit a tři populace.
+Notebook předává P_review a P_delivery do mining.py, zatímco plots.py
+používá i doplňkový výběr recenzí a report.py ukládá společný pohled.
+"""
 
 from dataclasses import dataclass
 from pathlib import Path
@@ -24,6 +30,8 @@ REVIEW_TIMING_LEVELS = ("before_delivery", "at_or_after_delivery", "Missing")
 
 @dataclass
 class CategorizedData:
+    """Analytické vrstvy se stejnou jednotkou pozorování, jednou objednávkou."""
+
     analytical: pd.DataFrame
     categorized: pd.DataFrame
     populations: dict[str, pd.DataFrame]
@@ -32,12 +40,14 @@ class CategorizedData:
 
 
 def select_populations(orders: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
+    """Přidá příznaky příslušnosti k populacím a počty po každé podmínce."""
     if orders["order_id"].isna().any() or not orders["order_id"].is_unique:
         raise ValueError("Populace vyžadují jeden unikátní řádek na objednávku.")
     result = orders.copy()
     total = len(result)
 
     def flow(initial, steps):
+        # Maska se postupně zužuje. Chybějící údaj danou podmínku nesplní.
         mask = initial.copy()
         previous = total
         records = []
@@ -60,6 +70,7 @@ def select_populations(orders: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
         ("valid_score", result["review_score"].between(1, 5) & result["review_score"].mod(1).eq(0)),
         ("valid_nonnegative_promise", result["order_estimated_delivery_date"].notna() & result["promised_days"].ge(0)),
     ])
+    # Čas odpovědi zužuje jen doplňkový výběr pro srovnání v plots.py.
     after_delivery, after_delivery_flow = flow(review, [
         ("P_review", review),
         ("answer_at_or_after_delivery", result["review_answer_timestamp"].ge(result["order_delivered_customer_date"])),
@@ -81,10 +92,12 @@ def select_populations(orders: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
 
 
 def _escape_category(value: str) -> str:
+    """Oddělí původní kódy od vyhrazených kategorií Other a Missing."""
     return "raw:" + value if value in ("Other", "Missing") or value.startswith("raw:") else value
 
 
 def fit_categories(orders: pd.DataFrame) -> dict:
+    """Určí cenové hranice a až pět nejčetnějších kategorií z P_delivery."""
     delivery = orders.loc[orders["delivery_eligible"]]
     if delivery.empty:
         raise ValueError("Nelze určit kategorie bez způsobilých doručených objednávek.")
@@ -94,6 +107,7 @@ def fit_categories(orders: pd.DataFrame) -> dict:
     # Konstantní cena potřebuje jedno pásmo, jinak pouze odstraníme shodné hrany.
     cuts = sorted(set(float(value) for value in quantiles)) if prices.nunique() > 1 else []
     frequencies = delivery["main_category"].dropna().value_counts()
+    # Pořadí podle kódu rozhodne při shodě četností.
     top = sorted(frequencies.index, key=lambda code: (-int(frequencies[code]), str(code)))[:5]
     top = [str(code) for code in top]
     categories = {
@@ -135,6 +149,7 @@ def fit_categories(orders: pd.DataFrame) -> dict:
 
 
 def _bands(values: pd.Series, cuts: list, labels: list, *, minimum=None, missing=True) -> pd.Series:
+    """Použije pásma uzavřená zprava. Hodnota na hranici patří do nižšího pásma."""
     known = values.notna() & pd.Series(np.isfinite(values.to_numpy(dtype=float, na_value=np.nan)), index=values.index)
     if minimum is not None:
         known &= values.ge(minimum).fillna(False)
@@ -144,6 +159,7 @@ def _bands(values: pd.Series, cuts: list, labels: list, *, minimum=None, missing
 
 
 def transform_categories(orders: pd.DataFrame, fitted: dict) -> pd.DataFrame:
+    """Použije už určené hranice a převede kategorie pro minery na text."""
     result = orders.copy()
     columns = {
         "delivery_band": "delivery_days", "delay_band": "delay_days",
@@ -153,6 +169,7 @@ def transform_categories(orders: pd.DataFrame, fitted: dict) -> pd.DataFrame:
     for band, column in columns.items():
         definition = fitted["intervals"][band]
         labels = [label for label in fitted["categories"][band] if label != "Missing"]
+        # CF-Miner vyžaduje známý cíl. Chybějící delivery_band zůstane prázdné.
         result[band] = _bands(
             result[column], definition["cuts"], labels,
             minimum=definition.get("minimum"), missing=band != "delivery_band",
@@ -170,6 +187,7 @@ def transform_categories(orders: pd.DataFrame, fitted: dict) -> pd.DataFrame:
     result.loc[selected, "main_category_group"] = main.loc[selected].map(_escape_category)
     result.loc[main.isna(), "main_category_group"] = "Missing"
     result["customer_state"] = result["customer_state"].astype("string").fillna("Missing")
+    # Neplatné skóre zůstává prázdné i po převodu na nízké hodnocení ano/ne.
     scores = result["review_score"]
     valid_scores = scores.between(1, 5) & scores.mod(1).eq(0)
     result["review_score"] = scores.where(valid_scores).astype("Int64").astype("string")
@@ -180,6 +198,7 @@ def transform_categories(orders: pd.DataFrame, fitted: dict) -> pd.DataFrame:
 
 
 def prepare_features(orders: pd.DataFrame) -> CategorizedData:
+    """Použije stejné kategorie pro všechny objednávky a vybere řádky pro každou úlohu."""
     analytical, audit = select_populations(orders)
     fitted = fit_categories(analytical)
     categorized = transform_categories(analytical, fitted)

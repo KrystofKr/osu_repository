@@ -56,8 +56,33 @@ XDZDB/
 | [olist/report.py](olist/report.py) | Uložení výstupů, doplnění šablony a vytvoření PDF. |
 | [run.py](run.py) | Provedení stejného notebooku z příkazové řádky. |
 
-Pro pochopení analýzy čtěte notebook a podle potřeby první tři pomocné
-soubory. Sazbu PDF ani stahování dat není nutné studovat před čtením výsledků.
+## Jak data procházejí kódem
+
+`analysis.ipynb` určuje pořadí výpočtu. `run.py` spouští stejné buňky
+z příkazové řádky. Hodnoty ve třetím sloupci navazují na proměnné a výstupy
+v notebooku.
+
+| Volání | Vstup | Výsledek a další použití |
+|---|---|---|
+| [`download_dataset`](olist/source.py), pokud chybějí CSV | Místní nebo stažený ZIP Olistu | Ověřené CSV a manifest, které převezme `load_dataset`. |
+| [`load_dataset`](olist/prepare.py) | Sedm tabulek a manifest | `raw` obsahuje původní řádky pro SQLite, vyčištěné pracovní tabulky a audit klíčů a vazeb. |
+| [`build_analytical`](olist/prepare.py) | Vyčištěné tabulky v `raw` | `analytical.orders` má jeden řádek na přijatou objednávku. Oddělené agregace položek a plateb zachovají finanční součty. |
+| [`prepare_features`](olist/categories.py) | Objednávkový pohled | `features.categorized` doplní příznaky a pásma. `features.populations` zpřístupní vhodné objednávky oběma úlohám. |
+| [`select_orders` a `review_filter_diagnostics`](olist/plots.py) | Kategorizované objednávky | Průzkum podle státu a srovnání recenzí před a po doplňkovém filtru podle času odpovědi. |
+| [`mine_4ft` a `mine_cf`](olist/mining.py) | `P_review` a `P_delivery` | `ft` obsahuje pravidla a jejich čtyřpolní tabulky. `cf` obsahuje skupiny a histogramy. Každý nález má přepočtené metriky. |
+| [`build_presentation`](olist/plots.py) | Kategorizované objednávky, audit a oba výsledky | `presentation` obsahuje souhrnné tabulky a vybrané příklady pro grafy a zprávu. |
+| [`save_outputs`](olist/report.py) | Připravené vrstvy, parametry, úplné nálezy a podklady | SQLite, datový CSV pohled, výsledky v CSV a JSON, grafy a PDF. |
+
+V části **Průchod jedné skutečné objednávky** notebook spojuje ukázku ze strany
+8 PDF se zdrojovými řádky, výpočtem částek a dnů a vstupem do obou úloh.
+
+### Ručně ověřitelné příklady v testech
+
+| Test | Očekávaný výsledek |
+|---|---|
+| [`test_order_attributes_and_separate_aggregation`](tests/test_data.py) | Dvě položky stojí dohromady 1 BRL. Přímý join se dvěma platbami dá 4 řádky a součet 2 BRL. Oddělená agregace vrátí 1 objednávku s cenou 1 BRL. |
+| [`test_real_cleverminer_matches_hand_calculated_table`](tests/test_mining.py) | Ve skupině A má nízké skóre 240 ze 400 objednávek. V celém souboru je to 300 z 1 000. Confidence je 60 %, reference 30 % a lift 2. |
+| [`test_real_cf_miner_matches_hand_calculated_histogram`](tests/test_mining.py) | Do 7 dní dorazilo 320 ze 400 objednávek skupiny A a 500 z 1 000 v celém souboru. Podíl ve skupině je 80 %, reference 50 % a rozdíl 30 procentních bodů. |
 
 ## Výstupy
 

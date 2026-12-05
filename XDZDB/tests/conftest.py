@@ -1,3 +1,10 @@
+"""Společné malé vstupy pro testy importu, agregací a exportu zprávy.
+
+Schémata přebíráme z prepare.py. Fixture dataset připraví místní CSV
+a manifest pro source.py. Fixture analytical_tables doplní údaje pro
+ruční ověření výsledků v test_data.py a test_report.py.
+"""
+
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -68,6 +75,7 @@ def dataset(tmp_path: Path, raw_tables, monkeypatch):
 
 @pytest.fixture
 def analytical_tables(raw_tables):
+    """Vytvoří objednávku o1 se dvěma položkami i dvěma platbami."""
     raw_tables["orders"].loc[0, [
         "order_approved_at", "order_delivered_carrier_date",
         "order_delivered_customer_date", "order_estimated_delivery_date",

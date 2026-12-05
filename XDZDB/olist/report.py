@@ -1,4 +1,9 @@
-"""Uložení výsledků a sazba zprávy z jediné textové šablony."""
+"""Uloží data, nálezy a zprávu z jednoho provedení notebooku.
+
+Notebook předá importované tabulky z prepare.py, kategorie z categories.py,
+výstupy mining.py a podklady plots.py. Modul z nich vytvoří SQLite, exporty
+CSV a JSON, grafy a PDF podle report/template.md.
+"""
 
 from html import escape
 from importlib.metadata import version
@@ -52,6 +57,7 @@ def yes_no(value):
 
 
 def describe(condition):
+    """Přeloží podmínku mineru na popisek čitelný v textu zprávy."""
     labels = {
         ('delay_band', 'late_8_plus'): 'zpoždění alespoň 8 dní',
         ('delay_band', 'late_4_7'): 'zpoždění 4–7 dní',
@@ -70,6 +76,7 @@ def describe(condition):
 
 
 def report_context(results):
+    """Doplní úplné výsledky o hodnoty a popisky potřebné pro šablonu."""
     context = dict(results)
     context['ft_example'] = next(iter(results['presentation']['ft']), None)
     context['cf_example'] = next(iter(results['presentation']['cf']), None)
@@ -89,6 +96,7 @@ def report_context(results):
 
 
 def render_report(root: Path, results: dict) -> str:
+    """Vyplní Markdown šablonu a při chybějící hodnotě zastaví sestavení."""
     environment = Environment(
         loader=FileSystemLoader(root / 'report'),
         undefined=StrictUndefined,
@@ -112,6 +120,8 @@ def write_markdown(root: Path, results: dict) -> Path:
 
 
 class ReportDocument(SimpleDocTemplate):
+    """Přenese označené nadpisy ze sazby do navigace v PDF."""
+
     def afterFlowable(self, flowable):
         if hasattr(flowable, 'outline_key'):
             self.canv.bookmarkPage(flowable.outline_key)
@@ -122,6 +132,7 @@ class ReportDocument(SimpleDocTemplate):
 
 
 def render_pdf(root, destination, markdown):
+    """Převede vyplněnou šablonu s obrázky a tabulkami na stránky A4."""
     assets = root / 'report/assets'
     pdfmetrics.registerFont(TTFont('OlistSans', str(assets / 'DejaVuSans.ttf')))
     pdfmetrics.registerFont(TTFont('OlistSansBold', str(assets / 'DejaVuSans-Bold.ttf')))
@@ -159,6 +170,7 @@ def render_pdf(root, destination, markdown):
     image_height = 190
     page_start = True
 
+    # Šablona určuje zalomení stran, šířky tabulek i výšku grafů značkami v HTML komentářích.
     while i < len(lines):
         line = lines[i].strip()
         i += 1
@@ -256,6 +268,7 @@ def render_pdf(root, destination, markdown):
 
 
 def write_report(root: Path, results: dict, *, markdown=False) -> int:
+    """Vytvoří PDF a ověří formát, rozsah i přítomnost popisovaných polí."""
     text = render_report(root, results)
     destination = root / 'report/Olist_GUHA_zprava.pdf'
     render_pdf(root, destination, text)
@@ -283,6 +296,7 @@ def write_report(root: Path, results: dict, *, markdown=False) -> int:
 
 
 def _rule_table(rules, columns):
+    """Připraví přehled pro CSV. Úplná struktura pravidel zůstává v JSON."""
     records = []
     for rule in rules:
         record = {'condition': condition_text(rule['condition'])}
@@ -295,6 +309,7 @@ def _rule_table(rules, columns):
 def save_outputs(root, raw, features, *, quality, config, ft, cf, diagnostics, presentation, run_id):
     """Uloží připravená data, obě úlohy a zprávu ze stejných vypočtených výsledků."""
     orders = features.categorized
+    # První řádek P_review slouží ve zprávě jako dohledatelný příklad atributů.
     sample = features.analytical.loc[orders.review_eligible, list(SAMPLE_COLUMNS)].head(1)
     results = {
         'status': 'complete', 'run_id': run_id, 'config': config,
@@ -326,5 +341,6 @@ def save_outputs(root, raw, features, *, quality, config, ft, cf, diagnostics, p
     ft_table.to_csv(outputs / 'ft.csv', index=False, float_format='%.17g')
     cf_table.to_csv(outputs / 'cf.csv', index=False, float_format='%.17g')
     pages = write_report(root, results)
+    # Stav complete se do JSON zapíše až po uložení dat, obrázků a ověřené zprávy.
     write_json(outputs / 'results.json', results)
     return pages

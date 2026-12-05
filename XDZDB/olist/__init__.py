@@ -1,1 +1,1 @@
-"""Pomocné funkce pro jednotlivé kroky analýzy Olist."""
+"""Moduly, které notebook analysis.ipynb volá od importu Olistu po zprávu."""

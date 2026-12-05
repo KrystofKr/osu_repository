@@ -1,3 +1,9 @@
+"""Ověří podklady z plots.py používané v notebooku a zprávě.
+
+Malý objednávkový pohled obsahuje obě hlavní populace i různé časy recenzí.
+Známé počty umožňují zkontrolovat filtry, jmenovatele a prázdné skupiny.
+"""
+
 import json
 import pandas as pd
 import pytest

@@ -1,4 +1,9 @@
-"""Stažení Olistu a malé funkce pro čtení a zápis souborů."""
+"""Připraví ověřený export Olistu pro import v prepare.py.
+
+Notebook a run.py mohou použít stažený nebo místní ZIP. Modul ověří jeho
+obsah a uloží zdrojové CSV a manifest do data/raw. Funkce pro zápis JSON
+používají také run.py, notebook a report.py k ukládání stavů a výsledků.
+"""
 
 from datetime import datetime, timezone
 import hashlib
@@ -22,6 +27,7 @@ def sha256_file(path: Path) -> str:
 
 
 def read_json(path: Path) -> Any:
+    """Načte JSON a odmítne hodnoty, které by rozbily výpočty a exporty."""
     def reject_constant(value: str) -> None:
         raise ValueError(f"Nepovolená JSON hodnota: {value}")
 
@@ -39,6 +45,7 @@ def read_json(path: Path) -> Any:
 
 
 def write_json(path: Path, value: Any) -> None:
+    """Zapíše JSON do dočasného souboru a atomicky nahradí cíl."""
     text = json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True, allow_nan=False)
     path.parent.mkdir(parents=True, exist_ok=True)
     with NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as stream:
@@ -51,6 +58,7 @@ def write_json(path: Path, value: Any) -> None:
             temporary.unlink(missing_ok=True)
 
 
+# Pevná verze a očekávané hashe vážou všechny běhy ke stejnému vstupnímu exportu.
 DATASET_PAGE = "https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce"
 DOWNLOAD_URL = (
     "https://www.kaggle.com/api/v1/datasets/download/olistbr/brazilian-ecommerce"
@@ -85,6 +93,7 @@ def verify_file(path: Path, expected: str) -> str:
 
 
 def verify_sources(raw_dir: Path) -> dict:
+    """Ověří verzi, povinné soubory a jejich SHA-256 před importem."""
     manifest = read_json(raw_dir / "source.json")
     if not isinstance(manifest, dict):
         raise ValueError("Manifest původu musí být JSON objekt.")
@@ -103,6 +112,7 @@ def verify_sources(raw_dir: Path) -> dict:
 
 
 def download_dataset(root: Path, archive_path: Path | None = None) -> dict:
+    """Ověří ZIP, bezpečně rozbalí vybraná CSV a vrátí jejich manifest."""
     raw_dir = root / "data" / "raw"
     raw_dir.mkdir(parents=True, exist_ok=True)
     archive = raw_dir / "olist-v1.zip"
@@ -132,6 +142,7 @@ def download_dataset(root: Path, archive_path: Path | None = None) -> dict:
     with TemporaryDirectory(prefix=".extract-", dir=raw_dir) as temporary:
         staging = Path(temporary)
         with ZipFile(archive) as zipped:
+            # Kopírujeme jen přesně pojmenované vstupy a každý ověříme před uložením.
             members = zipped.namelist()
             for filename, expected in FILE_HASHES.items():
                 if members.count(filename) != 1:

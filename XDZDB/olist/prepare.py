@@ -1,4 +1,10 @@
-"""Načtení sedmi tabulek a příprava jednoho řádku na objednávku."""
+"""Připraví objednávkový pohled ze sedmi zdrojových tabulek Olistu.
+
+Po ověření souborů v source.py se uchovají původní hodnoty pro SQLite
+a pracovní tabulky pro výpočty. Notebook sestaví jeden řádek na přijatou
+objednávku a předá jej do categories.py. Modul report.py jej používá
+k uložení zdrojových a analytických vrstev do databáze.
+"""
 
 import csv
 from contextlib import closing
@@ -17,6 +23,7 @@ import pandas as pd
 from .source import SOURCE_FILES, TRANSLATION_FILE, sha256_file, verify_sources
 
 
+# Schéma zachovává názvy i pořadí polí z CSV. Používá je import, testy i zpráva.
 SCHEMAS = {
     "orders": (
         "order_id", "customer_id", "order_status", "order_purchase_timestamp",
@@ -75,6 +82,8 @@ TRANSLATION_COLUMNS = ("product_category_name", "product_category_name_english")
 
 @dataclass
 class ImportedData:
+    """Původní tabulky pro SQLite, vyčištěné tabulky pro výpočet a audit."""
+
     raw_tables: dict[str, pd.DataFrame]
     tables: dict[str, pd.DataFrame]
     audit: dict
@@ -111,6 +120,7 @@ def _require_key(table: pd.DataFrame, name: str, keys: tuple[str, ...]) -> None:
 
 
 def _positive_integer_key(values: pd.Series, label: str) -> pd.Series:
+    """Převede pořadový klíč před kontrolou jedinečnosti, aby 01 a 1 kolidovaly."""
     valid = values.str.fullmatch(r"[0-9]+", na=False)
     if not valid.all():
         raise ValueError(f"Klíč {label} musí obsahovat kladná celá čísla.")
@@ -121,6 +131,7 @@ def _positive_integer_key(values: pd.Series, label: str) -> pd.Series:
 
 
 def validate_tables(raw_tables: dict[str, pd.DataFrame]) -> ImportedData:
+    """Ověří schémata a vazby a připraví pracovní kopie se správnými typy."""
     if set(raw_tables) != set(SCHEMAS):
         raise ValueError("Import vyžaduje právě sedm hlavních tabulek Olistu.")
     originals = {}
@@ -156,6 +167,7 @@ def validate_tables(raw_tables: dict[str, pd.DataFrame]) -> ImportedData:
             stats["primary_key"] = ["review_row_id"]
             stats["duplicate_review_ids"] = int(table["review_id"].dropna().duplicated().sum())
 
+        # Chybné časy, státy a PSČ evidujeme v auditu jako neznámé hodnoty.
         for column in TIME_COLUMNS.get(name, ()):
             values = table[column]
             shape = values.str.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}", na=False)
@@ -177,6 +189,7 @@ def validate_tables(raw_tables: dict[str, pd.DataFrame]) -> ImportedData:
         audit["sources"][name] = stats
         tables[name] = table.reset_index(drop=True)
 
+    # Vazby se ověřují nad vyčištěnými tabulkami, které použije analytický join.
     for child, key, parent in RELATIONS:
         foreign = tables[child][key]
         parent_keys = tables[parent][key]
@@ -193,6 +206,7 @@ def validate_tables(raw_tables: dict[str, pd.DataFrame]) -> ImportedData:
 
 
 def load_dataset(root: Path) -> ImportedData:
+    """Načte ověřené CSV a přidá do auditu jejich původ a kontrolní součty."""
     raw_dir = root / "data" / "raw"
     manifest = verify_sources(raw_dir)
     data = validate_tables({
@@ -218,11 +232,13 @@ def write_raw_database(
     data: ImportedData, destination: Path, analytical: pd.DataFrame | None = None,
     categorized: pd.DataFrame | None = None,
 ) -> None:
+    """Uloží databázi se zdrojovými tabulkami a dostupnými analytickými vrstvami."""
     destination.parent.mkdir(parents=True, exist_ok=True)
     fd, filename = mkstemp(prefix=".olist-", suffix=".sqlite", dir=destination.parent)
     os.close(fd)
     temporary = Path(filename)
     try:
+        # Předchozí databázi nahradíme až po úplném zápisu a potvrzení transakce.
         with closing(sqlite3.connect(temporary)) as connection:
             for name, raw in data.raw_tables.items():
                 table = raw.copy()
@@ -236,6 +252,7 @@ def write_raw_database(
             if categorized is not None:
                 categorized.to_sql("orders_categorized", connection, index=False)
                 connection.execute("CREATE UNIQUE INDEX categorized_order_id ON orders_categorized(order_id)")
+                # Populace sdílejí jeden uložený pohled a liší se podmínkou způsobilosti.
                 connection.execute("CREATE VIEW P_delivery AS SELECT * FROM orders_categorized WHERE delivery_eligible = 1")
                 connection.execute("CREATE VIEW P_review AS SELECT * FROM orders_categorized WHERE review_eligible = 1")
                 connection.execute("CREATE VIEW P_review_after_delivery AS SELECT * FROM orders_categorized WHERE review_after_delivery_eligible = 1")
@@ -246,6 +263,7 @@ def write_raw_database(
 
 
 
+# Věcné atributy použitelné v analýze. Identifikátory a příznaky kvality jsou zvlášť.
 DATA_ATTRIBUTES = (
     "order_status", "purchase_year", "purchase_month", "purchase_weekday", "customer_state",
     "approval_hours", "dispatch_days", "delivery_days", "promised_days", "delay_days",
@@ -271,11 +289,14 @@ COUNT_COLUMNS = (
 
 @dataclass
 class AnalyticalData:
+    """Objednávkový pohled a audit od načtení až po kontrolu agregací."""
+
     orders: pd.DataFrame
     audit: dict
 
 
 def parse_centavos(value) -> int | None:
+    """Převede BRL na celé centavos, například 0,29 BRL na 29."""
     if pd.isna(value):
         return None
     try:
@@ -300,6 +321,7 @@ def _money(values: pd.Series) -> pd.Series:
 
 
 def _numeric(values: pd.Series, *, integer=False, positive=False) -> tuple[pd.Series, int]:
+    """Označí neplatná měření jako neznámá a vrátí jejich počet pro audit."""
     if integer:
         numbers = []
         for value in values:
@@ -324,6 +346,7 @@ def _numeric(values: pd.Series, *, integer=False, positive=False) -> tuple[pd.Se
 
 
 def _complete(grouped, column: str, operation: str) -> pd.Series:
+    """Vypočítá agregaci, jen když mají hodnotu všechny řádky objednávky."""
     values = grouped[column]
     complete = values.count().eq(grouped.size())
     if operation == "sum" and pd.api.types.is_integer_dtype(values.obj.dtype):
@@ -344,6 +367,7 @@ def _exact_sum(values: pd.Series) -> int:
 
 
 def _main_code(table: pd.DataFrame, code: str, amount: str) -> tuple[pd.Series, pd.Series]:
+    """Vybere kód podle nejvyššího součtu, při shodě podle pořadí kódů."""
     grouped = table.groupby("order_id", sort=True)
     complete = grouped[code].count().eq(grouped.size()) & grouped[amount].count().eq(grouped.size())
     totals = table.groupby(["order_id", code], as_index=False, sort=True)[amount].sum()
@@ -354,9 +378,11 @@ def _main_code(table: pd.DataFrame, code: str, amount: str) -> tuple[pd.Series, 
 
 
 def _item_aggregates(data: ImportedData, audit: dict) -> tuple[pd.DataFrame, list[str]]:
+    """Spočítá položkové atributy podle order_id a vrátí ID z karantény."""
     items = data.tables["order_items"].copy()
     items["_price"] = _money(items["price"])
     items["_freight"] = _money(items["freight_value"])
+    # Záporná položková částka vyřadí celou objednávku. Audit uchová i její součty.
     bad = (items["_price"] < 0) | (items["_freight"] < 0)
     excluded = sorted(items.loc[bad.fillna(False), "order_id"].unique().tolist())
     quarantined = items[items["order_id"].isin(excluded)]
@@ -375,6 +401,7 @@ def _item_aggregates(data: ImportedData, audit: dict) -> tuple[pd.DataFrame, lis
         audit["invalid_products"][column] = invalid
     products["_volume"] = products["product_length_cm"] * products["product_height_cm"] * products["product_width_cm"]
     products["_volume"] = products["_volume"].where(np.isfinite(products["_volume"].to_numpy(dtype=float, na_value=np.nan)))
+    # K položce přidáme jeden produkt, prodejce a stát zákazníka, aby se ceny nenásobily.
     items = items.merge(products, on="product_id", how="left", validate="many_to_one")
     items = items.merge(
         data.tables["sellers"][["seller_id", "seller_state"]],
@@ -397,6 +424,7 @@ def _item_aggregates(data: ImportedData, audit: dict) -> tuple[pd.DataFrame, lis
     result["freight_value_cents"] = _complete(grouped, "_freight", "sum")
     result["goods_value"] = result["goods_value_cents"] / 100
     result["freight_value"] = result["freight_value_cents"] / 100
+    # Podíl dopravného a hlavní kategorie vyžaduje známou kladnou cenu zboží.
     positive_goods = result["goods_value"].where(result["goods_value"] > 0)
     result["freight_ratio"] = result["freight_value"] / positive_goods
     result["mean_item_price"] = result["goods_value"] / result["item_count"]
@@ -409,6 +437,7 @@ def _item_aggregates(data: ImportedData, audit: dict) -> tuple[pd.DataFrame, lis
     result["cross_state_item_share"] = _complete(grouped, "_cross_state", "mean")
     result["incomplete_item_prices"] = grouped["_price"].count().lt(grouped.size())
     result["incomplete_item_freight"] = grouped["_freight"].count().lt(grouped.size())
+    # Součty srovnáváme na stejných úplných objednávkách před agregací i po ní.
     audit["financial_reconciliation"] = {}
     for raw_column, total_column, label in (
         ("_price", "goods_value_cents", "price_cents"),
@@ -428,10 +457,12 @@ def _item_aggregates(data: ImportedData, audit: dict) -> tuple[pd.DataFrame, lis
 
 
 def _payment_aggregates(data: ImportedData, audit: dict) -> pd.DataFrame:
+    """Připraví částku, typ platby a splátky v jednom řádku na objednávku."""
     payments = data.tables["order_payments"].copy()
     values = _money(payments["payment_value"])
     negative = values.lt(0).fillna(False)
     audit["negative_payment_rows"] = int(negative.sum())
+    # Záporná platba zůstane evidovaná jako neznámá částka.
     payments["_value"] = values.mask(negative)
     payments["_installments"], audit["invalid_installments"] = _numeric(
         payments["payment_installments"], integer=True
@@ -451,6 +482,7 @@ def _payment_aggregates(data: ImportedData, audit: dict) -> pd.DataFrame:
 
 
 def _selected_reviews(data: ImportedData, audit: dict) -> pd.DataFrame:
+    """Vybere poslední odpověď se známým časem a potom ověří její skóre."""
     reviews = data.tables["order_reviews"].copy()
     raw = data.raw_tables["order_reviews"]
     canonical = {
@@ -468,6 +500,7 @@ def _selected_reviews(data: ImportedData, audit: dict) -> pd.DataFrame:
     }
     reviews["_canonical"] = reviews["review_row_id"].map(canonical)
     reviews["_review_id"] = reviews["review_id"].fillna("")
+    # Při shodě času rozhodne review_id a potom kanonický zápis původního řádku.
     selected = reviews[reviews["review_answer_timestamp"].notna()].sort_values(
         ["review_answer_timestamp", "_review_id", "_canonical"], kind="stable"
     ).drop_duplicates("order_id", keep="last").copy()
@@ -482,6 +515,7 @@ def _selected_reviews(data: ImportedData, audit: dict) -> pd.DataFrame:
 
 
 def _calendar_days(end: pd.Series, start: pd.Series, *, signed=False, calendar_only=False) -> pd.Series:
+    """Spočítá rozdíl dat a podle významu atributu ověří pořadí událostí."""
     result = (end.dt.normalize() - start.dt.normalize()).dt.days.astype("Int64")
     if not signed:
         valid = result.ge(0) if calendar_only else end.ge(start)
@@ -490,6 +524,7 @@ def _calendar_days(end: pd.Series, start: pd.Series, *, signed=False, calendar_o
 
 
 def build_analytical(data: ImportedData) -> AnalyticalData:
+    """Sestaví jeden řádek na přijatou objednávku a zkontroluje jedinečné ID."""
     audit = deepcopy(data.audit)
     audit["scope"] = "orders_analytical"
     items, excluded = _item_aggregates(data, audit)
@@ -501,6 +536,7 @@ def build_analytical(data: ImportedData) -> AnalyticalData:
         data.tables["customers"][["customer_id", "customer_unique_id", "customer_state"]],
         on="customer_id", how="left", validate="many_to_one",
     ).set_index("order_id")
+    # Přímé spojení 2 položek se 2 platbami vytvoří 4 řádky. Agregáty už mají 1 řádek na ID.
     for aggregated in (items, payments, reviews):
         orders = orders.join(aggregated, how="left", validate="one_to_one")
     orders["order_status"] = orders["order_status"].str.strip()
@@ -513,6 +549,7 @@ def build_analytical(data: ImportedData) -> AnalyticalData:
     orders["purchase_year"] = purchase.dt.year
     orders["purchase_month"] = purchase.dt.month
     orders["purchase_weekday"] = purchase.dt.dayofweek
+    # Schválení měříme v hodinách. Doručení a zpoždění jsou rozdíly kalendářních dat.
     hours = (approval - purchase).dt.total_seconds() / 3600
     orders["approval_hours"] = hours.where(hours.ge(0))
     orders["dispatch_days"] = _calendar_days(carrier, purchase)
@@ -520,10 +557,12 @@ def build_analytical(data: ImportedData) -> AnalyticalData:
     orders["promised_days"] = _calendar_days(promise, purchase, calendar_only=True)
     orders["delay_days"] = _calendar_days(delivery, promise, signed=True)
     orders["review_lag_days"] = _calendar_days(answer, delivery)
+    # Neznámé skóre zůstává neznámé, aby se v AO1 nezapočítalo jako vyšší hodnocení.
     orders["low_rating"] = pd.Series(pd.NA, index=orders.index, dtype="string")
     orders.loc[orders["review_score"].between(1, 2).fillna(False), "low_rating"] = "ano"
     orders.loc[orders["review_score"].between(3, 5).fillna(False), "low_rating"] = "ne"
 
+    # Příznaky popisují kvalitu vstupů a slouží k auditu objednávkového pohledu.
     orders["no_items"] = orders["item_count"].isna()
     orders["payment_record_count"] = orders["payment_record_count"].fillna(0)
     orders["no_payment"] = orders["payment_record_count"].eq(0)
@@ -543,6 +582,7 @@ def build_analytical(data: ImportedData) -> AnalyticalData:
         - orders["goods_value_cents"].astype(object)
         - orders["freight_value_cents"].astype(object)
     )
+    # Nesoulad je absolutní rozdíl platby a ceny s dopravou větší než jeden centavo.
     orders["payment_mismatch"] = difference.abs().gt(1).fillna(False)
     for column in QUALITY_FLAGS:
         orders[column] = orders[column].fillna(False).astype(bool)

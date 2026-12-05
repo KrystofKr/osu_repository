@@ -1,3 +1,9 @@
+"""Ověří výstupy obou procedur z mining.py na ručně spočitatelných datech.
+
+Malé kategorizované populace nahrazují vstup z notebooku. Testy spustí
+skutečné API CleverMineru a porovnají jeho výstupy s očekávanými četnostmi.
+"""
+
 import json
 import pandas as pd
 import pytest
@@ -25,6 +31,7 @@ def mine_ft_case(frame, tmp_path, **options):
 
 
 def test_real_cleverminer_matches_hand_calculated_table(mining_frame, tmp_path):
+    """Skupina A má 240 nízkých skóre ze 400 a celý vstup 300 z 1000."""
     before = mining_frame.copy(deep=True)
     result = mine_ft_case(mining_frame, tmp_path)
     assert result["rule_count"] == result["verified_rule_count"] == 1
@@ -114,6 +121,7 @@ def mine_cf_case(frame, tmp_path, **options):
 
 
 def test_real_cf_miner_matches_hand_calculated_histogram(cf_frame, tmp_path):
+    """Do týdne dorazilo 320 ze 400 v A a 500 z 1000 v celém vstupu."""
     before = cf_frame.copy(deep=True)
     result = mine_cf_case(cf_frame, tmp_path)
     assert result["rule_count"] == result["verified_rule_count"] == result["selected_count"] == 1

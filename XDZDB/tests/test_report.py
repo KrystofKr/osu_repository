@@ -1,3 +1,9 @@
+"""Ověří, že report.py sestaví všechny výstupy ze stejných podkladů.
+
+Příprava dat a prezentace používají projektové funkce nad malou databází
+z conftest.py. Zpráva se sází z projektové šablony v dočasné složce testu.
+"""
+
 from pathlib import Path
 from copy import deepcopy
 import shutil
