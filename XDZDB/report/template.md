@@ -210,7 +210,7 @@ Každá objednávka má právě jeden řádek. Následující dvě strany definu
 | purchase_year | celé číslo | Rok nákupu. |
 | purchase_month | 1–12 | Měsíc nákupu. |
 | purchase_weekday | 0–6 | Den nákupu: pondělí 0, neděle 6. |
-| customer_state | kategorie | Oříznutá velká brazilská zkratka. Neplatná hodnota je neznámá. |
+| customer_state | kategorie | Zkratka brazilského státu zákazníka. Mezery na okrajích se odstraní a písmena se převedou na velká. Neplatná hodnota je neznámá. |
 | approval_hours | hodiny | Přesný rozdíl schválení a nákupu. Záporný interval je null. |
 | dispatch_days | kalendářní dny | Datum předání dopravci minus datum nákupu. Opačné pořadí časů je null. |
 | delivery_days | kalendářní dny | Datum doručení minus datum nákupu. Opačné pořadí časů je null. |
@@ -494,7 +494,7 @@ Projekt poskytuje podklad pro rozhodnutí, kam zaměřit pozornost zákaznické 
 
 Doporučeným dalším krokem je omezený provozní pilot s předem stanoveným měřením hodnocení, kontaktů na podporu a nákladů. Očekávaný přínos je hypotéza k ověření, nikoli již dosažená úspora nebo doložený růst tržeb.
 
-Projekt zpracoval sedm tabulek do {{ quality.view.rows|number }} objednávek a 33 atributů, provedl přípravu dat, interaktivní analýzu a dvě úlohy CleverMineru. 4ft-Miner nalezl {{ ft.rule_count|number }} pravidel, CF-Miner {{ cf.rule_count|number }} skupin. Dodatečná kritéria splnilo {{ cf.selected_count|number }} CF skupin. Výsledky popisují dostupná historická data.
+Projekt zpracoval sedm tabulek do {{ quality.view.rows|number }} objednávek a 33 atributů, provedl přípravu dat, interaktivní analýzu a dvě úlohy CleverMineru. 4ft-Miner nalezl {{ ft.rule_count|number }} pravidel. {% if cf.rule_count == 2 and cf.selected_count == 2 %}CF-Miner našel dvě skupiny. Obě splnily dodatečné kritérium.{% else %}Počet nalezených skupin CF-Mineru je {{ cf.rule_count|number }}. Počet skupin splňujících dodatečné kritérium je {{ cf.selected_count|number }}.{% endif %} Výsledky popisují dostupná historická data.
 
 ### 8.2 Opakování postupu a podklady
 
